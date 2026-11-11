@@ -32,3 +32,7 @@ data/models/
 
 # downloaded third-party full-text XML, fetched on demand (see data/gardin/rrt_table2.tsv header)
 data/gardin/*.xml
+
+# downloaded third-party binary models and spreadsheets (P0), fetched per data/P0-SOURCES.md
+data/ecmodels/*.mat
+data/proteome/*.xlsx

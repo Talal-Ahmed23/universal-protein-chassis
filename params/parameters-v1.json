@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "registry_id": "UCP-1-PARAMS",
   "created": "2026-11-03",
   "what_this_is": "Every number the chassis tool uses to make a decision, with where it came from. A layer of the theory stack counts as established only when all of its parameters are registered here. The registry exists because the project's own theory-stack document concluded that the equations are published and the parameters are the actual work; an unregistered number is a number nobody can check.",
@@ -15,7 +15,7 @@
       "id": "PRM-phimax-scer",
       "name": "Heterologous protein mass fraction at which yeast growth stops",
       "symbol": "phi_max",
-      "value": 0.40,
+      "value": 0.4,
       "unit": "fraction of total cell protein",
       "organism_measured_in": "S. cerevisiae",
       "organism_used_for": "S. cerevisiae",
@@ -27,7 +27,12 @@
       "citation_status": "Quote recorded, publication not identified in this project. A number whose paper cannot be named cannot be checked by a reader.",
       "uncertainty": null,
       "grade": "B",
-      "used_by": ["scripts/growth_coupling.py", "scripts/proteome_budget.py", "chassis/chassis-v1.json CON-proteome", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/growth_coupling.py",
+        "scripts/proteome_budget.py",
+        "chassis/chassis-v1.json CON-proteome",
+        "sim/chassis-sim.html"
+      ],
       "notes": "The quote says 'exceeding 40%', so 0.40 is a lower bound being used as a ceiling. That makes the derived optimum of 20% a lower bound too."
     },
     {
@@ -46,7 +51,10 @@
       "citation_status": "Quote recorded, publication not identified in this project.",
       "uncertainty": null,
       "grade": "B",
-      "used_by": ["scripts/growth_coupling.py", "scripts/proteome_budget.py"],
+      "used_by": [
+        "scripts/growth_coupling.py",
+        "scripts/proteome_budget.py"
+      ],
       "notes": "Not used for any chassis decision. Retained as the comparison that makes the growth-law shape visible."
     },
     {
@@ -64,7 +72,10 @@
       "citation_status": "Quote recorded, publication not identified in this project.",
       "uncertainty": null,
       "grade": "B",
-      "used_by": ["scripts/proteome_budget.py", "chassis/chassis-v1.json CON-single-protein"],
+      "used_by": [
+        "scripts/proteome_budget.py",
+        "chassis/chassis-v1.json CON-single-protein"
+      ],
       "notes": "Measured for NATIVE glycolytic enzymes, which are highly optimised for expression in this host. Applying it as a ceiling for a heterologous protein is an extrapolation the source does not make."
     },
     {
@@ -82,13 +93,37 @@
       "citation_status": "Quote recorded, publication not identified in this project.",
       "uncertainty": "The source says 'about a dozen', which is a word, not a measurement with a spread.",
       "grade": "C",
-      "used_by": ["chassis/chassis-v1.json CON-regulators", "protocol/regulatory-capacity-v1.md"],
+      "used_by": [
+        "chassis/chassis-v1.json CON-regulators",
+        "protocol/regulatory-capacity-v1.md"
+      ],
       "notes": "A bacterial dCas9 titration result applied to a yeast chassis. Theory-stack layer 3 (resource competition) is the layer that would derive this number for yeast instead of importing it."
     },
     {
       "id": "PRM-kd-hydropathy",
       "name": "Kyte-Doolittle hydropathy scale",
-      "value": {"A": 1.8, "R": -4.5, "N": -3.5, "D": -3.5, "C": 2.5, "Q": -3.5, "E": -3.5, "G": -0.4, "H": -3.2, "I": 4.5, "L": 3.8, "K": -3.9, "M": 1.9, "F": 2.8, "P": -1.6, "S": -0.8, "T": -0.7, "W": -0.9, "Y": -1.3, "V": 4.2},
+      "value": {
+        "A": 1.8,
+        "R": -4.5,
+        "N": -3.5,
+        "D": -3.5,
+        "C": 2.5,
+        "Q": -3.5,
+        "E": -3.5,
+        "G": -0.4,
+        "H": -3.2,
+        "I": 4.5,
+        "L": 3.8,
+        "K": -3.9,
+        "M": 1.9,
+        "F": 2.8,
+        "P": -1.6,
+        "S": -0.8,
+        "T": -0.7,
+        "W": -0.9,
+        "Y": -1.3,
+        "V": 4.2
+      },
       "unit": "dimensionless hydropathy index",
       "organism_measured_in": "not organism-specific; derived from water-vapour transfer free energies and interior-exterior residue distributions",
       "organism_used_for": "any",
@@ -98,7 +133,10 @@
       "primary_citation": "Kyte J, Doolittle RF (1982) A simple method for displaying the hydropathic character of a protein. J Mol Biol 157:105-132",
       "uncertainty": null,
       "grade": "B",
-      "used_by": ["scripts/chassis_resolve.py", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/chassis_resolve.py",
+        "sim/chassis-sim.html"
+      ],
       "notes": "The scale itself is published and standard. What this project does WITH it (the window sizes and thresholds below) is not."
     },
     {
@@ -115,7 +153,10 @@
       "citation_status": "No source. Chosen so that human preproinsulin scores positive and mature erythropoietin scores negative.",
       "uncertainty": "Unknown. Two proteins is not a calibration set.",
       "grade": "D",
-      "used_by": ["scripts/chassis_resolve.py", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/chassis_resolve.py",
+        "sim/chassis-sim.html"
+      ],
       "notes": "Validated indirectly: scripts/validate_features.py scored signal-peptide calls 21 of 24 against UniProt. That is a measured hit rate on a 24-protein panel, not a derivation of 1.6. The replacement is SignalP, which is a trained model with published performance."
     },
     {
@@ -132,7 +173,10 @@
       "citation_status": "No source. Chosen because averaging over a longer fixed N-terminal slice diluted short h-regions and made preproinsulin score negative.",
       "uncertainty": "Unknown.",
       "grade": "D",
-      "used_by": ["scripts/chassis_resolve.py", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/chassis_resolve.py",
+        "sim/chassis-sim.html"
+      ],
       "notes": "Signal-peptide h-regions are described in the literature as roughly 7 to 15 residues, so 9 sits inside the published range. That is a consistency check, not a citation."
     },
     {
@@ -149,7 +193,10 @@
       "citation_status": "No source recorded. 19-21 residues is the conventional length of a helix spanning a lipid bilayer, but this project did not cite it.",
       "uncertainty": "Unknown.",
       "grade": "D",
-      "used_by": ["scripts/chassis_resolve.py", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/chassis_resolve.py",
+        "sim/chassis-sim.html"
+      ],
       "notes": "Replacement is DeepTMHMM, which has published benchmark performance."
     },
     {
@@ -166,7 +213,10 @@
       "citation_status": "No source. Reuses the signal-peptide threshold for a different structural question, which is convenience rather than reasoning.",
       "uncertainty": "Unknown.",
       "grade": "D",
-      "used_by": ["scripts/chassis_resolve.py", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/chassis_resolve.py",
+        "sim/chassis-sim.html"
+      ],
       "notes": "A signal-peptide h-region and a transmembrane helix are different objects. Using one number for both is a shortcut this registry exists to expose."
     },
     {
@@ -183,7 +233,10 @@
       "citation_status": "No source.",
       "uncertainty": "Unknown.",
       "grade": "D",
-      "used_by": ["scripts/chassis_resolve.py", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/chassis_resolve.py",
+        "sim/chassis-sim.html"
+      ],
       "notes": "Also sets where the transmembrane scan starts (offset 25) when a signal peptide was called, to avoid counting the signal peptide as a membrane helix."
     },
     {
@@ -200,7 +253,11 @@
       "citation_status": "No source. A round number.",
       "uncertainty": "Unknown.",
       "grade": "D",
-      "used_by": ["scripts/chassis_resolve.py", "chassis/chassis-v1.json A4", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/chassis_resolve.py",
+        "chassis/chassis-v1.json A4",
+        "sim/chassis-sim.html"
+      ],
       "notes": "This threshold decides whether an engineered module gets built. It is a round number with no measurement behind it, and it is the clearest example of why this registry was needed."
     },
     {
@@ -217,14 +274,24 @@
       "citation_status": "Consensus motif, widely published, specific citation not recorded here.",
       "uncertainty": "Occupancy is not predicted by the motif. A sequon may be unoccupied.",
       "grade": "B",
-      "used_by": ["scripts/chassis_resolve.py", "sim/chassis-sim.html"],
+      "used_by": [
+        "scripts/chassis_resolve.py",
+        "sim/chassis-sim.html"
+      ],
       "notes": "Measured against UniProt in reports/02-feature-validation.md: 43 of 45 annotated sites recovered (96% recall), 72% precision. The precision shortfall is exactly the occupancy problem: the motif is present, the sugar is not."
     },
     {
       "id": "PRM-tai-s-values",
       "name": "Selective-constraint penalties for codon-anticodon wobble pairing",
       "symbol": "s",
-      "value": {"I:U_and_WC": 0.0, "G:U": 0.41, "I:C": 0.28, "I:A": 0.9999, "U:G": 0.68, "prokaryote_Ile_ATA": 0.89},
+      "value": {
+        "I:U_and_WC": 0.0,
+        "G:U": 0.41,
+        "I:C": 0.28,
+        "I:A": 0.9999,
+        "U:G": 0.68,
+        "prokaryote_Ile_ATA": 0.89
+      },
       "unit": "dimensionless penalty, 0 = no penalty, 1 = no pairing",
       "organism_measured_in": "fitted across genomes by the method's authors",
       "organism_used_for": "S. cerevisiae",
@@ -234,7 +301,9 @@
       "primary_citation": "dos Reis M, Savva R, Wernisch L (2004) Solving the riddle of codon usage preferences: a test for translational selection. Nucleic Acids Res 32:5036-5044. Values read from the authors' R implementation, github.com/mariodosreis/tai, R/tAI.R, retrieved 2026-11-03.",
       "uncertainty": "The authors describe these as optimised values. This project has not verified whether yeast was in the optimisation set.",
       "grade": "C",
-      "used_by": ["scripts/elongation.py"],
+      "used_by": [
+        "scripts/elongation.py"
+      ],
       "notes": "The 0.89 term applies only to the prokaryote isoleucine ATA special case and is NOT used for yeast (the authors' eukaryote code path, sking=0, skips it). Read from source code rather than retyped from the paper text, so the values are the ones the method actually runs with."
     },
     {
@@ -250,7 +319,9 @@
       "primary_citation": "GtRNAdb (Genomic tRNA Database), genome Scere3 / sacCer3, https://gtrnadb.ucsc.edu/genomes/eukaryota/Scere3/, retrieved 2026-11-03. Underlying predictions by tRNAscan-SE.",
       "uncertainty": "These are tRNAscan-SE PREDICTIONS of tRNA genes, not measurements of tRNA molecules. Gene copy number is a proxy for tRNA abundance, and the two are correlated but not equal. Abundance also changes with growth rate and condition, which a fixed table cannot represent.",
       "grade": "B",
-      "used_by": ["scripts/elongation.py"],
+      "used_by": [
+        "scripts/elongation.py"
+      ],
       "notes": "Checksum: the file totals 270 elongator genes; adding the 5 initiator methionine genes excluded from elongation gives the 275 GtRNAdb reports independently in its Overview box. scripts/params.py asserts this on load."
     },
     {
@@ -266,8 +337,106 @@
       "primary_citation": "GtRNAdb Scere3 summary reports anticodon CAT as 5 initiator plus 5 elongator.",
       "uncertainty": null,
       "grade": "B",
-      "used_by": ["scripts/params.py checksum", "scripts/elongation.py"],
+      "used_by": [
+        "scripts/params.py checksum",
+        "scripts/elongation.py"
+      ],
       "notes": "A stated modelling decision rather than a raw database value: initiator tRNA does not participate in elongation, so it is removed. Recorded here so the departure from the raw page is visible."
+    },
+    {
+      "id": "PRM-proteome-absolute-scer",
+      "name": "Absolute abundance of each native yeast protein",
+      "symbol": "n_i",
+      "value": "see data/processed/proteome-absolute-ho2018.tsv",
+      "unit": "molecules per cell",
+      "organism_measured_in": "S. cerevisiae",
+      "organism_used_for": "S. cerevisiae",
+      "transfer_assumption": false,
+      "source_type": "peer-reviewed literature",
+      "source_recorded_in": "protocol/data-inventory-v1.md",
+      "source_quote": null,
+      "primary_citation": "Ho B, Baryshnikova A, Brown GW. Unification of protein abundance datasets yields a quantitative Saccharomyces cerevisiae proteome. Cell Systems 2018;6(2):192-205. doi:10.1016/j.cels.2017.12.004. PMID 29361465.",
+      "citation_status": "Primary publication identified; supplementary Table S3 retrieved.",
+      "uncertainty": "Coefficient of variation across the 21 unified studies, present for 5360 of 5704 proteins (94.0%). Median 64%, interquartile range 50-87%, maximum 367%. 969 proteins (18.1%) exceed 100%.",
+      "grade": "A",
+      "used_by": [],
+      "notes": "The project's first parameter meeting the registry's grade-A test: measured in S. cerevisiae, primary publication identified, spread stated. The spread is DISAGREEMENT BETWEEN PUBLISHED STUDIES, not an instrument precision; the authors report that tagging and mass-spectrometry methods differ systematically. Nothing reads this parameter yet - used_by is empty by design, and should stay empty until layer 2 actually consumes it. 5704 proteins; abundance range 4.7e5-fold; the ten most abundant proteins are 22.6% of all protein molecules in the cell."
+    },
+    {
+      "id": "PRM-total-protein-molecules-scer",
+      "name": "Total protein molecules in one yeast cell",
+      "symbol": "N_tot",
+      "value": 66100000.0,
+      "unit": "molecules per cell",
+      "organism_measured_in": "S. cerevisiae",
+      "organism_used_for": "S. cerevisiae",
+      "transfer_assumption": false,
+      "source_type": "derived in this project",
+      "source_recorded_in": "scripts/proteome_absolute.py",
+      "source_quote": null,
+      "primary_citation": "Summed from Ho B, Baryshnikova A, Brown GW. Cell Systems 2018;6(2):192-205. doi:10.1016/j.cels.2017.12.004.",
+      "citation_status": "Derived by summation, not quoted from the paper.",
+      "uncertainty": "Not propagated. Each term carries a median 64% spread, so this sum is far less certain than three significant figures suggest. Treat as order 7e7, consistent with the commonly cited 5e7.",
+      "grade": "B",
+      "used_by": [],
+      "notes": "Graded B rather than A because it is a derived sum whose uncertainty has not been propagated, not because the source is weak. It is the denominator needed to turn any per-protein molecule count into a proteome fraction, which is the only way a molecule count can be compared with PRM-phimax-scer. Omits the 45 proteins in the source table that carry no mean abundance."
+    },
+    {
+      "id": "PRM-enzyme-mass-budget-scer",
+      "name": "Total metabolic enzyme mass available per gram dry weight",
+      "symbol": "P_pool",
+      "value": 0.10372,
+      "unit": "g enzyme per g dry cell weight",
+      "organism_measured_in": "S. cerevisiae",
+      "organism_used_for": "S. cerevisiae",
+      "transfer_assumption": false,
+      "source_type": "published genome-scale model",
+      "source_recorded_in": "protocol/data-inventory-v1.md",
+      "source_quote": null,
+      "primary_citation": "ecYeastGEM, SysBioChalmers/ecModels. GECKO method: Sanchez BJ et al. Mol Syst Biol 2017;13(8):935. doi:10.15252/msb.20167411.",
+      "citation_status": "Taken from the shipped model file as the upper bound of prot_pool_exchange, not quoted from the paper.",
+      "uncertainty": null,
+      "grade": "B",
+      "used_by": [],
+      "notes": "THIS IS NOT PRM-phimax-scer AND MUST NOT BE CONFLATED WITH IT. phi_max = 0.40 is a fraction of total cell PROTEIN and bounds heterologous expression. This number is a fraction of DRY WEIGHT and bounds all metabolic enzyme. Both are ceilings on protein and they measure different things. With this bound, ecYeastGEM_batch predicts maximum growth 0.3768 /h against a measured ~0.40 /h - which is a sanity check, not a validation, since the model was calibrated on growth data."
+    },
+    {
+      "id": "PRM-kcat-ecyeast",
+      "name": "Enzyme turnover numbers used by the yeast enzyme-constrained model",
+      "symbol": "k_cat",
+      "value": "see data/ecmodels/ecYeastGEM.mat, 4261 enzyme-reaction values",
+      "unit": "per second (stored in the model as per hour)",
+      "organism_measured_in": "mostly not S. cerevisiae",
+      "organism_used_for": "S. cerevisiae",
+      "transfer_assumption": true,
+      "source_type": "published genome-scale model",
+      "source_recorded_in": "protocol/data-inventory-v1.md",
+      "source_quote": null,
+      "primary_citation": "ecYeastGEM, SysBioChalmers/ecModels, built by the GECKO method from BRENDA. Sanchez BJ et al. Mol Syst Biol 2017;13(8):935. doi:10.15252/msb.20167411.",
+      "citation_status": "The shipped file does not record the source of any individual value: only 85 of 8143 reactions (1.0%) carry an EC code, and no organism or publication is attached.",
+      "uncertainty": null,
+      "grade": "C",
+      "used_by": [],
+      "notes": "Coverage is 968 of 1148 model genes (84.3%), above the plan's 50% kill threshold, so layer 4 is not blocked. Provenance is the problem, not coverage. The reference table GECKO matches against holds 3019 EC codes of which 182 (6.0%) have any S. cerevisiae entry, so a yeast ecModel is largely built from non-yeast enzymology. Median 33.7 /s, which matches the measured enzyme-turnover median. Two values exceed 1e6 /s, faster than any measured enzyme. Five values were altered by hand to fit growth data (ecYeastGEM_kcatModifications.txt), from Bos taurus, E. coli x2, Salmonella and S. aureus, none from yeast; the largest change raised P48445 from 1.23 to 450000, a 366000-fold increase. Those five are fitted and would be graded D individually."
+    },
+    {
+      "id": "PRM-trna-wobble-modifications-scer",
+      "name": "Base actually present at the wobble position of each yeast tRNA",
+      "symbol": "b34",
+      "value": "see data/modomics/modomics-scerevisiae-trna.json",
+      "unit": "modified-nucleoside identity at anticodon position 34",
+      "organism_measured_in": "S. cerevisiae",
+      "organism_used_for": "S. cerevisiae",
+      "transfer_assumption": false,
+      "source_type": "named public database",
+      "source_recorded_in": "protocol/data-inventory-v1.md",
+      "source_quote": null,
+      "primary_citation": "MODOMICS, genesilico.pl/modomics.",
+      "citation_status": "Database retrieved through its sequences API; the primary publication behind each individual modification call has not been traced.",
+      "uncertainty": null,
+      "grade": "B",
+      "used_by": [],
+      "notes": "77 yeast cytoplasmic tRNAs with a recorded anticodon, 41 distinct. 23 of 77 (30%) carry a MODIFIED wobble base; only 3 carry plain inosine and 7 are recorded as unmodified A. scripts/elongation.py applies the inosine penalties in PRM-tai-s-values wherever the tRNA GENE encodes A34, which is the standard tAI assumption and is not uniformly true in this table. That is a candidate explanation for the layer's known magnitude failure (predicted spread 27000x against a measured 2.7x). NOT TESTED: nothing has been changed and no retest has been run."
     }
   ],
   "what_this_registry_does_not_contain": [
@@ -275,5 +444,7 @@
     "Any measured proteome cost for the five engineered modules. Every module in chassis/chassis-v1.json still carries cost_status 'not measured'. This is the single largest hole in the chassis and the reason the budget constraint cannot be checked against a real configuration.",
     "Uncertainty ranges for most entries. Most sources state a single number, and this registry does not invent a spread for them.",
     "Primary publication identifiers for the four numeric constants inherited from earlier protocol documents: the yeast and E. coli proteome ceilings, the single-protein ceiling, and the regulator count. The quotes were recorded; the papers were not. The audit counts five sourced parameters without an identified paper, the fifth being the glycosylation sequon motif, which is an established consensus rather than one measurement. Until this is fixed a reader cannot independently verify the project's load-bearing constants."
-  ]
+  ],
+  "last_updated": "2026-11-11",
+  "what_changed_in_1_1": "P0 of the master plan added five parameters, including the registry's first grade-A entry (the absolute yeast proteome, which carries a measured spread). Every new parameter has an empty used_by: they are registered and nothing reads them yet, which is the honest state and is deliberately visible."
 }

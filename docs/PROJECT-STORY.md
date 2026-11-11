@@ -2675,3 +2675,211 @@ papers by hand.
   the regular session allowance, while the $100 of cloud credit went untouched.
   The work itself is sound; it was paid for from the wrong budget because the
   setting was assumed to have taken effect rather than verified.
+
+# 2026-11-11 — P0 of the plan: six inputs bound, two absent, and two of our own layers caught out
+
+Deliverable: [`protocol/data-inventory-v1.md`](../protocol/data-inventory-v1.md).
+Scripts: [`scripts/pcsec_cost.py`](../scripts/pcsec_cost.py),
+[`scripts/proteome_absolute.py`](../scripts/proteome_absolute.py),
+[`scripts/p0_inventory.py`](../scripts/p0_inventory.py).
+Registry: [`params/parameters-v1.json`](../params/parameters-v1.json), schema 1.1.
+
+## What P0 was for
+
+The approved plan put "verify the plan's own inputs" first, and said why in one
+sentence: this project once recorded MATLAB as its central obstacle across three
+documents, and MATLAB was never required. P0 is insurance against planning
+around an input nobody opened.
+
+It also recorded its expectation in advance, so the result could not be dressed
+up later:
+
+> *"two or three planned inputs will turn out not to exist in usable form. That
+> is the point of doing this first."*
+
+**That held. One of seven is absent, one is present but silent on the question
+asked of it, and one turned out more useful than planned.**
+
+## The scoreboard
+
+| # | Input | Status | The number |
+|---|---|---|---|
+| P0.1 | pcSecYeast per-protein secretory routes | **BOUND** | 1,137 proteins; BiP 33.2%, PDI 13.3% |
+| P0.1b | pcSecYeast per-protein cost **in mass** | **ABSENT** | no protein-pool reaction exists in that file |
+| P0.2 | Yeast absolute proteome | **BOUND** | 5,704 proteins, 94.0% with a measured spread |
+| P0.3 | `kcat` coverage for yeast | **BOUND, provenance absent** | 84.3% coverage; 1.0% of reactions carry an EC code |
+| P0.4 | GECKO/ecYeast without MATLAB | **BOUND** | both models solve in 0.4 s |
+| P0.5 | TF binding **energies** | **ABSENT** | ~3 of ~200 transcription factors |
+| P0.6 | tRNA modification table | **BOUND** | 77 tRNAs; 30% carry a modified wobble base |
+
+Bound sources across the project move from **6 to 11**.
+
+## The three findings that change work rather than just filling a table
+
+### 1. pcSecYeast does not solve the heterologous-protein problem. It poses it better.
+
+P0.1's honest caveat was that the model's 1,137 routes are all *native*
+proteins, and that assigning a route to a foreign protein is the real problem.
+That caveat got chased.
+
+The model does carry a generic protein — `dummyER`, 47 reactions. **Its route
+requires all 35 machinery complexes: BiP, PDI, OST, Och1p, everything.**
+
+> The published model's answer for a protein it knows nothing about is the same
+> answer our chassis gives: it needs everything.
+
+So the conditionality measured in P0.1 lives only where a curator put it.
+pcSecYeast hands us **1,137 labelled examples**, not a rule. That is a training
+set for P2 and not a shortcut past it — the plan's judgement that P2 carries the
+research risk survives the check.
+
+**It does improve P2's footing.** The plan budgeted 8–16 weeks of literature
+mining to reach 200 intervention-outcome rows. There are 1,137 curator-assigned
+routes already on disk, with the frozen 18-row literature set held back to test
+whatever rule they suggest. **With one condition attached:** if the curators
+assigned routes by the same reasoning our resolver uses, training on them would
+teach the tool its own prejudice. That check is named and not designed.
+
+### 2. `kcat` coverage was never the risk. Provenance was.
+
+The plan's kill criterion was coverage below 50%. Coverage is **84.3%** and the
+median turnover, 33.7 per second, sits exactly where the measured enzyme median
+sits. Layer 4 is not killed.
+
+**But the shipped model records where none of its 4,261 numbers came from** —
+only 85 of 8,143 reactions (1.0%) carry an EC code at all. And the reference
+table GECKO matches against holds 3,019 EC codes of which **182 (6.0%)** have
+any *S. cerevisiae* entry. A yeast enzyme model is largely built from non-yeast
+enzymology, by design.
+
+Five values were altered by hand to make the model fit growth data, and the
+model honourably ships the log. Source organisms: cow, *E. coli* twice,
+*Salmonella*, *S. aureus*. **None from yeast.** One was raised from 1.23 to
+450,000 — **a 366,000-fold change.**
+
+So layer 4 proceeds and **carries grade C permanently**, and by grade
+inheritance so does anything built on it. The question the plan asked was the
+wrong one; P0 is where that gets found rather than month six.
+
+### 3. The one layer we validated has a defect, and the fix is now specific
+
+Our codon layer is the project's single externally validated piece —
+ρ = −0.62 against measured decoding speed. It applies inosine wobble penalties
+wherever the tRNA **gene** encodes A at position 34. That is the standard tAI
+assumption, and it is what the method's authors did.
+
+MODOMICS records the base **actually present**: of 77 yeast tRNAs, **23 (30%)
+carry a modified wobble base, only 3 carry plain inosine, and 7 are recorded as
+unmodified A.**
+
+**This is a candidate explanation for the layer's known failure.** It orders
+codons well and gets magnitudes wrong by four orders of magnitude — predicted
+spread 27,000× against a measured 2.7×. Crediting every A34 tRNA with inosine's
+broader reading inflates how many codons each tRNA serves, which would distort
+magnitudes while leaving ordering roughly intact.
+
+**Nothing has been changed and the retest has not been run.** The defect is
+identified, not fixed. It is now the most specific open improvement in the
+stack.
+
+## The find that was not on the list
+
+`ecYeastGEM_batch.mat` contains a reaction `prot_pool_exchange` bounded at
+**0.10372 g enzyme per gram dry weight** — a proteome budget that is
+implemented and solves, which is the thing the chassis has been asserting with
+one literature number.
+
+**And it is a different quantity from the one we hold:**
+
+| | `PRM-phimax-scer` | `prot_pool_exchange` |
+|---|---|---|
+| value | 0.40 | 0.10372 |
+| of what | total cell **protein** | **dry weight** |
+| bounds | heterologous protein before growth stops | all metabolic enzyme |
+
+Both are ceilings on protein and they measure different things. **Registering
+both with their units spelled out is the guard against a future turn treating
+one as the other** — which is the same class of error as reading 40% as a
+spendable budget when it is the point of zero yield.
+
+It also matters because P0.1b found the pcSecYeast cost route absent. This is a
+second, independent route to testing the proteome constraint.
+
+## And the registry has its first grade-A parameter
+
+Ho et al. 2018 unified 21 published yeast proteome studies into absolute
+molecules per cell — **and published a coefficient of variation per protein.**
+Every other yeast abundance source found gives a point value. That third clause
+is what grade A requires.
+
+| | |
+|---|---:|
+| proteins with an abundance | 5,704 |
+| total protein molecules per cell | 6.61 × 10⁷ |
+| **median spread across studies** | **64%** |
+| proteins whose spread exceeds 100% | 969 of 5,360 (18.1%) |
+
+**Read the second number as a warning, not a credential.** The yeast proteome —
+the best-measured eukaryotic proteome there is — is known to about ±64% per
+protein. That is the real precision available to any layer built on it, and it
+is the first honest uncertainty the project can propagate in P5 instead of
+inventing one.
+
+Registry: **20 parameters, grades A 1 / B 10 / C 3 / D 6**, from A 0 / B 7 /
+C 2 / D 6.
+
+**Every new parameter has an empty `used_by`.** They are registered and nothing
+reads them. That is deliberately visible.
+
+## And a second permanent hole, at the level the owner asked for depth at
+
+Layer 1a, transcription thermodynamics, needed measured binding energies. The
+plan expected it to fail and the project's own rule says a blocking conclusion
+gets checked rather than assumed. It was checked.
+
+Everything available for yeast transcription factors is a position weight
+matrix — YeTFaSCo, ScerTF, YEASTRACT — which is a **frequency** model, not a
+free energy. Absolute affinities have been measured for **three** of roughly
+two hundred yeast TFs, by microfluidics.
+
+A PWM can be turned into a pseudo-energy by taking logarithms, and the
+literature does this often. **It is not a measurement**, and under our five
+gates such a layer fails gate 2 and gate 3.
+
+**Decision: layer 1a is not built.** It joins layer 1b as a declared gap.
+**Both are at the genomic level**, which is one of the three the owner named.
+Saying so is better than shipping a transcription layer whose energies were
+invented by taking a logarithm.
+
+## Decisions recorded
+
+| Decision | Against | Why |
+|---|---|---|
+| Ho et al. 2018 as the proteome source | PaxDb, which has slightly better coverage | PaxDb reports no spread; grade A requires one |
+| Register `prot_pool` as a separate parameter from `phi_max` | Treating the model's budget as the chassis's budget | Different units, different quantity; conflating them is the 40%-as-budget error again |
+| Layer 1a not built, declared a permanent gap | Converting PWMs to pseudo-energies | A logarithm of a frequency is not a measured energy, and the layer would fail two of our own gates |
+| Layer 4 proceeds at grade C | Killing it, or claiming a measured basis | Coverage passes the agreed threshold; provenance does not exist, so the grade must say so |
+| New parameters registered with empty `used_by` | Wiring them into layers in the same turn | Registering is verification; wiring is work. Mixing them would hide which is which |
+| P2 may use the 1,137 model routes as training labels | Waiting for 200 literature rows | Far more examples, available now — on condition the circularity check is designed first |
+| `BOUND, DOES NOT ANSWER` added as a third status | Calling `kcat` provenance BOUND | The file is here and it is silent on the question; neither existing label is true |
+
+## What is not done, and not verified
+
+- **No parameter in the chassis changed.** This phase downloaded, loaded,
+  counted and registered. The resolver, the chassis object and the validation
+  score are exactly as they were — **recall 100%, precision 57%,
+  discrimination 0 of 2.**
+- **`prot_pool` has not been connected to anything.** It solves. No layer reads it.
+- **The absolute proteome is not converted to sectors**, which is what layer 2
+  needs. The table is bound; the use of it is not built.
+- **The tAI wobble assumption has not been retested.** Whether fixing it helps
+  is unknown.
+- **PaxDb is bound and unused**, kept as a cross-check that has not been run.
+- **P0.5 rests on abstracts and database documentation**, not full text. A
+  poorly indexed yeast binding-energy compendium would have been missed.
+- **The 1,137 routes are annotations, not measurements**, and the circularity
+  check that would make them safe to train on is named and not designed.
+- **Still nothing tests titre**, and the chassis still cannot say "this protein
+  needs nothing."
+
+---
