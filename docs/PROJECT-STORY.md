@@ -5,6 +5,7 @@ readable without the conversation it came from.
 
 ## Checkpoints
 
+1. **2026-12-05 — The tool says no for the first time, and half the test passes**
 1. **2026-12-05 — One protein, two answers: the measurement we cannot take**
 1. **2026-12-05 — What I am proposing, in plain language**
 1. **2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined**
@@ -33,6 +34,218 @@ readable without the conversation it came from.
 1. **2026-10-17 — The big database does not have what we needed**
 
 ---
+
+# 2026-12-05 — The tool says no for the first time, and half the test passes
+
+## 1. Where we are
+
+The tool can now tell one protein it does not need something — and that single
+ability moved the number we have been stuck on for a month.
+
+## 2. What this project is for
+
+Bring us your protein, we tell you what a cell must be given to make it. The
+whole value is in the answers being *different* for different proteins. One
+month ago the tool gave 18 proteins the same answer.
+
+## 3. Why this step
+
+The exam set a pass mark **before** the work: tell at least one of two protein
+pairs apart, **and don't get worse at anything else.** That mark was written down
+so I could not move it afterwards.
+
+## 4. What we actually did
+
+**The result, both halves:**
+
+| | before | now | pass mark |
+|---|---|---|---|
+| Tells two proteins apart | **0 of 2** | **1 of 2** | **passed** |
+| Doesn't recommend useless things | 8 of 14 right | **6 of 11 right** | **failed** |
+
+**The second row is a fail and I am not going to dress it up.** The pass mark
+said this must not get worse. It went from 57 right in every 100 to 55. The
+counts moved from 6 wrong recommendations to 5, and the denominator changed from
+14 to 11, so the two percentages are not strictly comparable — **which is a
+reason to trust the comparison less in both directions, not a defence.**
+
+**So: half the test passed, half failed.**
+
+**What the fail now tells us that it couldn't before.** All 5 remaining bad
+recommendations are the *same one*: add BiP. The other four interventions made
+none. Before today everything was lumped into one recommendation called "improve
+secretion", and when it was wrong there was no way to know which part was at
+fault. **The fault is now addressed to a specific suggestion by name.**
+
+## 5. How it works
+
+**The analogy: the shoe-fitter who finally learned to say "you don't need that".**
+
+Last checkpoint the fitter recommended every fitting to every customer. We split
+the single recommendation "improve the shoe" into five specific ones, and asked
+each separately. Then we gave one of them a reason it could refuse.
+
+The refusal is the interesting part, and it is not clever — it is plumbing:
+
+> **A tool that makes shoelaces cannot help a customer whose shoes have no
+> laces.**
+
+In our case: one of the five interventions adds an enzyme whose entire job is to
+fasten particular chemical clasps *(disulfide bonds)* inside a protein. **If a
+protein has no clasps to fasten, that enzyme cannot possibly help it.** No
+statistics, no model, no data — it follows from what the enzyme does.
+
+And that is precisely the protein we got wrong before. Interleukin-1 beta looks
+like it has clasps: it carries 5 of the right chemical pieces. Our old tool
+counted them and assumed 2 clasps. **It has none** — the pieces sit loose. We
+know this because 64 separate laboratories have solved its physical structure and
+none of them found a clasp.
+
+### The trap we nearly walked into, and the correction that avoided it
+
+The obvious rule is: *no recorded clasps → refuse*. **That rule would have been
+confidently wrong twice.**
+
+Two proteins in our records have no recorded clasps **because nobody has ever
+looked** — one has never had its structure solved, the other has a database entry
+that was never checked by a human curator. Both were, in fact, helped by the
+enzyme.
+
+So the rule needed a second question: **is the silence a finding, or is it
+ignorance?**
+
+- No clasps recorded, **and** the structure is solved and human-checked → the
+  absence is a **fact**. Refuse.
+- No clasps recorded, **and** nobody has looked → **we don't know.** Say so.
+
+The tool now abstains on those two proteins. **Abstaining cost us two rows of
+credit and bought two correct silences instead of two confident errors.** I would
+defend that trade in any room.
+
+## 6. The diagram
+
+```mermaid
+flowchart TD
+    A[Your protein] --> B[Does it form<br/>the chemical clasps?]
+    B -->|yes, recorded| C[Enzyme not ruled out]
+    B -->|none recorded| D{Has anyone<br/>actually looked?}
+    D -->|structure solved,<br/>human-checked| E[DO NOT ADD IT.<br/>No clasps to fasten]
+    D -->|never solved, or<br/>never curated| F[CANNOT SAY.<br/>We don't know]
+    E --> G[Exam: 1 of 2 pairs<br/>told apart]
+    C --> G
+    F --> H[2 proteins abstained.<br/>Guessing would have<br/>been wrong on both]
+    style E fill:#2563eb,stroke:#1e40af,color:#ffffff
+    style F fill:#5F5E5A,stroke:#444441,color:#ffffff
+    style D fill:#7c3aed,stroke:#5b21b6,color:#ffffff
+```
+
+**The blue box is new today** — the tool could not produce it at all before. The
+purple box is the correction that stopped the blue box being wrong twice.
+
+## 7. What you have now
+
+**Working today:**
+
+- [`scripts/interventions.py`](../scripts/interventions.py) — asks the five
+  interventions separately. Run it on a protein and you see four groups:
+  *do not recommend*, *not ruled out*, *cannot say*, and a line saying **needs
+  nothing** when no intervention survives. That last line did not exist
+  yesterday.
+- [`scripts/annotations.py`](../scripts/annotations.py) — reads the curated
+  facts. Prints a table of all 17 exam proteins: 13 form clasps, 2 known to form
+  none, 2 unknown.
+- [`chassis/interventions-v1.json`](../chassis/interventions-v1.json) — the five
+  interventions and what each trigger can and cannot answer. **Two of the five
+  answer "cannot say" for every protein, by design**, because we have no basis
+  for judging them and a word is not a prediction.
+- [`reports/07-retrospective-score-v2.md`](../reports/07-retrospective-score-v2.md)
+  — the full result with every denominator.
+
+**Written down, not built:**
+
+- [`protocol/contamination-note-v1.md`](../protocol/contamination-note-v1.md) —
+  see section 8. This is the most important file in today's work.
+
+## 8. The thing you should hold against this result
+
+**I had already read the answers before I wrote the rule.**
+
+Earlier in the same session I ran the script from the last checkpoint, which
+prints every published outcome. **So when I wrote "refuse if there are no
+clasps", I already knew interleukin-1 beta was the protein that failed.**
+
+The rule is still defensible: *an enzyme that fastens clasps cannot help a
+protein with no clasps* is a fact about the enzyme, needing no data, with only
+one possible direction. And the rule **abstains on a protein where guessing would
+have scored us a free point**, which a rule shaped to the answers would not do.
+
+**But defensible is not the same as tested.** I cannot prove I would have added
+the "has anyone looked?" refinement without having seen that those two proteins
+were helped. That refinement is exactly what hindsight produces.
+
+**So the honest claim is: the tool's answers are now *consistent* with the
+published results. Not that it *predicted* them.** The difference matters and I
+have written it into the repository so it travels with the number.
+
+The real test needs pairs we have not read yet. **That is the next step and it is
+the slow one.**
+
+## 9. Decisions made, and why
+
+| Decision | What we gave up | Why |
+|---|---|---|
+| Split one recommendation into five, asked separately | A simpler tool | A protein in our own records needed one and not another. One lumped answer cannot represent that |
+| Let two of the five permanently answer "cannot say" | Looking more capable | Both would need a number we have not got. Emitting a word there would be emitting a word, not a prediction |
+| Replace our cysteine-counting shortcut with curated facts, for this one trigger | Self-sufficiency | The shortcut disagrees with human curators for **7 of 17** proteins, and disagreed on the one that carried the decision |
+| Abstain rather than guess when nobody has looked | Two rows of credit | Guessing would have been wrong on both. A tool that is confidently wrong is worse than one that says it doesn't know |
+| Record the contamination instead of just publishing the number | A clean-sounding headline | You cannot audit me. If I hide this, the number is worth nothing and so is everything else I tell you |
+| Report the precision fail as a fail | A win | The pass mark was written before the work precisely so I couldn't move it |
+
+## 10. Jargon decoder
+
+| Term | Plain meaning |
+|---|---|
+| **disulfide bond** | the "clasp" — a chemical link holding two parts of a protein together. Some proteins have many, some none |
+| **PDI** | the enzyme whose job is fastening those clasps. Cannot help a protein with none |
+| **BiP** | a different helper, which grips sticky patches on a half-folded protein. All 5 of our remaining bad recommendations are this one |
+| **curated** | checked and recorded by a human expert, not computed by us |
+| **reviewed entry** | a database record a human has actually gone through. An unreviewed one may have empty fields simply because nobody filled them |
+| **abstain** | the tool declining to answer because the information doesn't exist. Counted and reported, never hidden |
+| **precision** | when the tool recommends something, how often it was genuinely needed. 6 of 11 |
+| **discrimination** | can the tool tell two proteins apart. **1 of 2, up from 0** |
+| **frozen / fingerprinted** | the predictions were sealed and hashed before any answer was looked at, and the scorer refuses to run if the code changed afterwards |
+| **contamination** | the person who wrote the rule had already seen the answers. Section 8 |
+
+## 11. What is next, and what could go wrong
+
+**Next, and it is the slow one:** find more pairs. We have 2 differential pairs
+and the project's own rule says **fewer than 6 cannot settle this question.**
+Pairs we have not read are also the only clean test of today's rule. This is
+weeks of reading papers, not an afternoon of code.
+
+**What could go wrong, honestly:**
+
+- **Today's gain rests on one row.** Interleukin-1 beta. One protein. If that
+  row were reclassified the discrimination number returns to 0.
+- **The precision fail has no fix in sight with current methods.** All 5 bad
+  recommendations are the BiP one, and BiP responds to the *shape* of a folded
+  protein. **Nothing this project computes measures shape.** Fixing it probably
+  means bringing in predicted 3D structures, which is a new capability, not a
+  tweak.
+- **The old cysteine-counting shortcut is still in the tool**, in the part that
+  prints a protein's features. Only the new trigger uses curated facts. So the
+  tool still *displays* a number that is wrong for 7 of 17 proteins. **Not
+  fixed.**
+- **The last version of the exam can no longer be re-run.** Its seal names a file
+  we changed today, so the scorer refuses — correctly. The old numbers survive
+  only in the written report.
+- **The circularity trap is still not guarded.** The 1,137 free worked examples
+  inside the published cell model remain unchecked for whether their human
+  curators used our reasoning. Still the most likely way this project produces
+  something that looks good and is worth nothing.
+
+---
+
 
 # 2026-12-05 — One protein, two answers: the measurement we cannot take
 
