@@ -5,6 +5,7 @@ readable without the conversation it came from.
 
 ## Checkpoints
 
+1. **2026-12-05 — One protein, two answers: the measurement we cannot take**
 1. **2026-12-05 — What I am proposing, in plain language**
 1. **2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined**
 1. **2026-11-11 — P0 of the plan: six inputs bound, two absent, and two of our own layers caught out**
@@ -32,6 +33,197 @@ readable without the conversation it came from.
 1. **2026-10-17 — The big database does not have what we needed**
 
 ---
+
+# 2026-12-05 — One protein, two answers: the measurement we cannot take
+
+## 1. Where we are
+
+We tried to measure a protein and predict what it needs, and found a protein in
+our own records that needed two different things on two different days.
+
+## 2. What this project is for
+
+Bring us your protein, and we tell you what a cell must be given to make it. The
+value is in telling two proteins apart — and now, it turns out, in telling two
+*requests about the same protein* apart.
+
+## 3. Why this step
+
+Last checkpoint I proposed building the shoe-fitter: measure your protein, name
+the fitting. The obvious first move was to check whether the measurements a 2021
+study published actually separate the four proteins our tool got wrong.
+
+**Had we skipped it, we would have built the fitter around the wrong idea and
+not found out for months.** The test cost one afternoon.
+
+## 4. What we actually did
+
+Two things came back, and the second is the one that matters.
+
+**First, the measurements did not separate our four proteins.** Of seven
+measurements, three pointed the same way in both pairs. With only two pairs, a
+measurement has a one-in-two chance of pointing the right way by pure luck, so
+**the expected number of lucky agreements is 3.5 and we got 3.** That is exactly
+what no signal looks like.
+
+Worse for the idea: the single measurement the 2021 study was most confident
+about — how much of the protein is loose, unstructured chain — differs between
+our successes and our failures by **0.000**. Not a small amount. Zero to three
+decimal places.
+
+**Second, and this is the real finding: we have one protein in our records
+twice, with opposite outcomes.** An enzyme called acid phosphatase. One
+laboratory added a helper called PDI and production improved four-fold. Another
+laboratory added a helper called BiP and nothing happened.
+
+**Same protein. Same sequence. Every measurement identical, to every decimal
+place.** Opposite results.
+
+## 5. How it works
+
+**The shoe-fitter analogy breaks here, and it breaks usefully.**
+
+A shoe-fitter measures your foot and names a fitting. That works because your
+foot has a fitting — one right answer sitting inside the measurements, waiting
+to be read out.
+
+But our records say: this foot needs the arch support, **and** this foot does not
+need the wide fitting. **Both true at once.** No measurement of the foot can
+produce both answers, because a measurement of the foot gives one number and we
+need two different verdicts.
+
+The fitter was never asking a question about the foot alone. **It was always
+asking a question about a foot and a fitting together.** "Does this foot need the
+arch support?" and "does this foot need the wide fitting?" are two separate
+questions, and we had been building a machine that answers only one of them and
+then applies that single answer to everything.
+
+So the thing we predict changes shape:
+
+| What we were building | What we must build |
+|---|---|
+| protein in, list of needs out | protein **plus one specific modification** in, yes or no out |
+| one verdict per protein | one verdict per protein-and-modification pair |
+| trained on proteins | trained on **attempts** |
+
+**This is not a setback dressed up as a lesson.** It is a constraint we now know
+is real, established by a counterexample sitting in data we already had, and it
+needs only that one row to be certain. It would have been found eventually — by
+a reviewer, or by the tool quietly failing.
+
+## 6. The diagram
+
+```mermaid
+flowchart TD
+    P[Acid phosphatase<br/>one protein, one sequence] --> M[Every measurement<br/>we can take from it]
+    M --> W{Old design:<br/>what does this<br/>protein need?}
+    W --> X[One answer.<br/>Cannot be both]
+    P --> N1[Protein + add PDI]
+    P --> N2[Protein + add BiP]
+    N1 --> R1[Published: helped 4-fold]
+    N2 --> R2[Published: did nothing]
+    N1 --> Y{New design:<br/>does THIS change<br/>help THIS protein?}
+    N2 --> Y
+    Y --> Z[Two questions,<br/>two answers, both right]
+    style W fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style Y fill:#2563eb,stroke:#1e40af,color:#ffffff
+    style X fill:#78716c,stroke:#57534e,color:#ffffff
+```
+
+**The red box is what we had. The blue box is what we are moving to.** The two
+published results on the left are both real, from two different papers, and the
+red box cannot produce both of them.
+
+## 7. What you have now
+
+**Working today:**
+
+- [`scripts/secrify_features.py`](../scripts/secrify_features.py) — runs in about
+  a second and prints the whole test, including the counterexample and its own
+  warnings. Open it and you would see seven columns of numbers for seventeen
+  proteins, and a section explaining why the numbers do not mean what they look
+  like they mean.
+- [`reports/06-secrify-feature-test.md`](../reports/06-secrify-feature-test.md) —
+  the result in tables, every number with its denominator. This is the file to
+  read if you want the evidence rather than the story.
+
+**Changed:**
+
+- [`params/parameters-v1.json`](../params/parameters-v1.json) — the four
+  measurement scales are now registered, each traceable to the 1973–1988 paper it
+  came from, each labelled **grade C** (a published number from non-yeast
+  proteins, transferred to yeast unchecked). **None of them is used by the
+  chassis.** They are used by the test and nothing else.
+
+**Not changed, deliberately:** the tool itself. The score is still **right fix
+named 8 times out of 8, named for 18 of 18 proteins, 0 of 2 pairs told apart.**
+
+## 8. A mistake in my own test, found while running it
+
+The script asked the records for every case where a laboratory tried something
+and reported what happened. The records write failures as `not_helped`. My
+script looked for `not helped`, with a space. **It silently found none, and
+printed a comparison of 11 successes against 1 failure** — a lopsided table that
+looked like a real result.
+
+I caught it because 11-against-1 was not the ratio I knew the records to have.
+The script now **prints any row it cannot classify**, loudly, so the same class of
+error announces itself instead of producing a plausible table. The bad table is
+not in the report.
+
+**You should weight this appropriately.** It was caught by my knowing the data,
+not by any check. A different wrong string in a different file would not have
+been caught the same way.
+
+## 9. Decisions made, and why
+
+| Decision | What we gave up | Why |
+|---|---|---|
+| Predict per protein-**and**-modification, not per protein | A simpler tool and a simpler dataset | A counterexample in our own data makes the simpler one impossible. One row is enough |
+| Test the 2021 measurements before building on them | Three weeks of faster-feeling progress | They showed no signal on our data. Finding that after building would have cost the three weeks and the credibility |
+| Register the four scales as grade C anyway | Calling them better than they are | They are from 1973–1988 surveys of non-yeast proteins. The grade says so, and the tool does not use them |
+| Report no statistical significance at all | A number that would look like proof | 11 against 6, one protein in both groups, and failures are under-published. A p-value here would mislead you, and you cannot check it |
+| Keep the 2021 study as an input, not discard it | A clean story either way | Its measurements failing on 17 proteins is not the same as them being wrong. 17 is too few to reject anything |
+
+## 10. Jargon decoder
+
+| Term | Plain meaning |
+|---|---|
+| **BiP, PDI** | two different helper proteins a cell can be given extra of. They do different jobs; a protein may need one, both or neither |
+| **acid phosphatase** | the enzyme that appears twice in our records with opposite outcomes. It is from a fungus and is otherwise unremarkable, which is the point |
+| **counterexample** | a single case that makes a claim impossible. Needs no statistics — one is enough |
+| **coil propensity** | how much of a protein is loose, unstructured chain rather than a fixed shape. The 2021 study's most confident measurement. Separates our two groups by zero |
+| **grade C** | our label for: a published number, measured in something other than yeast, used in yeast without checking |
+| **denominator** | the "out of what". 3 agreements out of 7 measurements, when 3.5 was expected by luck |
+| **discrimination** | can the tool tell two cases apart. Still 0 out of 2 |
+
+## 11. What is next, and what could go wrong
+
+**Next:** rebuild the tool's answer so that each possible modification is asked
+about separately and can be answered no. That was already the plan; what changed
+is that the question each module asks now takes the module's own identity as an
+input instead of reading one verdict off the protein.
+
+**What could go wrong, honestly:**
+
+- **We have 17 attempt-records. We need hundreds.** Predicting per
+  protein-and-modification pair multiplies how much data the problem needs, and
+  we just multiplied the requirement without adding any data. **This makes the
+  hardest phase harder, not easier.**
+- **11 of our 17 records are successes.** Not because modifications usually work
+  — because papers reporting failures are rarer. Any tool trained on this learns
+  to say yes.
+- **The circularity trap is still not guarded.** The 1,137 free worked examples
+  inside the published cell model were written by human curators. If they used our
+  reasoning, we teach the tool its own prejudice. **Still not designed.** Still
+  the most likely way this project produces something that looks good and is worth
+  nothing.
+- **My own test had a silent-drop bug for its first run.** Fixed, and the fix
+  makes that class loud. Other scripts in this project have not been checked for
+  the same pattern.
+
+---
+
 
 # 2026-12-05 — What I am proposing, in plain language
 
@@ -268,6 +460,7 @@ anything else.**
 
 ---
 
+
 # 2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined
 
 Deliverable: [`protocol/achievability-and-goal-v2.md`](../protocol/achievability-and-goal-v2.md).
@@ -418,6 +611,7 @@ belongs in the paper, not in a reviewer's report.
   The check must come before any fitting and **is not designed.**
 
 ---
+
 
 # 2026-11-11 — P0 of the plan: six inputs bound, two absent, and two of our own layers caught out
 
@@ -627,6 +821,7 @@ invented by taking a logarithm.
 
 ---
 
+
 # 2026-11-06 — The goal restated by the owner, and one distinction preserved
 
 Not a build. A direction-setting entry, recorded because in six weeks the
@@ -751,6 +946,7 @@ discrimination.
   produces one.
 
 ---
+
 
 # 2026-11-06 — The chassis's judgement is scored, and it fails the test it was given
 
@@ -920,6 +1116,7 @@ chassis.**
   architecturally similar scFv pair that diverged under identical engineering.
 
 ---
+
 
 # 2026-11-06 — The validation set is frozen, and the freeze found the problem
 
@@ -1092,6 +1289,7 @@ scoring table counting that as success measures nothing.
 
 ---
 
+
 # 2026-11-05 — The chassis consumes the layer, and a known error is finally out
 
 Records: `chassis/chassis-v1.json` schema 1.1,
@@ -1235,6 +1433,7 @@ both MATLAB"* is gone, because it has been false for a week.
   perception, and it is the largest piece of unstarted work in the project.
 
 ---
+
 
 # 2026-11-04 — The elongation layer is tested against real cells, and it half fails
 
@@ -1385,6 +1584,7 @@ data on our own inference is not something this project does.
   script prints its own retrieval commands rather than shipping the data.
 
 ---
+
 
 # 2026-11-03 — The layers get a method, and the method indicts our own code
 
@@ -1588,6 +1788,7 @@ this project could look data-rich and be superficial.
 
 ---
 
+
 # 2026-11-03 — Everything so far, in plain language
 
 Not new work. An account of the whole project for rereading cold, replacing the
@@ -1781,6 +1982,7 @@ predictions before reading the answers**, or the test proves nothing.
 
 ---
 
+
 # 2026-10-28 — The goal is set, and the test that would falsify it is feasible
 
 Records: [`protocol/goal-definition-v1.md`](../protocol/goal-definition-v1.md),
@@ -1892,6 +2094,7 @@ over-prescribes.** Any score must say which it is.
 
 ---
 
+
 # 2026-10-24 — MATLAB was never the obstacle
 
 Record: [`scripts/pcsec.py`](../scripts/pcsec.py), and the correction appended to
@@ -1981,6 +2184,7 @@ checked.**
 
 ---
 
+
 # 2026-10-24 — Physics added, and it overturned one of our own conclusions
 
 Records: [`protocol/theory-stack-v1.md`](../protocol/theory-stack-v1.md),
@@ -2066,6 +2270,7 @@ MATLAB access has gone from an inconvenience to **the central obstacle**.
   problem that is not a physics problem.
 
 ---
+
 
 # 2026-10-24 — The whole project in plain language
 
@@ -2247,6 +2452,7 @@ test now exists to check that, which it did not a day ago.
 
 ---
 
+
 # 2026-10-24 — The chassis becomes an object, and the first code runs
 
 Records: [`protocol/computational-chassis-v1.md`](../protocol/computational-chassis-v1.md),
@@ -2362,6 +2568,7 @@ need SignalP and DeepTMHMM.
 
 ---
 
+
 # 2026-10-23 — It is a tool, and the data layer it needs already exists
 
 Record: [`protocol/tool-spec-v1.md`](../protocol/tool-spec-v1.md).
@@ -2462,6 +2669,7 @@ stronger practical one** — and it needs no laboratory, which is the whole poin
 - Quotes are from README files and abstracts, not full papers.
 
 ---
+
 
 # 2026-10-23 — The idea sharpened: proteins, and a design layer that reads data
 
@@ -2587,6 +2795,7 @@ committing.
 
 ---
 
+
 # 2026-10-21 — A candidate named: the rules choose yeast
 
 Record: [`protocol/candidate-assessment-v1.md`](../protocol/candidate-assessment-v1.md).
@@ -2635,6 +2844,7 @@ does not exist** - the point of naming a candidate is to say what it still lacks
 
 ---
 
+
 # 2026-10-20 — Control solved, and a number keeps appearing
 
 Record: [`protocol/regulatory-capacity-v1.md`](../protocol/regulatory-capacity-v1.md).
@@ -2682,6 +2892,7 @@ leak across 37 silent capabilities is unquantified and could be the real ceiling
 
 ---
 
+
 # 2026-10-20 — The budget question, answered: switchable or nothing
 
 Record: [`protocol/proteome-budget-v1.md`](../protocol/proteome-budget-v1.md),
@@ -2723,6 +2934,7 @@ argument, not a measurement. The 5–12 figure is reasoned from the capability s
 not from data. Costs are treated as additive, which they may not be.
 
 ---
+
 
 # 2026-10-20 — Conflicts found: the minimal-cell route is wrong
 
@@ -2773,6 +2985,7 @@ have not been checked against full papers.
 
 ---
 
+
 # 2026-10-20 — The checklist exists: 37 capabilities
 
 Short entry. The record itself is the file, not this summary.
@@ -2806,6 +3019,7 @@ full papers.
 plausibility. This keeps the list defensible and stops it growing without limit.
 
 ---
+
 
 # 2026-10-20 — The target is a universal chassis
 
@@ -2940,6 +3154,7 @@ list of what you would have to add.
   if the course is still wanted.
 
 ---
+
 
 # 2026-10-20 — How we got here, and what HostMatch is
 
@@ -3078,6 +3293,7 @@ means the dataset and model are the whole point, and a separate, simpler project
 is needed for the course in January.
 
 ---
+
 
 # 2026-10-17 — The big database does not have what we needed
 
