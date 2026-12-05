@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "registry_id": "UCP-1-PARAMS",
   "created": "2026-11-03",
   "what_this_is": "Every number the chassis tool uses to make a decision, with where it came from. A layer of the theory stack counts as established only when all of its parameters are registered here. The registry exists because the project's own theory-stack document concluded that the equations are published and the parameters are the actual work; an unregistered number is a number nobody can check.",
@@ -437,6 +437,90 @@
       "grade": "B",
       "used_by": [],
       "notes": "77 yeast cytoplasmic tRNAs with a recorded anticodon, 41 distinct. 23 of 77 (30%) carry a MODIFIED wobble base; only 3 carry plain inosine and 7 are recorded as unmodified A. scripts/elongation.py applies the inosine penalties in PRM-tai-s-values wherever the tRNA GENE encodes A34, which is the standard tAI assumption and is not uniformly true in this table. That is a candidate explanation for the layer's known magnitude failure (predicted spread 27000x against a measured 2.7x). NOT TESTED: nothing has been changed and no retest has been run."
+    },
+    {
+      "id": "PRM-aa-helix-propensity",
+      "name": "Normalized frequency of alpha-helix, per amino acid",
+      "symbol": "P_helix",
+      "value": "20 per-residue values, read at run time from data/aaindex/aaindex1 by accession CHOP780201",
+      "unit": "dimensionless index, scale defined by the originating publication",
+      "organism_measured_in": "not organism-specific; derived from surveys of globular protein structures, overwhelmingly not yeast",
+      "organism_used_for": "S. cerevisiae heterologous proteins",
+      "transfer_assumption": true,
+      "source_type": "named public database",
+      "source_recorded_in": "scripts/secrify_features.py",
+      "source_quote": null,
+      "primary_citation": "Chou, P.Y. and Fasman, G.D. Prediction of the secondary structure of proteins from their amino acid sequence. Adv. Enzymol. 47, 45-148 (1978).",
+      "citation_status": "AAindex accession CHOP780201 (Kawashima & Kanehisa). The accession and its citation line are read from the database file at run time and printed by the script; the primary publication itself has NOT been read by this project.",
+      "uncertainty": null,
+      "grade": "C",
+      "used_by": [
+        "scripts/secrify_features.py"
+      ],
+      "notes": "SECRiFY (Nat Commun 2021, doi:10.1038/s41467-021-26720-y) reports secretable fragments have LOWER alpha-helical propensity, p = 2.95e-124. Grade C because the scale is a published constant derived from non-yeast structures and transferred here unchecked. NOT USED by scripts/chassis_resolve.py: nothing in these four parameters is wired into any chassis prediction."
+    },
+    {
+      "id": "PRM-aa-coil-propensity",
+      "name": "Normalized frequency of coil, per amino acid",
+      "symbol": "P_coil",
+      "value": "20 per-residue values, read at run time from data/aaindex/aaindex1 by accession NAGK730103",
+      "unit": "dimensionless index, scale defined by the originating publication",
+      "organism_measured_in": "not organism-specific; derived from surveys of globular protein structures, overwhelmingly not yeast",
+      "organism_used_for": "S. cerevisiae heterologous proteins",
+      "transfer_assumption": true,
+      "source_type": "named public database",
+      "source_recorded_in": "scripts/secrify_features.py",
+      "source_quote": null,
+      "primary_citation": "Nagano, K. Local analysis of the mechanism of protein folding. I. J. Mol. Biol. 75, 401-420 (1973).",
+      "citation_status": "AAindex accession NAGK730103 (Kawashima & Kanehisa). The accession and its citation line are read from the database file at run time and printed by the script; the primary publication itself has NOT been read by this project.",
+      "uncertainty": null,
+      "grade": "C",
+      "used_by": [
+        "scripts/secrify_features.py"
+      ],
+      "notes": "SECRiFY reports secretable fragments have HIGHER coil propensity, p = 1.99e-127. On our 17 proteins the helped/failed difference in this feature is 0.000. Grade C because the scale is a published constant derived from non-yeast structures and transferred here unchecked. NOT USED by scripts/chassis_resolve.py: nothing in these four parameters is wired into any chassis prediction."
+    },
+    {
+      "id": "PRM-aa-flexibility",
+      "name": "Average flexibility index, per amino acid",
+      "symbol": "B_flex",
+      "value": "20 per-residue values, read at run time from data/aaindex/aaindex1 by accession BHAR880101",
+      "unit": "dimensionless index, scale defined by the originating publication",
+      "organism_measured_in": "not organism-specific; derived from surveys of globular protein structures, overwhelmingly not yeast",
+      "organism_used_for": "S. cerevisiae heterologous proteins",
+      "transfer_assumption": true,
+      "source_type": "named public database",
+      "source_recorded_in": "scripts/secrify_features.py",
+      "source_quote": null,
+      "primary_citation": "Bhaskaran, R. and Ponnuswamy, P.K. Positional flexibilities of amino acid residues in globular proteins. Int. J. Peptide Protein Res. 32, 241-255 (1988).",
+      "citation_status": "AAindex accession BHAR880101 (Kawashima & Kanehisa). The accession and its citation line are read from the database file at run time and printed by the script; the primary publication itself has NOT been read by this project.",
+      "uncertainty": null,
+      "grade": "C",
+      "used_by": [
+        "scripts/secrify_features.py"
+      ],
+      "notes": "Stands for the backbone flexibility / disorder direction SECRiFY reports. Their paper used predicted disorder, not this index, so this is a PROXY and not their feature. Grade C because the scale is a published constant derived from non-yeast structures and transferred here unchecked. NOT USED by scripts/chassis_resolve.py: nothing in these four parameters is wired into any chassis prediction."
+    },
+    {
+      "id": "PRM-aa-sidechain-volume",
+      "name": "Side chain volume, per amino acid",
+      "symbol": "V_sc",
+      "value": "20 per-residue values, read at run time from data/aaindex/aaindex1 by accession KRIW790103",
+      "unit": "dimensionless index, scale defined by the originating publication",
+      "organism_measured_in": "not organism-specific; derived from surveys of globular protein structures, overwhelmingly not yeast",
+      "organism_used_for": "S. cerevisiae heterologous proteins",
+      "transfer_assumption": true,
+      "source_type": "named public database",
+      "source_recorded_in": "scripts/secrify_features.py",
+      "source_quote": null,
+      "primary_citation": "Krigbaum, W.R. and Komoriya, A. Local interactions as a structure determinant for protein molecules: II. Biochim. Biophys. Acta 576, 204-228 (1979).",
+      "citation_status": "AAindex accession KRIW790103 (Kawashima & Kanehisa). The accession and its citation line are read from the database file at run time and printed by the script; the primary publication itself has NOT been read by this project.",
+      "uncertainty": null,
+      "grade": "C",
+      "used_by": [
+        "scripts/secrify_features.py"
+      ],
+      "notes": "Stands for the residue-size direction SECRiFY reports (secretable fragments biased toward smaller residues). Grade C because the scale is a published constant derived from non-yeast structures and transferred here unchecked. NOT USED by scripts/chassis_resolve.py: nothing in these four parameters is wired into any chassis prediction."
     }
   ],
   "what_this_registry_does_not_contain": [
@@ -445,6 +529,7 @@
     "Uncertainty ranges for most entries. Most sources state a single number, and this registry does not invent a spread for them.",
     "Primary publication identifiers for the four numeric constants inherited from earlier protocol documents: the yeast and E. coli proteome ceilings, the single-protein ceiling, and the regulator count. The quotes were recorded; the papers were not. The audit counts five sourced parameters without an identified paper, the fifth being the glycosylation sequon motif, which is an established consensus rather than one measurement. Until this is fixed a reader cannot independently verify the project's load-bearing constants."
   ],
-  "last_updated": "2026-11-11",
-  "what_changed_in_1_1": "P0 of the master plan added five parameters, including the registry's first grade-A entry (the absolute yeast proteome, which carries a measured spread). Every new parameter has an empty used_by: they are registered and nothing reads them yet, which is the honest state and is deliberately visible."
+  "last_updated": "2026-12-05",
+  "what_changed_in_1_1": "P0 of the master plan added five parameters, including the registry's first grade-A entry (the absolute yeast proteome, which carries a measured spread). Every new parameter has an empty used_by: they are registered and nothing reads them yet, which is the honest state and is deliberately visible.",
+  "what_changed_in_1_2": "Four AAindex amino-acid property scales registered, all grade C. They are used only by scripts/secrify_features.py, a test, and by no chassis prediction. Registered because that script computes numbers from them and the registry's rule is that a number used by code is a number that must be traceable."
 }

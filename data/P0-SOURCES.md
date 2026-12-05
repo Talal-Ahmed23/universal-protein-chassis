@@ -47,3 +47,16 @@ python -I scripts/p0_inventory.py
 **Retrieved 2026-11-11.** None of these sources is versioned by the provider in
 a way this project can pin, so a later fetch may differ. If a number in the
 inventory stops reproducing, that is the first thing to check.
+
+## AAindex1 — amino-acid property scales (added 2026-12-05, for reports/06)
+
+```
+mkdir -p data/aaindex
+curl -sL -o data/aaindex/aaindex1 \
+  https://www.genome.jp/ftp/db/community/aaindex/aaindex1
+```
+
+566 entries. `scripts/secrify_features.py` reads five by accession
+(`CHOP780201`, `NAGK730103`, `BHAR880101`, `KRIW790103`; `FAUJ880103` resolved but
+unused) and prints each one's citation line, so the numbers it uses are checkable
+against this file. Not versioned by the provider.

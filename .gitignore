@@ -36,3 +36,4 @@ data/gardin/*.xml
 # downloaded third-party binary models and spreadsheets (P0), fetched per data/P0-SOURCES.md
 data/ecmodels/*.mat
 data/proteome/*.xlsx
+data/aaindex/aaindex1
