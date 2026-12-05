@@ -4,28 +4,626 @@ The durable record. Newest checkpoint at the top. Each entry is written to be
 readable without the conversation it came from.
 
 ## Checkpoints
-1. **2026-11-06 - The goal restated by the owner, and one distinction preserved** (below)
-1. **2026-11-06 - Judgement scored: recall 100%, discrimination 0 of 2** (below)
-1. **2026-11-06 - The validation set is frozen, and the freeze found the problem** (below)
-1. **2026-11-05 - The chassis consumes the layer, and a known error is out** (below)
-1. **2026-11-04 - The elongation layer is tested against real cells** (below)
-1. **2026-11-03 - The layers get a method, and the method indicts our own code** (below)
-1. **2026-11-03 - Everything so far, in plain language** (below)
-1. **2026-10-28 - The goal is set: the virtual chassis** (below)
-1. **2026-10-24 - MATLAB was never the obstacle** (below)
-1. **2026-10-24 - Physics added, and it overturned a conclusion** (below)
-1. **2026-10-24 - The whole project in plain language** (below)
-1. **2026-10-24 - The chassis becomes an object, and the first code runs** (below)
-1. **2026-10-23 - It is a tool, and its data layer already exists** (below)
-1. **2026-10-23 - Idea sharpened: proteins, and a data-driven design layer** (below)
-1. **2026-10-21 — A candidate named: the rules choose yeast** (below)
-2. **2026-10-20 — Control solved, and a number keeps appearing**
-2. **2026-10-20 — The budget question, answered: switchable or nothing**
-2. **2026-10-20 — Conflicts found: the minimal-cell route is wrong**
-3. **2026-10-20 — The checklist exists: 37 capabilities**
-3. **2026-10-20 — The target is a universal chassis**
-4. **2026-10-20 — How we got here, and what HostMatch is**
-5. **2026-10-17 — The big database does not have what we needed**
+
+1. **2026-12-05 — What I am proposing, in plain language**
+1. **2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined**
+1. **2026-11-11 — P0 of the plan: six inputs bound, two absent, and two of our own layers caught out**
+1. **2026-11-06 — The goal restated by the owner, and one distinction preserved**
+1. **2026-11-06 — The chassis's judgement is scored, and it fails the test it was given**
+1. **2026-11-06 — The validation set is frozen, and the freeze found the problem**
+1. **2026-11-05 — The chassis consumes the layer, and a known error is finally out**
+1. **2026-11-04 — The elongation layer is tested against real cells, and it half fails**
+1. **2026-11-03 — The layers get a method, and the method indicts our own code**
+1. **2026-11-03 — Everything so far, in plain language**
+1. **2026-10-28 — The goal is set, and the test that would falsify it is feasible**
+1. **2026-10-24 — MATLAB was never the obstacle**
+1. **2026-10-24 — Physics added, and it overturned one of our own conclusions**
+1. **2026-10-24 — The whole project in plain language**
+1. **2026-10-24 — The chassis becomes an object, and the first code runs**
+1. **2026-10-23 — It is a tool, and the data layer it needs already exists**
+1. **2026-10-23 — The idea sharpened: proteins, and a design layer that reads data**
+1. **2026-10-21 — A candidate named: the rules choose yeast**
+1. **2026-10-20 — Control solved, and a number keeps appearing**
+1. **2026-10-20 — The budget question, answered: switchable or nothing**
+1. **2026-10-20 — Conflicts found: the minimal-cell route is wrong**
+1. **2026-10-20 — The checklist exists: 37 capabilities**
+1. **2026-10-20 — The target is a universal chassis**
+1. **2026-10-20 — How we got here, and what HostMatch is**
+1. **2026-10-17 — The big database does not have what we needed**
+
+---
+
+# 2026-12-05 — What I am proposing, in plain language
+
+A checkpoint written to be read on its own, with no code and no jargon that
+isn't explained where it appears.
+
+## 1. Where we are
+
+We have stopped trying to build one super-cell that makes every protein, and
+started building the thing that tells you what *your* protein needs from a cell.
+
+## 2. What this project is for
+
+You want to be able to tell someone: *bring me your protein, and I will tell you
+how to make it.* Winning looks like four things, which you chose: a tool that
+demonstrably works, a paper, a specification a laboratory could build from, and
+instructions a robot could execute.
+
+**None of those need one cell that makes everything.** All four need a tool that
+can tell two different proteins apart. That distinction is the whole of this
+checkpoint.
+
+## 3. Why this step
+
+You asked whether a universal protein chassis is actually achievable before
+committing more months to it. **That was the right question at the right time,
+and it has changed the project.**
+
+Had we skipped it, we would have spent the next six months making a tool deeper
+and more impressive while it continued to give every protein the same answer —
+and we would have been building toward a claim that the published literature
+already contradicts. The failure mode is not wasted effort. It is **confident
+wasted effort**, which is worse, because it looks like progress.
+
+## 4. What we actually did
+
+I read what the field has established, and three things came back.
+
+**First, a mistake of mine.** Our plan recorded that nobody had built a tool to
+predict whether a protein can be secreted from yeast. **That was wrong.** A
+Belgian group published one in 2021. They tested **over a hundred thousand
+protein pieces** in two different yeasts and built a predictor that is right
+about **78 times out of 100** (they call the method *SECRiFY*; the 78-out-of-100
+figure is an *AUROC*, a score where 50 is coin-flipping and 100 is perfect).
+
+My earlier search was too shallow. I have struck the claim in the plan rather
+than quietly editing it.
+
+**Second, the field agrees with you that this is a real problem — and says
+nobody has solved it.** A 2025 review in *Trends in Biotechnology*, written by
+people who build the robots and the models, says in its own words that getting
+proteins made is still *"experience-guided trial and error"*, that *"there is
+currently no predictive model"* of what will work, and that existing tools look
+at **one factor in one host**. They also ask the community to build a
+**scoreboard** — a shared, fair test that competing tools can be measured on.
+No such scoreboard exists.
+
+**Third, the field also says a universal cell is not coming.** A 2024 review
+devoted to yeast protein production states plainly that a universal yeast
+chassis *"is still a challenge due to the varying properties of different
+proteins."* There is even a name for the obstacle: the **chassis effect** — the
+same genetic design behaves differently in different cells.
+
+## 5. How it works
+
+**The analogy: stop building one shoe, start building the shoe-fitter.**
+
+Imagine you set out to design a single shoe that fits everybody. You would fail,
+and not because you weren't clever enough. **Feet genuinely differ.** A shoe
+that fits a wide foot pinches a narrow one. Make it wider and it falls off the
+narrow foot. **The two requirements are in direct conflict**, so no amount of
+craftsmanship resolves them.
+
+That is exactly our situation, and we have the measurements to prove it:
+
+| What happened in a real published experiment | What it means for the one-shoe plan |
+|---|---|
+| Adding a helper protein called BiP improved production of one enzyme | the "wide shoe" helps some feet |
+| The **same** helper made a different enzyme worse — it piled up inside the cell and never came out | the same shoe **injures** another foot |
+| A helper called PDI improved a third protein four-fold, while BiP did nothing for it | different feet need **different** adjustments |
+| Two antibody fragments with near-identical architecture responded in opposite ways | you cannot tell the foot by glancing at it |
+
+**So the valuable thing is not the shoe. It is the person in the shop who
+measures your foot and says: you need the wide fitting, you do not need the arch
+support, and I'm confident about the first and guessing about the second.**
+
+That person is what we are building. In our case:
+
+- **Your foot** = your protein's sequence
+- **The measurements they take** = features computed from that sequence — how
+  tightly it folds, how floppy it is, how many of its chemical cross-links it
+  needs made, how big it is
+- **The fittings they recommend** = specific cell modifications — add PDI, add
+  BiP, change the export tag, add gene copies, or **nothing at all**
+- **Saying "you don't need the arch support"** = the part no existing tool does,
+  and the part that is actually worth money, because it stops you spending three
+  weeks adding something useless
+
+The technical name for this is a **conditional host-requirement predictor**.
+*Conditional* just means **the answer is allowed to be no.** Right now ours
+always says yes, which is why it is useless — a shoe-fitter who recommends every
+fitting to every customer has told you nothing.
+
+### Where the training examples come from, which is the clever part
+
+To teach the shoe-fitter, you need examples of feet with the right fitting
+already written down. We have three sources, and the second is unusual:
+
+1. **The 2021 yeast study** gives us the *measurements* that are known to
+   matter. We take their published list rather than rediscovering it.
+2. **A published computer model of yeast, already on our disk, contains 1,137
+   yeast proteins each with a hand-recorded list of exactly which cellular
+   machinery it passes through.** A third of them need BiP. An eighth need PDI.
+   **Those lists are precisely the answers we want the tool to produce** — 1,137
+   worked examples, free.
+3. **Our 18 published experiments** stay locked away as the exam. Never used for
+   teaching.
+
+**The honest catch, and it is the biggest risk in the project.** Those 1,137
+lists were written by human curators, not measured in a laboratory. If those
+curators decided "this protein needs BiP" using the same reasoning our tool
+already uses, then we would be teaching the tool its own prejudice and it would
+score well for no reason at all. **We have to design a check for that before any
+teaching happens, and that check does not exist yet.**
+
+## 6. The diagram
+
+```mermaid
+flowchart TD
+    A[Your protein's sequence] -->|measurements taken from it| B[The fitter]
+    T1[1,137 proteins with their<br/>machinery already recorded] -->|worked examples| B
+    T2[2021 yeast study:<br/>100,000 pieces tested] -->|which measurements matter| B
+    B --> C{Does this protein<br/>need help?}
+    C -->|no| D[Needs nothing.<br/>Save three weeks]
+    C -->|yes| E[Needs PDI, not BiP.<br/>With a confidence level]
+    D --> F[Exam: 18 locked-away<br/>published experiments]
+    E --> F
+    F -->|does it tell two<br/>proteins apart?| G[The scoreboard<br/>nobody has built]
+    style B fill:#2563eb,stroke:#1e40af,color:#ffffff
+    style C fill:#7c3aed,stroke:#5b21b6,color:#ffffff
+```
+
+**"The fitter" is where we are now** — it exists, it runs, and it currently
+answers "yes, needs help" to every protein, which is why the arrow to "needs
+nothing" is a plan and not a working thing.
+
+## 7. What you have now
+
+**Working today:**
+
+- [`scripts/chassis_resolve.py`](../scripts/chassis_resolve.py) — the fitter.
+  Reads a protein and names what it needs. **Its answers do not yet vary enough
+  to be useful.**
+- [`scripts/score_validation.py`](../scripts/score_validation.py) — the exam
+  marker. It **refuses to mark** if the answers were changed after the fact.
+- Two published cell models on disk, both of which load and solve in under a
+  second on a laptop.
+
+**Written down, not yet built:**
+
+- [`protocol/achievability-and-goal-v2.md`](../protocol/achievability-and-goal-v2.md)
+  — the full evidence for everything above, with every source named. Open it to
+  see the quotations from the reviews.
+- [`protocol/masterplan-v1.md`](../protocol/masterplan-v1.md) — the eight-phase
+  plan, now with my wrong paragraph struck through and corrected in place.
+
+**The score, unchanged by any of this work:** the tool names the right fix
+**8 times out of 8** when it can express the fix at all — which sounds excellent
+and is not, because it names that fix for **18 out of 18** proteins. Asked to
+tell two proteins apart on **2** occasions where the real answer differed, it
+got **0 of 2**.
+
+## 8. Decisions made, and why
+
+| Decision | What we gave up | Why |
+|---|---|---|
+| Stop claiming one cell can make any protein | The original headline | Contradicted in print, and contradicted by six of our own campaign results. Keeping it would make every later claim suspect |
+| Build the fitter, not the shoe | A grander-sounding goal | The fitter is the open question; the cell is just where its answers get applied |
+| Use the 2021 study's published measurements | The satisfaction of finding our own | They tested 100,000 pieces in two yeasts. Pride is not a method |
+| That study becomes a *second* bar to clear | An easier test | Beating "recommend everything to everyone" is no longer enough to publish |
+| Mix cell-biology reasoning with pattern-learning | Pure first-principles biology | A 2025 study showed pattern-learning wins on familiar proteins and loses on unfamiliar ones, while biology-based reasoning does the opposite. We need both, for different reasons |
+| The scoreboard paper goes first | Leading with the tool | The field asked for a scoreboard in print and nobody built one. That is publishable even if our tool fails |
+
+**The fifth row is a correction to something I have been telling you for weeks.**
+I treated "go deeper into the physics" as the route to a better tool. **Depth is
+the route to a tool that works on proteins it has never seen** — which is the
+real use case — **but it will lose on familiar proteins to a method that knows
+no biology at all.** That is not what I expected and you should know it.
+
+## 9. Jargon decoder
+
+| Term | Plain meaning |
+|---|---|
+| **chassis** | the cell you put your genetic design into |
+| **host** | the same thing, from the protein's point of view |
+| **heterologous** | foreign — a protein being made in a cell it didn't come from |
+| **secretion** | the cell pushing the finished protein out through its wall, so you can collect it without breaking the cell open |
+| **BiP, PDI** | helper proteins inside the cell that assist folding. Different proteins need different ones, or neither |
+| **conditional** | the answer is allowed to be "no" |
+| **discrimination** | can the tool tell two different proteins apart? Our current score: 0 out of 2 |
+| **recall** | when there was a right answer, did the tool say it? Ours: 8 of 8 — and meaningless, because it says it every time |
+| **AUROC** | a score from 50 (coin flip) to 100 (perfect). The 2021 study reached 78 |
+| **the chassis effect** | the published name for the fact that the same design behaves differently in different cells |
+| **grade A to D** | our own labels for how trustworthy a number is. A = measured in yeast with a paper and an error bar. D = we made it up because the code needed something |
+| **frozen / pre-registered** | the predictions were sealed and fingerprinted before the answers were looked up, so they cannot be quietly adjusted afterwards |
+
+## 10. What is next, and what could go wrong
+
+**Next, in order:** make the fitter capable of saying "no" to some proteins and
+"yes" to others; feed it the 2021 study's measurements; add an answer that means
+"this protein needs nothing"; then re-sit the exam. **The pass mark was set in
+advance: tell at least one of the two proteins apart, without getting worse at
+anything else.**
+
+**What could go wrong, honestly:**
+
+- **The circularity trap.** If those 1,137 curated lists were written using the
+  same reasoning our tool uses, we teach it its own prejudice and the score
+  improves for nothing. **The guard against this is not designed.** This is the
+  most likely way this project produces something that looks good and is worth
+  nothing.
+- **The 2021 study tested short pieces, 50 to 100 building blocks long, not
+  whole proteins.** Whether its measurements work on a real full-length product
+  is **untested — by them and by us.**
+- **Their predictor is weak at saying no.** When it predicts "cannot be
+  secreted" it is right only 40 to 73 times out of 100. Since saying no is
+  exactly the thing we want to do well, we may be inheriting a weakness.
+- **We cannot do laboratory work.** Every claim this project makes will rest on
+  predicting experiments other people publish. **That is a real ceiling**, and it
+  belongs in our paper rather than in a reviewer's complaint.
+- **Two of the five reviews I cited, I read only in part.** The two most
+  load-bearing I read substantially. The others could contain a qualification I
+  have not seen.
+
+---
+
+# 2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined
+
+Deliverable: [`protocol/achievability-and-goal-v2.md`](../protocol/achievability-and-goal-v2.md).
+[`protocol/masterplan-v1.md`](../protocol/masterplan-v1.md) corrected in place.
+
+## The correction that came first
+
+The master plan said a literature search for yeast secretability predictors
+"returned essentially nothing applicable." **That was wrong, and the search was
+mine.** SECRiFY (*Nat Commun* 2021) screened over 100,000 protein fragments in
+*S. cerevisiae* **and** *P. pastoris*, trained classifiers to **AUROC 0.78**,
+and named the features: secretable fragments are **less helical, more
+disordered, smaller-residued and more negatively charged**. Every finding
+reproduced in the second species.
+
+So the ground was not empty. The plan's single largest risk estimate — eight to
+sixteen weeks to find a discriminating axis from scratch — was priced against a
+gap that is partly already filled.
+
+**This does not sink the project. It relocates it, onto better ground.**
+
+## Is a universal protein chassis achievable?
+
+**The strong version — one cell, any protein — is not, and the field says so in
+print.** A 2024 *Microbial Cell Factories* review devoted to yeast protein
+production states that a universal yeast chassis "is still a challenge **due to
+the varying properties of different proteins**." The obstacle has a name in the
+literature: the **chassis effect**, or context dependency. An October 2025 *ACS
+Synthetic Biology* review says predicting expression in vivo "remains a major
+challenge due to host–construct interactions."
+
+**Our own data said it first, and it is worth more to us than the citations.**
+BiP made glucose oxidase *worse*. PDI helped acid phosphatase four-fold while
+BiP did nothing — same protein, two papers. PDI helped β-glucosidase and BiP
+hurt it. **A cell optimised for one protein is measurably worse for another.**
+The optima conflict. That is a property of the system, not a gap in our
+knowledge.
+
+**The strong claim is abandoned, on the record.**
+
+**The version that is achievable is the one the field is openly asking for.**
+*Can protein expression be 'solved'?* (*Trends in Biotechnology* 2025 — authors
+include the people building the autonomous platforms and the ML) says, in its
+own words, that expression "remains an experience-guided trial and error
+situation", that "**there is currently no predictive model**" of which factors
+will succeed, and that "most existing models focus on a single variable of
+expression in a **single host**." They call for CASP-style benchmarking.
+
+Three things follow:
+
+1. **The problem is real and named by the field's own leaders**, not invented here.
+2. **The gap is specifically the host side.** SECRiFY predicts whether a protein
+   gets out. **Nothing published says what the host must provide.**
+3. **No benchmark exists.** They ask for one in print. We have already built the
+   machinery — hashed, pre-registered, frozen mapping, a scorer that refuses to
+   run if the code changed — and it caught us out at 0 of 2.
+
+## The finding that validates our method and corrects our philosophy
+
+*Nucleic Acids Research* 2025, 53(3):gkaf020: mechanism-agnostic one-hot models
+give the **best local accuracy and beat mechanistic features** — codon usage,
+mRNA folding, hydrophobicity. **But they generalise badly.** Mechanistic
+features **improve generalisation** into unseen sequence space, and the best
+result came from **stacking** the two.
+
+**Both halves matter.** It vindicates three weeks spent on a registry, grades and
+a validated tAI layer — that is exactly the mechanistic half a hybrid needs, and
+it is interpretable. And it kills the assumption underneath the whole project
+that **depth equals performance.** A pure mechanistic model will be beaten on
+accuracy by a model that knows nothing about biology.
+
+**Decision: the tool becomes explicitly hybrid.** Mechanistic for generalisation
+and for saying *why*; learned where data exists. A learned component is a
+grade-D parameter until its training data, performance and validity range are
+registered.
+
+## The third narrowing, which is again a strengthening
+
+| | From | To |
+|---|---|---|
+| 2026-10-23 | any biotech product | any protein |
+| 2026-11-06 | any protein | different **types** of protein |
+| **2026-12-05** | **a universal cell** | **a universal *requirement predictor*** |
+
+**Given up:** "this chassis will produce your desired protein."
+**Gained, and defensible:** *"this tool tells you what your protein needs, what
+it does not need, how confident that is — and here is the frozen benchmark
+proving it discriminates."*
+
+## The goal, on the three criteria asked for
+
+> Build and publicly validate the **first conditional host-requirement
+> predictor**: given a protein sequence, name the host interventions it
+> requires, the ones it does not, and the confidence — with the open benchmark
+> that proves the discrimination is real.
+
+**Novel** on three counts. Every predictor found answers *will this protein
+express*; none answers *what must the host provide*. Discrimination on
+differential pairs is reported by nobody and is the number a user needs. And the
+benchmark the field asked for does not exist.
+
+**Not novel, said plainly:** treating the chassis as a design variable is now
+mainstream (*ACS Synth Biol*, Oct 2025). We are with the field on the idea. The
+novelty must be in the mechanism and the proof, not the slogan.
+
+**Creative core — a bridge nobody has built:** use a mechanistic model's curated
+annotations as the training labels for a sequence predictor. pcSecYeast carries
+1,137 proteins each with a machinery-resolved route — BiP 33.2%, PDI 13.3%, all
+strict subsets. **Those routes are the output variable, already labelled, 1,137
+times over.** And SECRiFY becomes an *input*, not a rival: its published features
+go in as registered candidates. Adopting a competitor's validated result instead
+of re-deriving it is faster and more honest.
+
+**Scalable** because the feature basis already transferred between two yeasts in
+SECRiFY's own hands, three independent label sources exist today, the models
+solve in under a second on a laptop, and a benchmark scales by other people
+submitting to it. **Not scalable:** wet-lab validation. We cannot run campaigns.
+Every claim will rest on predicting work other people publish. That ceiling
+belongs in the paper, not in a reviewer's report.
+
+## Decisions recorded
+
+| Decision | Against | Why |
+|---|---|---|
+| Abandon "one cell, any protein" permanently | Keeping it as an aspiration | Contradicted in print and by our own six campaign results; keeping it would make every later claim suspect |
+| Goal becomes a conditional host-requirement predictor + benchmark | A better chassis object | The predictor is the open question; the chassis object is a container for its answers |
+| Adopt SECRiFY's features rather than re-derive them | Finding our own axis from scratch | Published, validated in two species, computable today. Pride is not a method |
+| SECRiFY becomes a second baseline to beat | Only beating always-on | Beating a constant predictor is no longer enough to publish |
+| Architecture is hybrid: mechanistic + learned | Mechanism-only | NAR 2025: mechanism-only loses on accuracy, wins on generalisation. Both are needed and for different reasons |
+| Benchmark/methods paper leads; chassis paper follows | Chassis paper first | The field asked for a benchmark in print and none exists |
+| P2 re-estimated to 5–10 weeks, medium confidence | Leaving 8–16 weeks, low | Part of the work is done by someone else. Revising an estimate down is as honest as revising it up |
+
+## What is not done, and not verified
+
+- **No code changed. No prediction changed. The score stands: recall 100%,
+  precision 57%, discrimination 0 of 2.**
+- **SECRiFY's dataset has not been downloaded**, its features not computed for
+  our 18 targets, its AUROC not reproduced. Those are the next three actions and
+  none is done.
+- **SECRiFY screened 50–100-residue fragments, not whole proteins**, and reports
+  a negative predictive value of only 40–73%. Whether its features transfer to
+  full-length products is untested by them and by us.
+- Two of the five reviews cited rest on **abstracts and partial text**, not
+  complete readings.
+- **The circularity risk is now the project's most likely route to a worthless
+  result that looks good.** If pcSecYeast's curators assigned routes by the same
+  reasoning our resolver uses, a model trained on them learns our own prejudice.
+  The check must come before any fitting and **is not designed.**
+
+---
+
+# 2026-11-11 — P0 of the plan: six inputs bound, two absent, and two of our own layers caught out
+
+Deliverable: [`protocol/data-inventory-v1.md`](../protocol/data-inventory-v1.md).
+Scripts: [`scripts/pcsec_cost.py`](../scripts/pcsec_cost.py),
+[`scripts/proteome_absolute.py`](../scripts/proteome_absolute.py),
+[`scripts/p0_inventory.py`](../scripts/p0_inventory.py).
+Registry: [`params/parameters-v1.json`](../params/parameters-v1.json), schema 1.1.
+
+## What P0 was for
+
+The approved plan put "verify the plan's own inputs" first, and said why in one
+sentence: this project once recorded MATLAB as its central obstacle across three
+documents, and MATLAB was never required. P0 is insurance against planning
+around an input nobody opened.
+
+It also recorded its expectation in advance, so the result could not be dressed
+up later:
+
+> *"two or three planned inputs will turn out not to exist in usable form. That
+> is the point of doing this first."*
+
+**That held. One of seven is absent, one is present but silent on the question
+asked of it, and one turned out more useful than planned.**
+
+## The scoreboard
+
+| # | Input | Status | The number |
+|---|---|---|---|
+| P0.1 | pcSecYeast per-protein secretory routes | **BOUND** | 1,137 proteins; BiP 33.2%, PDI 13.3% |
+| P0.1b | pcSecYeast per-protein cost **in mass** | **ABSENT** | no protein-pool reaction exists in that file |
+| P0.2 | Yeast absolute proteome | **BOUND** | 5,704 proteins, 94.0% with a measured spread |
+| P0.3 | `kcat` coverage for yeast | **BOUND, provenance absent** | 84.3% coverage; 1.0% of reactions carry an EC code |
+| P0.4 | GECKO/ecYeast without MATLAB | **BOUND** | both models solve in 0.4 s |
+| P0.5 | TF binding **energies** | **ABSENT** | ~3 of ~200 transcription factors |
+| P0.6 | tRNA modification table | **BOUND** | 77 tRNAs; 30% carry a modified wobble base |
+
+Bound sources across the project move from **6 to 11**.
+
+## The three findings that change work rather than just filling a table
+
+### 1. pcSecYeast does not solve the heterologous-protein problem. It poses it better.
+
+P0.1's honest caveat was that the model's 1,137 routes are all *native*
+proteins, and that assigning a route to a foreign protein is the real problem.
+That caveat got chased.
+
+The model does carry a generic protein — `dummyER`, 47 reactions. **Its route
+requires all 35 machinery complexes: BiP, PDI, OST, Och1p, everything.**
+
+> The published model's answer for a protein it knows nothing about is the same
+> answer our chassis gives: it needs everything.
+
+So the conditionality measured in P0.1 lives only where a curator put it.
+pcSecYeast hands us **1,137 labelled examples**, not a rule. That is a training
+set for P2 and not a shortcut past it — the plan's judgement that P2 carries the
+research risk survives the check.
+
+**It does improve P2's footing.** The plan budgeted 8–16 weeks of literature
+mining to reach 200 intervention-outcome rows. There are 1,137 curator-assigned
+routes already on disk, with the frozen 18-row literature set held back to test
+whatever rule they suggest. **With one condition attached:** if the curators
+assigned routes by the same reasoning our resolver uses, training on them would
+teach the tool its own prejudice. That check is named and not designed.
+
+### 2. `kcat` coverage was never the risk. Provenance was.
+
+The plan's kill criterion was coverage below 50%. Coverage is **84.3%** and the
+median turnover, 33.7 per second, sits exactly where the measured enzyme median
+sits. Layer 4 is not killed.
+
+**But the shipped model records where none of its 4,261 numbers came from** —
+only 85 of 8,143 reactions (1.0%) carry an EC code at all. And the reference
+table GECKO matches against holds 3,019 EC codes of which **182 (6.0%)** have
+any *S. cerevisiae* entry. A yeast enzyme model is largely built from non-yeast
+enzymology, by design.
+
+Five values were altered by hand to make the model fit growth data, and the
+model honourably ships the log. Source organisms: cow, *E. coli* twice,
+*Salmonella*, *S. aureus*. **None from yeast.** One was raised from 1.23 to
+450,000 — **a 366,000-fold change.**
+
+So layer 4 proceeds and **carries grade C permanently**, and by grade
+inheritance so does anything built on it. The question the plan asked was the
+wrong one; P0 is where that gets found rather than month six.
+
+### 3. The one layer we validated has a defect, and the fix is now specific
+
+Our codon layer is the project's single externally validated piece —
+ρ = −0.62 against measured decoding speed. It applies inosine wobble penalties
+wherever the tRNA **gene** encodes A at position 34. That is the standard tAI
+assumption, and it is what the method's authors did.
+
+MODOMICS records the base **actually present**: of 77 yeast tRNAs, **23 (30%)
+carry a modified wobble base, only 3 carry plain inosine, and 7 are recorded as
+unmodified A.**
+
+**This is a candidate explanation for the layer's known failure.** It orders
+codons well and gets magnitudes wrong by four orders of magnitude — predicted
+spread 27,000× against a measured 2.7×. Crediting every A34 tRNA with inosine's
+broader reading inflates how many codons each tRNA serves, which would distort
+magnitudes while leaving ordering roughly intact.
+
+**Nothing has been changed and the retest has not been run.** The defect is
+identified, not fixed. It is now the most specific open improvement in the
+stack.
+
+## The find that was not on the list
+
+`ecYeastGEM_batch.mat` contains a reaction `prot_pool_exchange` bounded at
+**0.10372 g enzyme per gram dry weight** — a proteome budget that is
+implemented and solves, which is the thing the chassis has been asserting with
+one literature number.
+
+**And it is a different quantity from the one we hold:**
+
+| | `PRM-phimax-scer` | `prot_pool_exchange` |
+|---|---|---|
+| value | 0.40 | 0.10372 |
+| of what | total cell **protein** | **dry weight** |
+| bounds | heterologous protein before growth stops | all metabolic enzyme |
+
+Both are ceilings on protein and they measure different things. **Registering
+both with their units spelled out is the guard against a future turn treating
+one as the other** — which is the same class of error as reading 40% as a
+spendable budget when it is the point of zero yield.
+
+It also matters because P0.1b found the pcSecYeast cost route absent. This is a
+second, independent route to testing the proteome constraint.
+
+## And the registry has its first grade-A parameter
+
+Ho et al. 2018 unified 21 published yeast proteome studies into absolute
+molecules per cell — **and published a coefficient of variation per protein.**
+Every other yeast abundance source found gives a point value. That third clause
+is what grade A requires.
+
+| | |
+|---|---:|
+| proteins with an abundance | 5,704 |
+| total protein molecules per cell | 6.61 × 10⁷ |
+| **median spread across studies** | **64%** |
+| proteins whose spread exceeds 100% | 969 of 5,360 (18.1%) |
+
+**Read the second number as a warning, not a credential.** The yeast proteome —
+the best-measured eukaryotic proteome there is — is known to about ±64% per
+protein. That is the real precision available to any layer built on it, and it
+is the first honest uncertainty the project can propagate in P5 instead of
+inventing one.
+
+Registry: **20 parameters, grades A 1 / B 10 / C 3 / D 6**, from A 0 / B 7 /
+C 2 / D 6.
+
+**Every new parameter has an empty `used_by`.** They are registered and nothing
+reads them. That is deliberately visible.
+
+## And a second permanent hole, at the level the owner asked for depth at
+
+Layer 1a, transcription thermodynamics, needed measured binding energies. The
+plan expected it to fail and the project's own rule says a blocking conclusion
+gets checked rather than assumed. It was checked.
+
+Everything available for yeast transcription factors is a position weight
+matrix — YeTFaSCo, ScerTF, YEASTRACT — which is a **frequency** model, not a
+free energy. Absolute affinities have been measured for **three** of roughly
+two hundred yeast TFs, by microfluidics.
+
+A PWM can be turned into a pseudo-energy by taking logarithms, and the
+literature does this often. **It is not a measurement**, and under our five
+gates such a layer fails gate 2 and gate 3.
+
+**Decision: layer 1a is not built.** It joins layer 1b as a declared gap.
+**Both are at the genomic level**, which is one of the three the owner named.
+Saying so is better than shipping a transcription layer whose energies were
+invented by taking a logarithm.
+
+## Decisions recorded
+
+| Decision | Against | Why |
+|---|---|---|
+| Ho et al. 2018 as the proteome source | PaxDb, which has slightly better coverage | PaxDb reports no spread; grade A requires one |
+| Register `prot_pool` as a separate parameter from `phi_max` | Treating the model's budget as the chassis's budget | Different units, different quantity; conflating them is the 40%-as-budget error again |
+| Layer 1a not built, declared a permanent gap | Converting PWMs to pseudo-energies | A logarithm of a frequency is not a measured energy, and the layer would fail two of our own gates |
+| Layer 4 proceeds at grade C | Killing it, or claiming a measured basis | Coverage passes the agreed threshold; provenance does not exist, so the grade must say so |
+| New parameters registered with empty `used_by` | Wiring them into layers in the same turn | Registering is verification; wiring is work. Mixing them would hide which is which |
+| P2 may use the 1,137 model routes as training labels | Waiting for 200 literature rows | Far more examples, available now — on condition the circularity check is designed first |
+| `BOUND, DOES NOT ANSWER` added as a third status | Calling `kcat` provenance BOUND | The file is here and it is silent on the question; neither existing label is true |
+
+## What is not done, and not verified
+
+- **No parameter in the chassis changed.** This phase downloaded, loaded,
+  counted and registered. The resolver, the chassis object and the validation
+  score are exactly as they were — **recall 100%, precision 57%,
+  discrimination 0 of 2.**
+- **`prot_pool` has not been connected to anything.** It solves. No layer reads it.
+- **The absolute proteome is not converted to sectors**, which is what layer 2
+  needs. The table is bound; the use of it is not built.
+- **The tAI wobble assumption has not been retested.** Whether fixing it helps
+  is unknown.
+- **PaxDb is bound and unused**, kept as a cross-check that has not been run.
+- **P0.5 rests on abstracts and database documentation**, not full text. A
+  poorly indexed yeast binding-energy compendium would have been missed.
+- **The 1,137 routes are annotations, not measurements**, and the circularity
+  check that would make them safe to train on is named and not designed.
+- **Still nothing tests titre**, and the chassis still cannot say "this protein
+  needs nothing."
 
 ---
 
@@ -2675,362 +3273,3 @@ papers by hand.
   the regular session allowance, while the $100 of cloud credit went untouched.
   The work itself is sound; it was paid for from the wrong budget because the
   setting was assumed to have taken effect rather than verified.
-
-# 2026-11-11 — P0 of the plan: six inputs bound, two absent, and two of our own layers caught out
-
-Deliverable: [`protocol/data-inventory-v1.md`](../protocol/data-inventory-v1.md).
-Scripts: [`scripts/pcsec_cost.py`](../scripts/pcsec_cost.py),
-[`scripts/proteome_absolute.py`](../scripts/proteome_absolute.py),
-[`scripts/p0_inventory.py`](../scripts/p0_inventory.py).
-Registry: [`params/parameters-v1.json`](../params/parameters-v1.json), schema 1.1.
-
-## What P0 was for
-
-The approved plan put "verify the plan's own inputs" first, and said why in one
-sentence: this project once recorded MATLAB as its central obstacle across three
-documents, and MATLAB was never required. P0 is insurance against planning
-around an input nobody opened.
-
-It also recorded its expectation in advance, so the result could not be dressed
-up later:
-
-> *"two or three planned inputs will turn out not to exist in usable form. That
-> is the point of doing this first."*
-
-**That held. One of seven is absent, one is present but silent on the question
-asked of it, and one turned out more useful than planned.**
-
-## The scoreboard
-
-| # | Input | Status | The number |
-|---|---|---|---|
-| P0.1 | pcSecYeast per-protein secretory routes | **BOUND** | 1,137 proteins; BiP 33.2%, PDI 13.3% |
-| P0.1b | pcSecYeast per-protein cost **in mass** | **ABSENT** | no protein-pool reaction exists in that file |
-| P0.2 | Yeast absolute proteome | **BOUND** | 5,704 proteins, 94.0% with a measured spread |
-| P0.3 | `kcat` coverage for yeast | **BOUND, provenance absent** | 84.3% coverage; 1.0% of reactions carry an EC code |
-| P0.4 | GECKO/ecYeast without MATLAB | **BOUND** | both models solve in 0.4 s |
-| P0.5 | TF binding **energies** | **ABSENT** | ~3 of ~200 transcription factors |
-| P0.6 | tRNA modification table | **BOUND** | 77 tRNAs; 30% carry a modified wobble base |
-
-Bound sources across the project move from **6 to 11**.
-
-## The three findings that change work rather than just filling a table
-
-### 1. pcSecYeast does not solve the heterologous-protein problem. It poses it better.
-
-P0.1's honest caveat was that the model's 1,137 routes are all *native*
-proteins, and that assigning a route to a foreign protein is the real problem.
-That caveat got chased.
-
-The model does carry a generic protein — `dummyER`, 47 reactions. **Its route
-requires all 35 machinery complexes: BiP, PDI, OST, Och1p, everything.**
-
-> The published model's answer for a protein it knows nothing about is the same
-> answer our chassis gives: it needs everything.
-
-So the conditionality measured in P0.1 lives only where a curator put it.
-pcSecYeast hands us **1,137 labelled examples**, not a rule. That is a training
-set for P2 and not a shortcut past it — the plan's judgement that P2 carries the
-research risk survives the check.
-
-**It does improve P2's footing.** The plan budgeted 8–16 weeks of literature
-mining to reach 200 intervention-outcome rows. There are 1,137 curator-assigned
-routes already on disk, with the frozen 18-row literature set held back to test
-whatever rule they suggest. **With one condition attached:** if the curators
-assigned routes by the same reasoning our resolver uses, training on them would
-teach the tool its own prejudice. That check is named and not designed.
-
-### 2. `kcat` coverage was never the risk. Provenance was.
-
-The plan's kill criterion was coverage below 50%. Coverage is **84.3%** and the
-median turnover, 33.7 per second, sits exactly where the measured enzyme median
-sits. Layer 4 is not killed.
-
-**But the shipped model records where none of its 4,261 numbers came from** —
-only 85 of 8,143 reactions (1.0%) carry an EC code at all. And the reference
-table GECKO matches against holds 3,019 EC codes of which **182 (6.0%)** have
-any *S. cerevisiae* entry. A yeast enzyme model is largely built from non-yeast
-enzymology, by design.
-
-Five values were altered by hand to make the model fit growth data, and the
-model honourably ships the log. Source organisms: cow, *E. coli* twice,
-*Salmonella*, *S. aureus*. **None from yeast.** One was raised from 1.23 to
-450,000 — **a 366,000-fold change.**
-
-So layer 4 proceeds and **carries grade C permanently**, and by grade
-inheritance so does anything built on it. The question the plan asked was the
-wrong one; P0 is where that gets found rather than month six.
-
-### 3. The one layer we validated has a defect, and the fix is now specific
-
-Our codon layer is the project's single externally validated piece —
-ρ = −0.62 against measured decoding speed. It applies inosine wobble penalties
-wherever the tRNA **gene** encodes A at position 34. That is the standard tAI
-assumption, and it is what the method's authors did.
-
-MODOMICS records the base **actually present**: of 77 yeast tRNAs, **23 (30%)
-carry a modified wobble base, only 3 carry plain inosine, and 7 are recorded as
-unmodified A.**
-
-**This is a candidate explanation for the layer's known failure.** It orders
-codons well and gets magnitudes wrong by four orders of magnitude — predicted
-spread 27,000× against a measured 2.7×. Crediting every A34 tRNA with inosine's
-broader reading inflates how many codons each tRNA serves, which would distort
-magnitudes while leaving ordering roughly intact.
-
-**Nothing has been changed and the retest has not been run.** The defect is
-identified, not fixed. It is now the most specific open improvement in the
-stack.
-
-## The find that was not on the list
-
-`ecYeastGEM_batch.mat` contains a reaction `prot_pool_exchange` bounded at
-**0.10372 g enzyme per gram dry weight** — a proteome budget that is
-implemented and solves, which is the thing the chassis has been asserting with
-one literature number.
-
-**And it is a different quantity from the one we hold:**
-
-| | `PRM-phimax-scer` | `prot_pool_exchange` |
-|---|---|---|
-| value | 0.40 | 0.10372 |
-| of what | total cell **protein** | **dry weight** |
-| bounds | heterologous protein before growth stops | all metabolic enzyme |
-
-Both are ceilings on protein and they measure different things. **Registering
-both with their units spelled out is the guard against a future turn treating
-one as the other** — which is the same class of error as reading 40% as a
-spendable budget when it is the point of zero yield.
-
-It also matters because P0.1b found the pcSecYeast cost route absent. This is a
-second, independent route to testing the proteome constraint.
-
-## And the registry has its first grade-A parameter
-
-Ho et al. 2018 unified 21 published yeast proteome studies into absolute
-molecules per cell — **and published a coefficient of variation per protein.**
-Every other yeast abundance source found gives a point value. That third clause
-is what grade A requires.
-
-| | |
-|---|---:|
-| proteins with an abundance | 5,704 |
-| total protein molecules per cell | 6.61 × 10⁷ |
-| **median spread across studies** | **64%** |
-| proteins whose spread exceeds 100% | 969 of 5,360 (18.1%) |
-
-**Read the second number as a warning, not a credential.** The yeast proteome —
-the best-measured eukaryotic proteome there is — is known to about ±64% per
-protein. That is the real precision available to any layer built on it, and it
-is the first honest uncertainty the project can propagate in P5 instead of
-inventing one.
-
-Registry: **20 parameters, grades A 1 / B 10 / C 3 / D 6**, from A 0 / B 7 /
-C 2 / D 6.
-
-**Every new parameter has an empty `used_by`.** They are registered and nothing
-reads them. That is deliberately visible.
-
-## And a second permanent hole, at the level the owner asked for depth at
-
-Layer 1a, transcription thermodynamics, needed measured binding energies. The
-plan expected it to fail and the project's own rule says a blocking conclusion
-gets checked rather than assumed. It was checked.
-
-Everything available for yeast transcription factors is a position weight
-matrix — YeTFaSCo, ScerTF, YEASTRACT — which is a **frequency** model, not a
-free energy. Absolute affinities have been measured for **three** of roughly
-two hundred yeast TFs, by microfluidics.
-
-A PWM can be turned into a pseudo-energy by taking logarithms, and the
-literature does this often. **It is not a measurement**, and under our five
-gates such a layer fails gate 2 and gate 3.
-
-**Decision: layer 1a is not built.** It joins layer 1b as a declared gap.
-**Both are at the genomic level**, which is one of the three the owner named.
-Saying so is better than shipping a transcription layer whose energies were
-invented by taking a logarithm.
-
-## Decisions recorded
-
-| Decision | Against | Why |
-|---|---|---|
-| Ho et al. 2018 as the proteome source | PaxDb, which has slightly better coverage | PaxDb reports no spread; grade A requires one |
-| Register `prot_pool` as a separate parameter from `phi_max` | Treating the model's budget as the chassis's budget | Different units, different quantity; conflating them is the 40%-as-budget error again |
-| Layer 1a not built, declared a permanent gap | Converting PWMs to pseudo-energies | A logarithm of a frequency is not a measured energy, and the layer would fail two of our own gates |
-| Layer 4 proceeds at grade C | Killing it, or claiming a measured basis | Coverage passes the agreed threshold; provenance does not exist, so the grade must say so |
-| New parameters registered with empty `used_by` | Wiring them into layers in the same turn | Registering is verification; wiring is work. Mixing them would hide which is which |
-| P2 may use the 1,137 model routes as training labels | Waiting for 200 literature rows | Far more examples, available now — on condition the circularity check is designed first |
-| `BOUND, DOES NOT ANSWER` added as a third status | Calling `kcat` provenance BOUND | The file is here and it is silent on the question; neither existing label is true |
-
-## What is not done, and not verified
-
-- **No parameter in the chassis changed.** This phase downloaded, loaded,
-  counted and registered. The resolver, the chassis object and the validation
-  score are exactly as they were — **recall 100%, precision 57%,
-  discrimination 0 of 2.**
-- **`prot_pool` has not been connected to anything.** It solves. No layer reads it.
-- **The absolute proteome is not converted to sectors**, which is what layer 2
-  needs. The table is bound; the use of it is not built.
-- **The tAI wobble assumption has not been retested.** Whether fixing it helps
-  is unknown.
-- **PaxDb is bound and unused**, kept as a cross-check that has not been run.
-- **P0.5 rests on abstracts and database documentation**, not full text. A
-  poorly indexed yeast binding-energy compendium would have been missed.
-- **The 1,137 routes are annotations, not measurements**, and the circularity
-  check that would make them safe to train on is named and not designed.
-- **Still nothing tests titre**, and the chassis still cannot say "this protein
-  needs nothing."
-
----
-
-# 2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined
-
-Deliverable: [`protocol/achievability-and-goal-v2.md`](../protocol/achievability-and-goal-v2.md).
-[`protocol/masterplan-v1.md`](../protocol/masterplan-v1.md) corrected in place.
-
-## The correction that came first
-
-The master plan said a literature search for yeast secretability predictors
-"returned essentially nothing applicable." **That was wrong, and the search was
-mine.** SECRiFY (*Nat Commun* 2021) screened over 100,000 protein fragments in
-*S. cerevisiae* **and** *P. pastoris*, trained classifiers to **AUROC 0.78**,
-and named the features: secretable fragments are **less helical, more
-disordered, smaller-residued and more negatively charged**. Every finding
-reproduced in the second species.
-
-So the ground was not empty. The plan's single largest risk estimate — eight to
-sixteen weeks to find a discriminating axis from scratch — was priced against a
-gap that is partly already filled.
-
-**This does not sink the project. It relocates it, onto better ground.**
-
-## Is a universal protein chassis achievable?
-
-**The strong version — one cell, any protein — is not, and the field says so in
-print.** A 2024 *Microbial Cell Factories* review devoted to yeast protein
-production states that a universal yeast chassis "is still a challenge **due to
-the varying properties of different proteins**." The obstacle has a name in the
-literature: the **chassis effect**, or context dependency. An October 2025 *ACS
-Synthetic Biology* review says predicting expression in vivo "remains a major
-challenge due to host–construct interactions."
-
-**Our own data said it first, and it is worth more to us than the citations.**
-BiP made glucose oxidase *worse*. PDI helped acid phosphatase four-fold while
-BiP did nothing — same protein, two papers. PDI helped β-glucosidase and BiP
-hurt it. **A cell optimised for one protein is measurably worse for another.**
-The optima conflict. That is a property of the system, not a gap in our
-knowledge.
-
-**The strong claim is abandoned, on the record.**
-
-**The version that is achievable is the one the field is openly asking for.**
-*Can protein expression be 'solved'?* (*Trends in Biotechnology* 2025 — authors
-include the people building the autonomous platforms and the ML) says, in its
-own words, that expression "remains an experience-guided trial and error
-situation", that "**there is currently no predictive model**" of which factors
-will succeed, and that "most existing models focus on a single variable of
-expression in a **single host**." They call for CASP-style benchmarking.
-
-Three things follow:
-
-1. **The problem is real and named by the field's own leaders**, not invented here.
-2. **The gap is specifically the host side.** SECRiFY predicts whether a protein
-   gets out. **Nothing published says what the host must provide.**
-3. **No benchmark exists.** They ask for one in print. We have already built the
-   machinery — hashed, pre-registered, frozen mapping, a scorer that refuses to
-   run if the code changed — and it caught us out at 0 of 2.
-
-## The finding that validates our method and corrects our philosophy
-
-*Nucleic Acids Research* 2025, 53(3):gkaf020: mechanism-agnostic one-hot models
-give the **best local accuracy and beat mechanistic features** — codon usage,
-mRNA folding, hydrophobicity. **But they generalise badly.** Mechanistic
-features **improve generalisation** into unseen sequence space, and the best
-result came from **stacking** the two.
-
-**Both halves matter.** It vindicates three weeks spent on a registry, grades and
-a validated tAI layer — that is exactly the mechanistic half a hybrid needs, and
-it is interpretable. And it kills the assumption underneath the whole project
-that **depth equals performance.** A pure mechanistic model will be beaten on
-accuracy by a model that knows nothing about biology.
-
-**Decision: the tool becomes explicitly hybrid.** Mechanistic for generalisation
-and for saying *why*; learned where data exists. A learned component is a
-grade-D parameter until its training data, performance and validity range are
-registered.
-
-## The third narrowing, which is again a strengthening
-
-| | From | To |
-|---|---|---|
-| 2026-10-23 | any biotech product | any protein |
-| 2026-11-06 | any protein | different **types** of protein |
-| **2026-12-05** | **a universal cell** | **a universal *requirement predictor*** |
-
-**Given up:** "this chassis will produce your desired protein."
-**Gained, and defensible:** *"this tool tells you what your protein needs, what
-it does not need, how confident that is — and here is the frozen benchmark
-proving it discriminates."*
-
-## The goal, on the three criteria asked for
-
-> Build and publicly validate the **first conditional host-requirement
-> predictor**: given a protein sequence, name the host interventions it
-> requires, the ones it does not, and the confidence — with the open benchmark
-> that proves the discrimination is real.
-
-**Novel** on three counts. Every predictor found answers *will this protein
-express*; none answers *what must the host provide*. Discrimination on
-differential pairs is reported by nobody and is the number a user needs. And the
-benchmark the field asked for does not exist.
-
-**Not novel, said plainly:** treating the chassis as a design variable is now
-mainstream (*ACS Synth Biol*, Oct 2025). We are with the field on the idea. The
-novelty must be in the mechanism and the proof, not the slogan.
-
-**Creative core — a bridge nobody has built:** use a mechanistic model's curated
-annotations as the training labels for a sequence predictor. pcSecYeast carries
-1,137 proteins each with a machinery-resolved route — BiP 33.2%, PDI 13.3%, all
-strict subsets. **Those routes are the output variable, already labelled, 1,137
-times over.** And SECRiFY becomes an *input*, not a rival: its published features
-go in as registered candidates. Adopting a competitor's validated result instead
-of re-deriving it is faster and more honest.
-
-**Scalable** because the feature basis already transferred between two yeasts in
-SECRiFY's own hands, three independent label sources exist today, the models
-solve in under a second on a laptop, and a benchmark scales by other people
-submitting to it. **Not scalable:** wet-lab validation. We cannot run campaigns.
-Every claim will rest on predicting work other people publish. That ceiling
-belongs in the paper, not in a reviewer's report.
-
-## Decisions recorded
-
-| Decision | Against | Why |
-|---|---|---|
-| Abandon "one cell, any protein" permanently | Keeping it as an aspiration | Contradicted in print and by our own six campaign results; keeping it would make every later claim suspect |
-| Goal becomes a conditional host-requirement predictor + benchmark | A better chassis object | The predictor is the open question; the chassis object is a container for its answers |
-| Adopt SECRiFY's features rather than re-derive them | Finding our own axis from scratch | Published, validated in two species, computable today. Pride is not a method |
-| SECRiFY becomes a second baseline to beat | Only beating always-on | Beating a constant predictor is no longer enough to publish |
-| Architecture is hybrid: mechanistic + learned | Mechanism-only | NAR 2025: mechanism-only loses on accuracy, wins on generalisation. Both are needed and for different reasons |
-| Benchmark/methods paper leads; chassis paper follows | Chassis paper first | The field asked for a benchmark in print and none exists |
-| P2 re-estimated to 5–10 weeks, medium confidence | Leaving 8–16 weeks, low | Part of the work is done by someone else. Revising an estimate down is as honest as revising it up |
-
-## What is not done, and not verified
-
-- **No code changed. No prediction changed. The score stands: recall 100%,
-  precision 57%, discrimination 0 of 2.**
-- **SECRiFY's dataset has not been downloaded**, its features not computed for
-  our 18 targets, its AUROC not reproduced. Those are the next three actions and
-  none is done.
-- **SECRiFY screened 50–100-residue fragments, not whole proteins**, and reports
-  a negative predictive value of only 40–73%. Whether its features transfer to
-  full-length products is untested by them and by us.
-- Two of the five reviews cited rest on **abstracts and partial text**, not
-  complete readings.
-- **The circularity risk is now the project's most likely route to a worthless
-  result that looks good.** If pcSecYeast's curators assigned routes by the same
-  reasoning our resolver uses, a model trained on them learns our own prejudice.
-  The check must come before any fitting and **is not designed.**
-
----
