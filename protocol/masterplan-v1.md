@@ -191,10 +191,15 @@ larger set, with the mapping frozen before scoring. Precision must not fall.
 **The scientific core, and the hardest part.** P1 gives the tool the ability to
 say different things; P2 establishes *when* it should.
 
-**The honest starting position:** a literature search for secretability
-predictors in yeast returned essentially nothing applicable — cancer secretomes,
-*Candida* virulence, algal enzymes. **There may be no off-the-shelf predictor to
-adopt.** If so, the dataset has to be built.
+**CORRECTED 2026-12-05 — the paragraph that stood here was wrong.** It said a
+literature search for yeast secretability predictors "returned essentially
+nothing applicable." The search was too shallow. **SECRiFY** (*Nat Commun* 2021,
+[10.1038/s41467-021-26720-y](https://doi.org/10.1038/s41467-021-26720-y))
+screened >10^5 fragments in *S. cerevisiae* and *P. pastoris* and reached
+AUROC 0.78, naming the features that carry the signal. See
+[`achievability-and-goal-v2.md`](achievability-and-goal-v2.md) for what this
+changes: P2 adopts SECRiFY's features first rather than starting from scratch,
+and must beat SECRiFY as a second baseline, not only always-on.
 
 ### P2.1 The intervention-outcome dataset
 

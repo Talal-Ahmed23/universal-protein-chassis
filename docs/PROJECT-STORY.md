@@ -2883,3 +2883,154 @@ invented by taking a logarithm.
   needs nothing."
 
 ---
+
+# 2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined
+
+Deliverable: [`protocol/achievability-and-goal-v2.md`](../protocol/achievability-and-goal-v2.md).
+[`protocol/masterplan-v1.md`](../protocol/masterplan-v1.md) corrected in place.
+
+## The correction that came first
+
+The master plan said a literature search for yeast secretability predictors
+"returned essentially nothing applicable." **That was wrong, and the search was
+mine.** SECRiFY (*Nat Commun* 2021) screened over 100,000 protein fragments in
+*S. cerevisiae* **and** *P. pastoris*, trained classifiers to **AUROC 0.78**,
+and named the features: secretable fragments are **less helical, more
+disordered, smaller-residued and more negatively charged**. Every finding
+reproduced in the second species.
+
+So the ground was not empty. The plan's single largest risk estimate — eight to
+sixteen weeks to find a discriminating axis from scratch — was priced against a
+gap that is partly already filled.
+
+**This does not sink the project. It relocates it, onto better ground.**
+
+## Is a universal protein chassis achievable?
+
+**The strong version — one cell, any protein — is not, and the field says so in
+print.** A 2024 *Microbial Cell Factories* review devoted to yeast protein
+production states that a universal yeast chassis "is still a challenge **due to
+the varying properties of different proteins**." The obstacle has a name in the
+literature: the **chassis effect**, or context dependency. An October 2025 *ACS
+Synthetic Biology* review says predicting expression in vivo "remains a major
+challenge due to host–construct interactions."
+
+**Our own data said it first, and it is worth more to us than the citations.**
+BiP made glucose oxidase *worse*. PDI helped acid phosphatase four-fold while
+BiP did nothing — same protein, two papers. PDI helped β-glucosidase and BiP
+hurt it. **A cell optimised for one protein is measurably worse for another.**
+The optima conflict. That is a property of the system, not a gap in our
+knowledge.
+
+**The strong claim is abandoned, on the record.**
+
+**The version that is achievable is the one the field is openly asking for.**
+*Can protein expression be 'solved'?* (*Trends in Biotechnology* 2025 — authors
+include the people building the autonomous platforms and the ML) says, in its
+own words, that expression "remains an experience-guided trial and error
+situation", that "**there is currently no predictive model**" of which factors
+will succeed, and that "most existing models focus on a single variable of
+expression in a **single host**." They call for CASP-style benchmarking.
+
+Three things follow:
+
+1. **The problem is real and named by the field's own leaders**, not invented here.
+2. **The gap is specifically the host side.** SECRiFY predicts whether a protein
+   gets out. **Nothing published says what the host must provide.**
+3. **No benchmark exists.** They ask for one in print. We have already built the
+   machinery — hashed, pre-registered, frozen mapping, a scorer that refuses to
+   run if the code changed — and it caught us out at 0 of 2.
+
+## The finding that validates our method and corrects our philosophy
+
+*Nucleic Acids Research* 2025, 53(3):gkaf020: mechanism-agnostic one-hot models
+give the **best local accuracy and beat mechanistic features** — codon usage,
+mRNA folding, hydrophobicity. **But they generalise badly.** Mechanistic
+features **improve generalisation** into unseen sequence space, and the best
+result came from **stacking** the two.
+
+**Both halves matter.** It vindicates three weeks spent on a registry, grades and
+a validated tAI layer — that is exactly the mechanistic half a hybrid needs, and
+it is interpretable. And it kills the assumption underneath the whole project
+that **depth equals performance.** A pure mechanistic model will be beaten on
+accuracy by a model that knows nothing about biology.
+
+**Decision: the tool becomes explicitly hybrid.** Mechanistic for generalisation
+and for saying *why*; learned where data exists. A learned component is a
+grade-D parameter until its training data, performance and validity range are
+registered.
+
+## The third narrowing, which is again a strengthening
+
+| | From | To |
+|---|---|---|
+| 2026-10-23 | any biotech product | any protein |
+| 2026-11-06 | any protein | different **types** of protein |
+| **2026-12-05** | **a universal cell** | **a universal *requirement predictor*** |
+
+**Given up:** "this chassis will produce your desired protein."
+**Gained, and defensible:** *"this tool tells you what your protein needs, what
+it does not need, how confident that is — and here is the frozen benchmark
+proving it discriminates."*
+
+## The goal, on the three criteria asked for
+
+> Build and publicly validate the **first conditional host-requirement
+> predictor**: given a protein sequence, name the host interventions it
+> requires, the ones it does not, and the confidence — with the open benchmark
+> that proves the discrimination is real.
+
+**Novel** on three counts. Every predictor found answers *will this protein
+express*; none answers *what must the host provide*. Discrimination on
+differential pairs is reported by nobody and is the number a user needs. And the
+benchmark the field asked for does not exist.
+
+**Not novel, said plainly:** treating the chassis as a design variable is now
+mainstream (*ACS Synth Biol*, Oct 2025). We are with the field on the idea. The
+novelty must be in the mechanism and the proof, not the slogan.
+
+**Creative core — a bridge nobody has built:** use a mechanistic model's curated
+annotations as the training labels for a sequence predictor. pcSecYeast carries
+1,137 proteins each with a machinery-resolved route — BiP 33.2%, PDI 13.3%, all
+strict subsets. **Those routes are the output variable, already labelled, 1,137
+times over.** And SECRiFY becomes an *input*, not a rival: its published features
+go in as registered candidates. Adopting a competitor's validated result instead
+of re-deriving it is faster and more honest.
+
+**Scalable** because the feature basis already transferred between two yeasts in
+SECRiFY's own hands, three independent label sources exist today, the models
+solve in under a second on a laptop, and a benchmark scales by other people
+submitting to it. **Not scalable:** wet-lab validation. We cannot run campaigns.
+Every claim will rest on predicting work other people publish. That ceiling
+belongs in the paper, not in a reviewer's report.
+
+## Decisions recorded
+
+| Decision | Against | Why |
+|---|---|---|
+| Abandon "one cell, any protein" permanently | Keeping it as an aspiration | Contradicted in print and by our own six campaign results; keeping it would make every later claim suspect |
+| Goal becomes a conditional host-requirement predictor + benchmark | A better chassis object | The predictor is the open question; the chassis object is a container for its answers |
+| Adopt SECRiFY's features rather than re-derive them | Finding our own axis from scratch | Published, validated in two species, computable today. Pride is not a method |
+| SECRiFY becomes a second baseline to beat | Only beating always-on | Beating a constant predictor is no longer enough to publish |
+| Architecture is hybrid: mechanistic + learned | Mechanism-only | NAR 2025: mechanism-only loses on accuracy, wins on generalisation. Both are needed and for different reasons |
+| Benchmark/methods paper leads; chassis paper follows | Chassis paper first | The field asked for a benchmark in print and none exists |
+| P2 re-estimated to 5–10 weeks, medium confidence | Leaving 8–16 weeks, low | Part of the work is done by someone else. Revising an estimate down is as honest as revising it up |
+
+## What is not done, and not verified
+
+- **No code changed. No prediction changed. The score stands: recall 100%,
+  precision 57%, discrimination 0 of 2.**
+- **SECRiFY's dataset has not been downloaded**, its features not computed for
+  our 18 targets, its AUROC not reproduced. Those are the next three actions and
+  none is done.
+- **SECRiFY screened 50–100-residue fragments, not whole proteins**, and reports
+  a negative predictive value of only 40–73%. Whether its features transfer to
+  full-length products is untested by them and by us.
+- Two of the five reviews cited rest on **abstracts and partial text**, not
+  complete readings.
+- **The circularity risk is now the project's most likely route to a worthless
+  result that looks good.** If pcSecYeast's curators assigned routes by the same
+  reasoning our resolver uses, a model trained on them learns our own prejudice.
+  The check must come before any fitting and **is not designed.**
+
+---
