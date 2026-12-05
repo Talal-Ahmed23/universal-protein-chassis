@@ -25,6 +25,8 @@ import sys
 # (elongation, params) need it put back explicitly.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import interventions
+
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -190,7 +192,7 @@ def a1_block(seq, chassis):
     print("  usable, magnitude is not.")
 
 
-def report(name, seq, product_class, secreted, chassis):
+def report(name, seq, product_class, secreted, chassis, accession=None):
     feat = features(seq)
     active, inactive, unknowns = resolve(chassis, feat, product_class, secreted)
 
@@ -222,9 +224,20 @@ def report(name, seq, product_class, secreted, chassis):
     print(f"\nCAPABILITIES ACTIVE: {len(active)} of "
           f"{chassis['scope']['capabilities_required_for_proteins']} in the protein set")
     print("-" * 72)
-    print(f"  native to {chassis['base_organism']['species']} ({len(nat)}):")
-    for cid, c, r in sorted(nat):
+    # P1.3: a field that never varies is not a prediction. Capabilities marked
+    # always_required are properties of the chassis, not answers about this
+    # protein, so they are counted rather than listed - they were padding every
+    # per-protein answer and making it look more specific than it was.
+    always = [x for x in nat if x[1].get("always_required")]
+    varied = [x for x in nat if not x[1].get("always_required")]
+    print(f"  native, and TRIGGERED BY THIS PROTEIN ({len(varied)}):")
+    if not varied:
+        print("    none")
+    for cid, c, r in sorted(varied):
         print(f"    {cid:<3} {c['name'][:40]:<42} {r}")
+    print(f"\n  native and required by EVERY product ({len(always)}): not listed,")
+    print("    because they are identical for every protein and say nothing")
+    print("    about this one.")
     print(f"\n  REQUIRE AN ENGINEERED MODULE ({len(eng)}):")
     if not eng:
         print("    none - the base organism covers this product as it stands")
@@ -245,6 +258,8 @@ def report(name, seq, product_class, secreted, chassis):
             print(f"    cost  : {m['cost_status']}")
             if m.get("unverified"):
                 print(f"    !!    : {m['unverified']}")
+
+    interventions.report(accession, secreted)
 
     print("\nCANNOT BE CONCLUDED FROM THIS RUN")
     print("-" * 72)
@@ -277,24 +292,31 @@ def main():
     p.add_argument("--class", dest="pclass", default="therapeutic",
                    choices=["therapeutic", "enzyme", "antigen", "other"])
     p.add_argument("--intracellular", action="store_true", help="product is not secreted")
+    p.add_argument("--acc", help="UniProt accession, for curated annotation lookup")
     args = p.parse_args()
 
     with open(CHASSIS, encoding="utf-8") as fh:
         chassis = json.load(fh)
 
     if args.fasta:
-        name, buf = None, []
+        name, acc, buf = None, None, []
         for line in open(args.fasta, encoding="utf-8"):
             if line.startswith(">"):
                 if name:
-                    report(name, "".join(buf), args.pclass, not args.intracellular, chassis)
+                    report(name, "".join(buf), args.pclass,
+                           not args.intracellular, chassis, args.acc or acc)
                 name, buf = line[1:].strip(), []
+                # UniProt FASTA headers look like sp|P01584|IL1B_HUMAN ...
+                m = re.match(r"(?:sp|tr)\|([A-Z0-9]+)\|", name)
+                acc = m.group(1) if m else None
             else:
                 buf.append(line.strip())
         if name:
-            report(name, "".join(buf), args.pclass, not args.intracellular, chassis)
+            report(name, "".join(buf), args.pclass,
+                   not args.intracellular, chassis, args.acc or acc)
     elif args.seq:
-        report(args.name, args.seq, args.pclass, not args.intracellular, chassis)
+        report(args.name, args.seq, args.pclass, not args.intracellular,
+               chassis, args.acc)
     else:
         print("No --seq or --fasta given. Running the two built-in examples.\n")
         for nm, cls, sec, sq in EXAMPLES:

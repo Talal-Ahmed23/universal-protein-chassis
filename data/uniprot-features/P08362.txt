@@ -1,0 +1,414 @@
+ID   HEMA_MEASE              Reviewed;         617 AA.
+AC   P08362;
+DT   01-AUG-1988, integrated into UniProtKB/Swiss-Prot.
+DT   01-AUG-1988, sequence version 1.
+DT   04-NOV-2026, entry version 123.
+DE   RecName: Full=Hemagglutinin glycoprotein;
+GN   Name=H;
+OS   Measles virus (strain Edmonston) (MeV) (Subacute sclerose panencephalitis
+OS   virus).
+OC   Viruses; Riboviria; Orthornavirae; Negarnaviricota; Haploviricotina;
+OC   Monjiviricetes; Mononegavirales; Paramyxoviridae; Orthoparamyxovirinae;
+OC   Morbillivirus; Morbillivirus hominis; Measles morbillivirus.
+OX   NCBI_TaxID=11235;
+OH   NCBI_TaxID=9606; Homo sapiens (Human).
+RN   [1]
+RP   NUCLEOTIDE SEQUENCE [GENOMIC RNA].
+RX   PubMed=3008420; DOI=10.1016/0042-6822(86)90312-0;
+RA   Alkhatib G., Briedis D.J.;
+RT   "The predicted primary structure of the measles virus hemagglutinin.";
+RL   Virology 150:479-490(1986).
+RN   [2]
+RP   NUCLEOTIDE SEQUENCE [GENOMIC RNA].
+RX   PubMed=2596022; DOI=10.1016/0042-6822(89)90554-0;
+RA   Cattaneo R., Schmid A., Spielhofer P., Kaelin K., Baczko K., Meulen V.,
+RA   Pardowitz J., Flanagan S., Rima B.K., Udem S.A.;
+RT   "Mutated and hypermutated genes of persistent measles viruses which caused
+RT   lethal human brain diseases.";
+RL   Virology 173:415-425(1989).
+RN   [3]
+RP   INTERACTION WITH HUMAN CD46.
+RX   PubMed=8402913; DOI=10.1016/0092-8674(93)80071-l;
+RA   Doerig R.E., Marcil A., Chopra A., Richardson C.D.;
+RT   "The human CD46 molecule is a receptor for measles virus (Edmonston
+RT   strain).";
+RL   Cell 75:295-305(1993).
+RN   [4]
+RP   FUNCTION.
+RX   PubMed=9811778; DOI=10.1128/jvi.72.12.10292-10297.1998;
+RA   Galbraith S.E., Tiwari A., Baron M.D., Lund B.T., Barrett T., Cosby S.L.;
+RT   "Morbillivirus downregulation of CD46.";
+RL   J. Virol. 72:10292-10297(1998).
+RN   [5]
+RP   SUBUNIT, AND DOMAIN.
+RX   PubMed=23362271; DOI=10.1074/jbc.m112.427609;
+RA   Nakashima M., Shirogane Y., Hashiguchi T., Yanagi Y.;
+RT   "Mutations in the putative dimer-dimer interfaces of the measles virus
+RT   hemagglutinin head domain affect membrane fusion triggering.";
+RL   J. Biol. Chem. 288:8085-8091(2013).
+RN   [6]
+RP   INTERACTION WITH HUMAN SLAMF1, AND FUNCTION.
+RX   PubMed=10972291; DOI=10.1038/35022579;
+RA   Tatsuo H., Ono N., Tanaka K., Yanagi Y.;
+RT   "SLAM (CDw150) is a cellular receptor for measles virus.";
+RL   Nature 406:893-897(2000).
+RN   [7]
+RP   SUBUNIT, DISULFIDE BONDS, AND MUTAGENESIS OF CYS-139 AND CYS-154.
+RX   PubMed=10864661; DOI=10.1128/jvi.74.14.6485-6493.2000;
+RA   Plemper R.K., Hammond A.L., Cattaneo R.;
+RT   "Characterization of a region of the measles virus hemagglutinin sufficient
+RT   for its dimerization.";
+RL   J. Virol. 74:6485-6493(2000).
+RN   [8]
+RP   INTERACTION WITH HUMAN SLAMF1.
+RC   STRAIN=CI-323;
+RX   PubMed=32922371; DOI=10.3389/fmicb.2020.01830;
+RA   Seki F., Yamamoto Y., Fukuhara H., Ohishi K., Maruyama T., Maenaka K.,
+RA   Tokiwa H., Takeda M.;
+RT   "Measles Virus Hemagglutinin Protein Establishes a Specific Interaction
+RT   With the Extreme N-Terminal Region of Human Signaling Lymphocytic
+RT   Activation Molecule to Enhance Infection.";
+RL   Front. Microbiol. 11:1830-1830(2020).
+RN   [9] {ECO:0007744|PDB:2ZB5, ECO:0007744|PDB:2ZB6}
+RP   X-RAY CRYSTALLOGRAPHY, GLYCOSYLATION AT ASN-200 AND ASN-215, DISULFIDE
+RP   BONDS, AND SUBUNIT.
+RX   PubMed=18003910; DOI=10.1073/pnas.0707830104;
+RA   Hashiguchi T., Kajikawa M., Maita N., Takeda M., Kuroki K., Sasaki K.,
+RA   Kohda D., Yanagi Y., Maenaka K.;
+RT   "Crystal structure of measles virus hemagglutinin provides insight into
+RT   effective vaccines.";
+RL   Proc. Natl. Acad. Sci. U.S.A. 104:19535-19540(2007).
+RN   [10] {ECO:0007744|PDB:2RKC}
+RP   X-RAY CRYSTALLOGRAPHY IN COMPLEX WITH HUMAN CD46, DISULFIDE BONDS,
+RP   GLYCOSYLATION AT ASN-200 AND ASN-215, AND INTERACTION WITH HUMAN CD46.
+RX   PubMed=18026116; DOI=10.1038/nsmb1342;
+RA   Colf L.A., Juo Z.S., Garcia K.C.;
+RT   "Structure of the measles virus hemagglutinin.";
+RL   Nat. Struct. Mol. Biol. 14:1227-1228(2007).
+RN   [11] {ECO:0007744|PDB:3INB}
+RP   X-RAY CRYSTALLOGRAPHY IN COMPLEX WITH HUMAN CD46, DISULFIDE BONDS,
+RP   GLYCOSYLATION AT ASN-200 AND ASN-215, AND INTERACTION WITH HUMAN CD46.
+RX   PubMed=20010840; DOI=10.1038/nsmb.1726;
+RA   Santiago C., Celma M.L., Stehle T., Casasnovas J.M.;
+RT   "Structure of the measles virus hemagglutinin bound to the CD46 receptor.";
+RL   Nat. Struct. Mol. Biol. 17:124-129(2010).
+RN   [12] {ECO:0007744|PDB:3ALW, ECO:0007744|PDB:3ALZ}
+RP   X-RAY CRYSTALLOGRAPHY IN COMPLEX WITH HUMAN SLAMF1, DISULFIDE BONDS,
+RP   GLYCOSYLATION AT ASN-200 AND ASN-215, INTERACTION WITH HUMAN SLAMF1, AND
+RP   SUBUNIT.
+RX   PubMed=21217702; DOI=10.1038/nsmb.1969;
+RA   Hashiguchi T., Ose T., Kubota M., Maita N., Kamishikiryo J., Maenaka K.,
+RA   Yanagi Y.;
+RT   "Structure of the measles virus hemagglutinin bound to its cellular
+RT   receptor SLAM.";
+RL   Nat. Struct. Mol. Biol. 18:135-141(2011).
+CC   -!- FUNCTION: Attaches the virus to the human SLAMF1/CD150 receptor for
+CC       entry into host dendritic cells, macrophages, activated memory T cells
+CC       and naive or memory B cells, thereby explaining the long
+CC       immunosuppression that follows infection (PubMed:10972291). In the
+CC       respiratory airways, binds to the NECTIN4 receptor for entry into the
+CC       host cell. Binding of H protein to the receptor induces a
+CC       conformational change that allows the F protein to trigger virion/cell
+CC       membranes fusion (By similarity). The vaccine and laboratory-adapted
+CC       strains use host CD46 as an alternate receptor (Probable). The high
+CC       degree of interaction between H and CD46 results in down-regulation of
+CC       the latter from the surface of infected cells, rendering them more
+CC       sensitive to c3b-mediated complement lysis (PubMed:9811778).
+CC       {ECO:0000250|UniProtKB:Q786F2, ECO:0000269|PubMed:10972291,
+CC       ECO:0000269|PubMed:9811778, ECO:0000305|PubMed:8402913}.
+CC   -!- SUBUNIT: Homodimer; disulfide-linked (PubMed:10864661,
+CC       PubMed:18003910). Further forms homotetramer (dimer of dimers)
+CC       (PubMed:21217702, PubMed:23362271). Interacts (via C-terminus) with
+CC       human NECTIN4 (via N-terminus); this interaction allows attachment to
+CC       the respiratory epithelium and viral entry (By similarity). Interacts
+CC       (via C-terminus) with human SLAMF1/CD150 (via N-terminus); this
+CC       interaction allows attachment and viral entry into the CD150-expressing
+CC       immune cells (PubMed:10972291, PubMed:21217702). Interacts with human
+CC       CD46 antigen (via N-terminus); this interaction allows attachment and
+CC       viral entry of vaccine and laboratory-adapted strains (PubMed:18026116,
+CC       PubMed:20010840, PubMed:8402913). {ECO:0000250|UniProtKB:Q786F2,
+CC       ECO:0000269|PubMed:10864661, ECO:0000269|PubMed:10972291,
+CC       ECO:0000269|PubMed:18003910, ECO:0000269|PubMed:18026116,
+CC       ECO:0000269|PubMed:20010840, ECO:0000269|PubMed:21217702,
+CC       ECO:0000269|PubMed:23362271, ECO:0000269|PubMed:8402913}.
+CC   -!- SUBCELLULAR LOCATION: Virion membrane {ECO:0000305}; Single-pass type
+CC       II membrane protein {ECO:0000305}. Host cell membrane {ECO:0000250};
+CC       Single-pass type II membrane protein {ECO:0000250}.
+CC   -!- DOMAIN: The stalk and transmembrane regions are sufficient for tetramer
+CC       formation. {ECO:0000269|PubMed:23362271}.
+CC   -!- MISCELLANEOUS: Infecting host innate immune cells allows the virus to
+CC       disseminate from the upper respiratory tract to lymphoid organs, and
+CC       later back to the respiratory tract. {ECO:0000250|UniProtKB:Q786F2}.
+CC   -!- SIMILARITY: Belongs to the paramyxoviruses hemagglutinin-neuraminidase
+CC       family. Non-sialidase subfamily. {ECO:0000305}.
+CC   -!- CAUTION: Morbiliviruses hemagglutinins have no neuraminidase activity.
+CC       {ECO:0000305}.
+CC   ---------------------------------------------------------------------------
+CC   Copyrighted by the UniProt Consortium, see https://www.uniprot.org/terms
+CC   Distributed under the Creative Commons Attribution (CC BY 4.0) License
+CC   ---------------------------------------------------------------------------
+DR   EMBL; M14877; AAA46424.1; -; Genomic_RNA.
+DR   EMBL; K01711; AAA75500.1; -; Genomic_RNA.
+DR   PIR; A27006; HMNZED.
+DR   PDB; 2RKC; X-ray; 2.70 A; A=156-617.
+DR   PDB; 2ZB5; X-ray; 3.00 A; A=149-617.
+DR   PDB; 2ZB6; X-ray; 2.60 A; A=149-617.
+DR   PDB; 3ALW; X-ray; 3.55 A; A=184-607.
+DR   PDB; 3ALX; X-ray; 3.15 A; A/B/C/D=184-607.
+DR   PDB; 3ALZ; X-ray; 4.52 A; A=149-617.
+DR   PDB; 3INB; X-ray; 3.10 A; A/B=179-617.
+DR   SMR; P08362; -.
+DR   DIP; DIP-59049N; -.
+DR   IntAct; P08362; 3.
+DR   UniLectin; P08362; -.
+DR   GlyCosmos; P08362; 5 sites, No reported glycans.
+DR   EvolutionaryTrace; P08362; -.
+DR   GO; GO:0020002; C:host cell plasma membrane; IEA:UniProtKB-SubCell.
+DR   GO; GO:0005886; C:plasma membrane; IC:UniProt.
+DR   GO; GO:0019031; C:viral envelope; IEA:UniProtKB-KW.
+DR   GO; GO:0055036; C:virion membrane; IEA:UniProtKB-SubCell.
+DR   GO; GO:0046789; F:host cell surface receptor binding; IEA:InterPro.
+DR   GO; GO:0048018; F:receptor ligand activity; IDA:UniProt.
+DR   GO; GO:0046718; P:symbiont entry into host cell; IEA:UniProtKB-KW.
+DR   GO; GO:0019062; P:virion attachment to host cell; IDA:UniProtKB.
+DR   CDD; cd15467; MV-h; 1.
+DR   FunFam; 2.120.10.10:FF:000007; Hemagglutinin glycoprotein; 1.
+DR   Gene3D; 2.120.10.10; -; 1.
+DR   InterPro; IPR000665; Hemagglutn/HN.
+DR   InterPro; IPR049617; MV-h_C.
+DR   InterPro; IPR036278; Sialidase_sf.
+DR   Pfam; PF00423; HN; 1.
+DR   SUPFAM; SSF50939; Sialidases; 1.
+PE   1: Evidence at protein level;
+KW   3D-structure; Disulfide bond; Glycoprotein; Hemagglutinin;
+KW   Host cell membrane; Host membrane; Host-virus interaction; Membrane;
+KW   Signal-anchor; Transmembrane; Transmembrane helix;
+KW   Viral attachment to host cell; Viral envelope protein; Virion;
+KW   Virus entry into host cell.
+FT   CHAIN           1..617
+FT                   /note="Hemagglutinin glycoprotein"
+FT                   /id="PRO_0000142599"
+FT   TOPO_DOM        1..37
+FT                   /note="Intravirion"
+FT                   /evidence="ECO:0000255"
+FT   TRANSMEM        38..58
+FT                   /note="Helical; Signal-anchor for type II membrane protein"
+FT                   /evidence="ECO:0000255"
+FT   TOPO_DOM        59..617
+FT                   /note="Virion surface"
+FT                   /evidence="ECO:0000255"
+FT   REGION          1..154
+FT                   /note="Stalk"
+FT                   /evidence="ECO:0000269|PubMed:23362271"
+FT   REGION          458..543
+FT                   /note="Interaction with host NECTIN4 receptor"
+FT                   /evidence="ECO:0000250|UniProtKB:Q786F2"
+FT   SITE            483
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            505
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            507
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            524
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            530
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            533
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            541
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            543
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            545
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            549
+FT                   /note="Interaction with host SLAMF1 receptor during cell-
+FT                   cell fusion"
+FT                   /evidence="ECO:0000269|PubMed:32922371"
+FT   SITE            552
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   SITE            554
+FT                   /note="Interaction with host SLAMF1 receptor"
+FT                   /evidence="ECO:0000269|PubMed:21217702"
+FT   CARBOHYD        168
+FT                   /note="N-linked (GlcNAc...) asparagine; by host"
+FT                   /evidence="ECO:0000255"
+FT   CARBOHYD        187
+FT                   /note="N-linked (GlcNAc...) asparagine; by host"
+FT                   /evidence="ECO:0000255"
+FT   CARBOHYD        200
+FT                   /note="N-linked (GlcNAc...) asparagine; by host"
+FT                   /evidence="ECO:0000269|PubMed:18003910,
+FT                   ECO:0000269|PubMed:18026116, ECO:0000269|PubMed:20010840,
+FT                   ECO:0000269|PubMed:21217702, ECO:0007744|PDB:2RKC,
+FT                   ECO:0007744|PDB:2ZB5, ECO:0007744|PDB:2ZB6,
+FT                   ECO:0007744|PDB:3ALW, ECO:0007744|PDB:3ALZ,
+FT                   ECO:0007744|PDB:3INB"
+FT   CARBOHYD        215
+FT                   /note="N-linked (GlcNAc...) asparagine; by host"
+FT                   /evidence="ECO:0000269|PubMed:18003910,
+FT                   ECO:0000269|PubMed:18026116, ECO:0000269|PubMed:20010840,
+FT                   ECO:0000269|PubMed:21217702, ECO:0007744|PDB:2RKC,
+FT                   ECO:0007744|PDB:2ZB5, ECO:0007744|PDB:3ALW,
+FT                   ECO:0007744|PDB:3ALZ, ECO:0007744|PDB:3INB"
+FT   CARBOHYD        238
+FT                   /note="N-linked (GlcNAc...) asparagine; by host"
+FT                   /evidence="ECO:0000255"
+FT   DISULFID        139
+FT                   /note="Interchain"
+FT                   /evidence="ECO:0000305|PubMed:10864661"
+FT   DISULFID        154
+FT                   /note="Interchain"
+FT                   /evidence="ECO:0000269|PubMed:18003910,
+FT                   ECO:0000305|PubMed:10864661"
+FT   DISULFID        188..606
+FT                   /evidence="ECO:0000269|PubMed:18003910,
+FT                   ECO:0000269|PubMed:20010840, ECO:0000269|PubMed:21217702,
+FT                   ECO:0007744|PDB:2ZB5, ECO:0007744|PDB:2ZB6,
+FT                   ECO:0007744|PDB:3ALW, ECO:0007744|PDB:3ALZ,
+FT                   ECO:0007744|PDB:3INB"
+FT   DISULFID        287..300
+FT                   /evidence="ECO:0000269|PubMed:18003910,
+FT                   ECO:0000269|PubMed:18026116, ECO:0000269|PubMed:20010840,
+FT                   ECO:0000269|PubMed:21217702, ECO:0007744|PDB:2RKC,
+FT                   ECO:0007744|PDB:2ZB5, ECO:0007744|PDB:2ZB6,
+FT                   ECO:0007744|PDB:3ALW, ECO:0007744|PDB:3ALZ,
+FT                   ECO:0007744|PDB:3INB"
+FT   DISULFID        381..494
+FT                   /evidence="ECO:0000269|PubMed:18003910,
+FT                   ECO:0000269|PubMed:18026116, ECO:0000269|PubMed:20010840,
+FT                   ECO:0000269|PubMed:21217702, ECO:0007744|PDB:2RKC,
+FT                   ECO:0007744|PDB:2ZB5, ECO:0007744|PDB:2ZB6,
+FT                   ECO:0007744|PDB:3ALW, ECO:0007744|PDB:3ALZ,
+FT                   ECO:0007744|PDB:3INB"
+FT   DISULFID        386..394
+FT                   /evidence="ECO:0000269|PubMed:18003910,
+FT                   ECO:0000269|PubMed:18026116, ECO:0000269|PubMed:20010840,
+FT                   ECO:0000269|PubMed:21217702, ECO:0007744|PDB:2RKC,
+FT                   ECO:0007744|PDB:2ZB5, ECO:0007744|PDB:2ZB6,
+FT                   ECO:0007744|PDB:3ALW, ECO:0007744|PDB:3ALZ,
+FT                   ECO:0007744|PDB:3INB"
+FT   DISULFID        570..579
+FT                   /evidence="ECO:0000269|PubMed:18003910,
+FT                   ECO:0000269|PubMed:18026116, ECO:0000269|PubMed:20010840,
+FT                   ECO:0000269|PubMed:21217702, ECO:0007744|PDB:2RKC,
+FT                   ECO:0007744|PDB:2ZB5, ECO:0007744|PDB:2ZB6,
+FT                   ECO:0007744|PDB:3ALW, ECO:0007744|PDB:3ALZ,
+FT                   ECO:0007744|PDB:3INB"
+FT   MUTAGEN         139
+FT                   /note="C->S: Complete loss of dimerization; when associated
+FT                   with C-154 C-154."
+FT                   /evidence="ECO:0000269|PubMed:10864661"
+FT   MUTAGEN         154
+FT                   /note="C->S: Complete loss of dimerization; when associated
+FT                   with C-139."
+FT                   /evidence="ECO:0000269|PubMed:10864661"
+FT   HELIX           159..163
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          189..198
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   HELIX           205..211
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          215..224
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          227..236
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          250..261
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          264..267
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          269..279
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          281..283
+FT                   /evidence="ECO:0007829|PDB:3INB"
+FT   STRAND          286..292
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          295..307
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          313..315
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          318..327
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          333..339
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          344..350
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          355..359
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          362..371
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   HELIX           374..385
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          387..389
+FT                   /evidence="ECO:0007829|PDB:2ZB5"
+FT   HELIX           391..395
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   HELIX           400..403
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          409..418
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   TURN            420..422
+FT                   /evidence="ECO:0007829|PDB:2ZB5"
+FT   STRAND          425..430
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          442..445
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          451..456
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   TURN            460..462
+FT                   /evidence="ECO:0007829|PDB:3INB"
+FT   STRAND          466..471
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          473..475
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          477..486
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          488..493
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          495..497
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   TURN            504..506
+FT                   /evidence="ECO:0007829|PDB:3INB"
+FT   STRAND          509..511
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          519..521
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          524..530
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          531..535
+FT                   /evidence="ECO:0007829|PDB:3INB"
+FT   STRAND          538..543
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          548..552
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          565..572
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          574..584
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   TURN            588..590
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+FT   STRAND          595..606
+FT                   /evidence="ECO:0007829|PDB:2ZB6"
+SQ   SEQUENCE   617 AA;  69250 MW;  0E5A05AEDA43D9C6 CRC64;
+     MSPQRDRINA FYKDNPHPKG SRIVINREHL MIDRPYVLLA VLFVMFLSLI GLLAIAGIRL
+     HRAAIYTAEI HKSLSTNLDV TNSIEHQVKD VLTPLFKIIG DEVGLRTPQR FTDLVKFISD
+     KIKFLNPDRE YDFRDLTWCI NPPERIKLDY DQYCADVAAE ELMNALVNST LLETRTTNQF
+     LAVSKGNCSG PTTIRGQFSN MSLSLLDLYL GRGYNVSSIV TMTSQGMYGG TYLVEKPNLS
+     SKRSELSQLS MYRVFEVGVI RNPGLGAPVF HMTNYLEQPV SNDLSNCMVA LGELKLAALC
+     HGEDSITIPY QGSGKGVSFQ LVKLGVWKSP TDMQSWVPLS TDDPVIDRLY LSSHRGVIAD
+     NQAKWAVPTT RTDDKLRMET CFQQACKGKI QALCENPEWA PLKDNRIPSY GVLSVDLSLT
+     VELKIKIASG FGPLITHGSG MDLYKSNHNN VYWLTIPPMK NLALGVINTL EWIPRFKVSP
+     YLFNVPIKEA GEDCHAPTYL PAEVDGDVKL SSNLVILPGQ DLQYVLATYD TSRVEHAVVY
+     YVYSPSRSFS YFYPFRLPIK GVPIELQVEC FTWDQKLWCR HFCVLADSES GGHITHSGME
+     GMGVSCTVTR EDGTNRR
+//

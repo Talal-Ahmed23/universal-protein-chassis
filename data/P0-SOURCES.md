@@ -60,3 +60,19 @@ curl -sL -o data/aaindex/aaindex1 \
 (`CHOP780201`, `NAGK730103`, `BHAR880101`, `KRIW790103`; `FAUJ880103` resolved but
 unused) and prints each one's citation line, so the numbers it uses are checkable
 against this file. Not versioned by the provider.
+
+## UniProt curated feature annotations (added 2026-12-05, for P1.2)
+
+```
+mkdir -p data/uniprot-features
+for A in $(cut -f1 validation/targets-v1.tsv | grep -E '^[A-Z][0-9]' | sort -u); do
+  curl -s "https://rest.uniprot.org/uniprotkb/$A.txt" -o "data/uniprot-features/$A.txt"
+done
+```
+
+17 flat files, one per validation accession. `scripts/annotations.py` reads
+DISULFID and CARBOHYD features, the Reviewed/Unreviewed flag and the PDB
+cross-reference count. The PDB count and review flag are what let the layer
+distinguish "known to form no disulfides" from "nobody has looked" — see
+`chassis/interventions-v1.json`. Not versioned by the provider; a later fetch
+may differ as curation advances.

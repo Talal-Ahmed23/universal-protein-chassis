@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "object_id": "UCP-1-interventions-v1",
+  "created": "2026-12-05",
+  "what_this_is": "The five separate interventions that MOD-secretion used to lump together, each with its own trigger. MOD-secretion is retained in chassis/chassis-v1.json and marked superseded rather than deleted, because this project keeps its corrections visible.",
+  "why_this_file_exists": "reports/05-retrospective-score.md found MOD-secretion was predicted for 18 of 18 targets, so it could not be wrong and could not be useful. reports/06-secrify-feature-test.md then found a counterexample that constrains the fix: acid phosphatase P08091 appears twice in the validation answers with opposite outcomes - PDI helped it, BiP did not. Identical sequence, identical features. No predictor whose input is the protein alone can reproduce both rows. So the unit of prediction is one (protein, intervention) pair, and that is what this file defines.",
+  "answer_values": {
+    "recommend": "the trigger's conditions hold AND there is evidence this intervention helps proteins like this one. NOTHING IN THIS FILE RETURNS THIS YET.",
+    "may_help": "the necessary conditions hold, so the intervention is not ruled out. This is NOT a positive prediction; it is the absence of a negative one.",
+    "do_not_recommend": "a necessary condition is known to be false, so the intervention cannot work by its stated mechanism.",
+    "cannot_say": "the data needed to evaluate the trigger does not exist for this protein. Reported, never guessed."
+  },
+  "the_honest_shape_of_this": "Four of the five triggers below can only ever return may_help or cannot_say. One - MOD-pdi - can return do_not_recommend, because disulfide isomerase has a mechanism that a protein can be known not to need. That asymmetry is real and is not hidden: this layer gets its discriminating power from being able to say no, not from being able to say yes.",
+  "interventions": [
+    {
+      "id": "MOD-pdi",
+      "intervention": "Overexpress PDI1, protein disulfide isomerase",
+      "supersedes_part_of": "MOD-secretion",
+      "satisfies": ["E3"],
+      "mechanism": "Pdi1p catalyses formation, reduction and isomerisation of disulfide bonds in the ER lumen. Its substrate is a cysteine pair destined to be covalently joined.",
+      "published_precedent": "PDI1 overexpression is a standard yeast secretion intervention; pcSecYeast routes 151 of 1137 native secretory proteins (13.3%) through Pdi1p.",
+      "trigger": {
+        "necessary_condition": "the protein forms at least one disulfide bond",
+        "evaluated_from": "UniProt curated DISULFID annotations via scripts/annotations.py",
+        "parameter": "PRM-uniprot-curated-features",
+        "logic": {
+          "disulfide_state=has": "may_help",
+          "disulfide_state=known_absent": "do_not_recommend",
+          "disulfide_state=unknown": "cannot_say"
+        },
+        "why_this_is_not_a_fitted_rule": "A disulfide isomerase cannot act on a protein that forms no disulfides. The direction is forced by what the enzyme does and required no data to derive. What DID require care is the evidence rule: an absent annotation means 'none' only when the entry is reviewed and has an experimental structure, otherwise it means 'nobody looked'.",
+        "what_it_cannot_do": "It cannot say a protein WILL benefit. Thaumatin forms 8 disulfide bonds and was not helped by chaperone overexpression; prochymosin forms 3 and was. Disulfide count is not the axis, and this trigger does not pretend otherwise."
+      },
+      "parts_required": ["PDI1 expression cassette", "promoter and copy-number choice"],
+      "proteome_cost_estimate_fraction": null,
+      "cost_status": "not measured",
+      "confidence": "the negative direction is mechanistic; the positive direction is absent"
+    },
+    {
+      "id": "MOD-bip",
+      "intervention": "Overexpress KAR2 / BiP, the ER Hsp70",
+      "supersedes_part_of": "MOD-secretion",
+      "satisfies": ["E3"],
+      "mechanism": "Kar2p binds exposed hydrophobic stretches on unfolded chains, holding them soluble and translocation-competent. Its substrate is an exposed hydrophobic surface, not a specific chemical group.",
+      "published_precedent": "pcSecYeast routes 378 of 1137 native secretory proteins (33.2%) through Kar2p. BiP overexpression is among the most frequently attempted yeast secretion interventions.",
+      "trigger": {
+        "necessary_condition": "NONE IS KNOWN. Every secreted protein traverses the ER lumen and is in principle a Kar2p client.",
+        "evaluated_from": "nothing",
+        "logic": {
+          "secreted=true": "may_help",
+          "secreted=false": "do_not_recommend"
+        },
+        "why_this_is_weak": "This is barely better than the always-on behaviour the score caught. It separates secreted from non-secreted products and nothing else. It is recorded as weak rather than dressed up.",
+        "what_would_fix_it": "The bip-1 pair is the open case: prochymosin was helped, thaumatin was not, and no feature in reports/06 separates them. BiP's substrate is an exposed hydrophobic surface, which is a structural property our sequence heuristics do not measure. This is the strongest argument in the project for structure-based features."
+      },
+      "parts_required": ["KAR2 expression cassette", "promoter and copy-number choice"],
+      "proteome_cost_estimate_fraction": null,
+      "cost_status": "not measured",
+      "confidence": "low, and the trigger is declared weak",
+      "known_harm": "Glucose oxidase P13006: BiP overexpression HURT production. An intervention this object can recommend is one it can also be wrong about in the damaging direction."
+    },
+    {
+      "id": "MOD-leader",
+      "intervention": "Replace or engineer the secretion leader",
+      "supersedes_part_of": "MOD-secretion",
+      "satisfies": ["E3"],
+      "mechanism": "The signal peptide and pro-region determine targeting route and translocation efficiency. A heterologous protein's native leader is not tuned for yeast.",
+      "published_precedent": "Leader engineering raised insulin precursor secretion (campaign ins-1 in validation/answers-v1.tsv).",
+      "trigger": {
+        "necessary_condition": "the product is to be secreted",
+        "evaluated_from": "the run's secreted flag, plus the signal-peptide heuristic in scripts/chassis_resolve.py",
+        "logic": {
+          "secreted=true": "may_help",
+          "secreted=false": "do_not_recommend"
+        },
+        "why_this_is_weak": "Same weakness as MOD-bip. It fires for every secreted product.",
+        "what_would_fix_it": "A real signal-peptide prediction. The heuristic in chassis_resolve.py scores 9-residue hydropathy windows and is not a predictor; SignalP or DeepTMHMM would replace it. Not done."
+      },
+      "parts_required": ["leader library or chosen leader", "cleavage-site design"],
+      "proteome_cost_estimate_fraction": null,
+      "cost_status": "not measured",
+      "confidence": "low, and the trigger is declared weak"
+    },
+    {
+      "id": "MOD-dosage",
+      "intervention": "Tune gene dosage or copy number",
+      "supersedes_part_of": "MOD-secretion",
+      "satisfies": ["E3"],
+      "mechanism": "More template is not monotonically more product: above some copy number the folding and secretory machinery saturates and additional transcript produces misfolded protein.",
+      "published_precedent": "Copy-number tuning appears with PDI overexpression in campaign asp-1.",
+      "trigger": {
+        "necessary_condition": "NONE IS KNOWN that this project can evaluate.",
+        "evaluated_from": "nothing",
+        "logic": {
+          "always": "cannot_say"
+        },
+        "why_cannot_say_rather_than_may_help": "The useful output would be an optimum copy number, which requires the saturation point of the secretory machinery for this protein. That is exactly the per-protein secretory cost this project has not extracted. Emitting may_help here would be emitting a word, not a prediction."
+      },
+      "parts_required": ["integration locus choice", "copy-number series"],
+      "proteome_cost_estimate_fraction": null,
+      "cost_status": "not measured",
+      "confidence": "none; this intervention is declared unevaluable and returns cannot_say for every protein"
+    },
+    {
+      "id": "MOD-upr",
+      "intervention": "Express active HAC1, forcing the unfolded protein response",
+      "supersedes_part_of": "MOD-secretion",
+      "satisfies": ["E3"],
+      "mechanism": "Hac1p is the transcription factor of the UPR; spliced HAC1 upregulates ER chaperones and ER volume as a programme rather than one component.",
+      "published_precedent": "HAC1 overexpression is a named yeast secretion intervention and was listed in MOD-secretion's parts.",
+      "trigger": {
+        "necessary_condition": "NONE IS KNOWN that this project can evaluate.",
+        "evaluated_from": "nothing",
+        "logic": {
+          "always": "cannot_say"
+        },
+        "why_cannot_say": "The UPR is the whole-programme version of MOD-pdi and MOD-bip together. Whether forcing it beats choosing one component depends on which step is limiting for this protein, and this project cannot yet identify the limiting step for any protein. No row in validation/answers-v1.tsv tested HAC1, so there is not even a retrospective check available."
+      },
+      "parts_required": ["spliced HAC1 cassette"],
+      "proteome_cost_estimate_fraction": null,
+      "cost_status": "not measured",
+      "confidence": "none; declared unevaluable, returns cannot_say for every protein"
+    }
+  ],
+  "what_this_object_cannot_do": [
+    "It cannot return 'recommend' for anything. Every positive answer in this file is 'may_help', which means only that the intervention is not ruled out. The difference is not cosmetic: it is the difference between a prediction and a shortlist.",
+    "Two of its five interventions return cannot_say for every protein, by design, because the project has no basis for evaluating them.",
+    "MOD-bip and MOD-leader fire for every secreted product, which is the defect reports/05 found, reduced from five interventions to two rather than removed.",
+    "Nothing here was validated prospectively. The trigger logic was written by an author who had already read validation/answers-v1.tsv in the same session, which is recorded in protocol/contamination-note-v1.md and is the reason the re-score cannot be called a clean test of MOD-pdi."
+  ]
+}

@@ -115,6 +115,19 @@ def git(*args):
         return ""
 
 
+def intervention_string(accession, secreted):
+    """The v2 addition: one verdict per intervention, not one module list.
+
+    Format is MOD-id=answer, semicolon separated, so the scorer can match an
+    action to an intervention AND see which way the tool answered. A v1
+    prediction could only record that a module was named; it had no way to
+    express "named and rejected", which is the whole point of P1.
+    """
+    import interventions
+    return ";".join("%s=%s" % (iid, ans)
+                    for iid, ans, _ in interventions.evaluate(accession, secreted))
+
+
 def predict(row, seq, chassis, w):
     """The prediction. Sequence in, chassis modules out. No outcome consulted."""
     f = features(seq)
@@ -140,6 +153,7 @@ def predict(row, seq, chassis, w):
         "caps_active": len(active),
         "caps_engineered": ";".join(caps_eng) or "-",
         "modules_predicted": ";".join(mods) or "-",
+        "interventions": intervention_string(row["accession"], secreted),
         "codon_best": round(cr["best"], 4) if cr else "",
         "codon_worst": round(cr["worst"], 4) if cr else "",
     }
@@ -150,6 +164,10 @@ FIELDS = ["accession", "protein", "host", "case_type", "pair_id", "pmid",
           "tm_segments", "product_class_used", "caps_active", "caps_engineered",
           "modules_predicted", "codon_best", "codon_worst", "seq_source"]
 
+# v2 adds one column. v1's files are left exactly as frozen; this project keeps
+# superseded records readable rather than overwriting them.
+FIELDS_V2 = FIELDS[:-1] + ["interventions", "seq_source"]
+
 
 def line(ch="-", n=76):
     print(ch * n)
@@ -157,6 +175,12 @@ def line(ch="-", n=76):
 
 def main():
     offline = "--offline" in sys.argv
+    v2 = "--v2" in sys.argv
+    ver = "v2" if v2 else "v1"
+    out_path = os.path.join(ROOT, "validation", "predictions-%s.tsv" % ver)
+    man_path = os.path.join(ROOT, "validation", "freeze-%s.json" % ver)
+    map_name = "validation/mapping-%s.tsv" % ver
+    fields = FIELDS_V2 if v2 else FIELDS
     with open(CHASSIS, encoding="utf-8") as fh:
         chassis = json.load(fh)
     w, _ = elongation.relative_adaptiveness()
@@ -185,30 +209,35 @@ def main():
         if src == "uniprot":
             time.sleep(0.34)          # be polite to the API
 
-    with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("# Retrospective validation set, version 1 — FROZEN PREDICTIONS\n")
+    with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("# Retrospective validation set, %s — FROZEN PREDICTIONS\n" % ver)
         fh.write("# Produced by scripts/freeze_predictions.py from sequence alone.\n")
         fh.write("# NO CAMPAIGN OUTCOME WAS CONSULTED. See validation/protocol-v1.md.\n")
-        fh.write("# Scored only through validation/mapping-v1.tsv, frozen in the same commit.\n")
-        fh.write("\t".join(FIELDS) + "\n")
+        fh.write("# Scored only through %s, frozen in the same commit.\n" % map_name)
+        fh.write("\t".join(fields) + "\n")
         for r in out:
-            fh.write("\t".join(str(r.get(k, "")) for k in FIELDS) + "\n")
+            fh.write("\t".join(str(r.get(k, "")) for k in fields) + "\n")
 
-    with open(OUT, "rb") as fh:
+    with open(out_path, "rb") as fh:
         digest = hashlib.sha256(fh.read()).hexdigest()
 
     # Dirtiness must exclude the two files this script just wrote, or the flag
     # reports its own output and tells you nothing about the code that ran.
-    OWN = {"validation/predictions-v1.tsv", "validation/freeze-v1.json"}
+    OWN = {"validation/predictions-%s.tsv" % ver, "validation/freeze-%s.json" % ver}
     dirty_paths = sorted(
-        p for p in (l[3:].strip() for l in git("status", "--porcelain").splitlines() if l)
+        # l[2:] not l[3:]: git() strips stdout, which eats the leading space of
+        # the first porcelain line, and l[3:] then ate the first character of
+        # that path. The dirty/clean flag was always right; the recorded path
+        # name was not, which in a freeze manifest means sending an auditor to
+        # look for a file that does not exist. Found 2026-12-05.
+        p for p in (l[2:].strip() for l in git("status", "--porcelain").splitlines() if l)
         if p and p not in OWN)
     manifest = {
         "frozen_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "predictions_file": "validation/predictions-v1.tsv",
+        "predictions_file": "validation/predictions-%s.tsv" % ver,
         "predictions_sha256": digest,
         "targets_file": "validation/targets-v1.tsv",
-        "mapping_file": "validation/mapping-v1.tsv",
+        "mapping_file": map_name,
         "git_commit_at_freeze": git("rev-parse", "HEAD"),
         "git_tree_dirty_at_freeze": bool(dirty_paths),
         "git_dirty_paths_at_freeze": dirty_paths,
@@ -218,10 +247,12 @@ def main():
         "rows_failed": failed,
         "answers_read": False,
         "void_if": ("scripts/chassis_resolve.py, scripts/elongation.py, "
-                    "chassis/chassis-v1.json or validation/mapping-v1.tsv "
+                    "chassis/chassis-v1.json, chassis/interventions-v1.json, "
+                    "scripts/interventions.py, scripts/annotations.py "
+                    "or " + map_name + " "
                     "changes between this freeze and scoring. Re-freeze instead."),
     }
-    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as fh:
+    with open(man_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, indent=1)
         fh.write("\n")
 

@@ -1,0 +1,105 @@
+ID   O76744_NECAM            Unreviewed;       424 AA.
+AC   O76744;
+DT   01-NOV-1998, integrated into UniProtKB/TrEMBL.
+DT   01-NOV-1998, sequence version 1.
+DT   04-NOV-2026, entry version 88.
+DE   SubName: Full=Ancylostoma secreted protein 1 {ECO:0000313|EMBL:AAD13340.1};
+DE   Flags: Precursor;
+GN   Name=asp1 {ECO:0000313|EMBL:AAD13340.1};
+OS   Necator americanus (Human hookworm).
+OC   Eukaryota; Metazoa; Ecdysozoa; Nematoda; Chromadorea; Rhabditida;
+OC   Rhabditina; Rhabditomorpha; Strongyloidea; Ancylostomatidae; Bunostominae;
+OC   Necator.
+OX   NCBI_TaxID=51031 {ECO:0000313|EMBL:AAD13340.1};
+RN   [1] {ECO:0000313|EMBL:AAD13340.1}
+RP   NUCLEOTIDE SEQUENCE.
+RC   STRAIN=Shanghai {ECO:0000313|EMBL:AAD13340.1};
+RX   PubMed=8636085; DOI=10.1074/jbc.271.12.6672;
+RA   Hawdon J.M., Jones B.F., Hoffman D.R., Hotez P.J.;
+RT   "Cloning and characterization of Ancylostoma-secreted protein. A novel
+RT   protein associated with the transition to parasitism by infective hookworm
+RT   larvae.";
+RL   J. Biol. Chem. 271:6672-6678(1996).
+RN   [2] {ECO:0000313|EMBL:AAD13340.1}
+RP   NUCLEOTIDE SEQUENCE.
+RC   STRAIN=Shanghai {ECO:0000313|EMBL:AAD13340.1};
+RX   PubMed=10029316; DOI=10.1016/S0166-6851(98)00157-1;
+RA   Bin Z., Hawdon J., Qiang S., Hainan R., Huiqing Q., Wei H., Shu-hua X.,
+RA   Tiehua L., Xing G., Zheng F., Hotez P.;
+RT   "Ancylostoma secreted protein 1 (ASP-1) homologues in human hookworms.";
+RL   Mol. Biochem. Parasitol. 98:143-149(1999).
+RN   [3] {ECO:0007829|PDB:3NT8}
+RP   X-RAY CRYSTALLOGRAPHY (2.20 ANGSTROMS), AND DISULFIDE BONDS.
+RX   PubMed=21543848; DOI=10.1107/s0907444911008560;
+RA   Asojo O.A.;
+RT   "Structure of a two-CAP-domain protein from the human hookworm parasite
+RT   Necator americanus.";
+RL   Acta Crystallogr. D 67:455-462(2011).
+CC   ---------------------------------------------------------------------------
+CC   Copyrighted by the UniProt Consortium, see https://www.uniprot.org/terms
+CC   Distributed under the Creative Commons Attribution (CC BY 4.0) License
+CC   ---------------------------------------------------------------------------
+DR   EMBL; AF079521; AAD13340.1; -; mRNA.
+DR   PDB; 3NT8; X-ray; 2.20 A; A/B=1-424.
+DR   AlphaFoldDB; O76744; -.
+DR   SMR; O76744; -.
+DR   EvolutionaryTrace; O76744; -.
+DR   GO; GO:0005576; C:extracellular region; IEA:InterPro.
+DR   CDD; cd05380; CAP_euk; 2.
+DR   DisProt; DP03610; -.
+DR   Gene3D; 3.40.33.10; CAP; 2.
+DR   InterPro; IPR018244; Allrgn_V5/Tpx1_CS.
+DR   InterPro; IPR014044; CAP_dom.
+DR   InterPro; IPR035940; CAP_sf.
+DR   InterPro; IPR001283; CRISP-related.
+DR   InterPro; IPR002413; V5_allergen-like.
+DR   PANTHER; PTHR10334; CYSTEINE-RICH SECRETORY PROTEIN-RELATED; 1.
+DR   Pfam; PF00188; CAP; 2.
+DR   PRINTS; PR00838; V5ALLERGEN.
+DR   PRINTS; PR00837; V5TPXLIKE.
+DR   SMART; SM00198; SCP; 2.
+DR   SUPFAM; SSF55797; PR-1-like; 2.
+DR   PROSITE; PS01009; CRISP_1; 1.
+PE   1: Evidence at protein level;
+KW   3D-structure {ECO:0007829|PDB:3NT8}; Signal {ECO:0000256|SAM:SignalP}.
+FT   SIGNAL          1..18
+FT                   /evidence="ECO:0000256|SAM:SignalP"
+FT   CHAIN           19..424
+FT                   /evidence="ECO:0000256|SAM:SignalP"
+FT                   /id="PRO_5004159819"
+FT   DOMAIN          35..185
+FT                   /note="SCP"
+FT                   /evidence="ECO:0000259|SMART:SM00198"
+FT   DOMAIN          236..395
+FT                   /note="SCP"
+FT                   /evidence="ECO:0000259|SMART:SM00198"
+FT   DISULFID        27..76
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        89..167
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        162..175
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        195..209
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        201..214
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        227..278
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        291..377
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        372..385
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        405..414
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+FT   DISULFID        408..421
+FT                   /evidence="ECO:0007829|PDB:3NT8"
+SQ   SEQUENCE   424 AA;  45742 MW;  BF1EB2F95F9B4A9F CRC64;
+     MFSPVVVSVV FTIAFCNASP ARDSFGCSNS GITDSDRQAF LDFHNNARRR VAKGLEDSNS
+     GKLNPAKNMY KLSWDCAMEQ QLQDAIQSCP SGFAGIQGVA QNTMSWSSSG GYPDPSVKIE
+     PTLSGWWSGA KKNGVGPDNK YTGGGLFAFS NMVYSETTKL GCAYKVCGTK LAVSCIYNGV
+     GYITNQPMWE TGQACQTGAD CSTYKNSGCE DGLCTKGPDV PETNQQCPSN TGMTDSVRDT
+     FLSVHNEFRS SVARGLEPDA LGGNAPKAAK MLKMVYDCEV EASAIRHGNK CVYQHSHGED
+     RPGLGENIYK TSVLKFDKNK AAKQASQLWW NELKEYGVGP SNVLTTALWN RPNMQIGHYT
+     QMAWDTTYKL GCAVVFCNDF TFGVCQYGPG GNYMGHVIYT MGQPCSQCSP GATCSVTEGL
+     CSAP
+//
