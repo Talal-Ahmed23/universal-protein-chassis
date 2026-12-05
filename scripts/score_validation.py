@@ -55,6 +55,27 @@ OUT = os.path.join(ROOT, "reports", "05-retrospective-score.tsv")
 FROZEN_FILES = ["scripts/chassis_resolve.py", "scripts/elongation.py",
                 "chassis/chassis-v1.json", "validation/mapping-v1.tsv"]
 
+# v2 scores one verdict per intervention instead of a module list. The v1 files
+# are left untouched so the original result stays readable and comparable.
+V2 = "--v2" in sys.argv
+if V2:
+    PRED = os.path.join(V, "predictions-v2.tsv")
+    MAP = os.path.join(V, "mapping-v2.tsv")
+    MANIFEST = os.path.join(V, "freeze-v2.json")
+    OUT = os.path.join(ROOT, "reports", "07-retrospective-score-v2.tsv")
+    FROZEN_FILES = ["scripts/chassis_resolve.py", "scripts/elongation.py",
+                    "scripts/interventions.py", "scripts/annotations.py",
+                    "chassis/chassis-v1.json", "chassis/interventions-v1.json",
+                    "validation/mapping-v2.tsv"]
+
+# The four answers an intervention can carry in v2. PROPOSED and REJECTED are
+# both predictions and both scoreable. ABSTAINED is neither, and is counted
+# separately rather than quietly dropped - a tool that abstains everywhere
+# scores no misses and is worthless.
+PROPOSED = ("recommend", "may_help")
+REJECTED = ("do_not_recommend",)
+ABSTAINED = ("cannot_say",)
+
 
 def rows(path, keys):
     out = []
@@ -149,7 +170,9 @@ def main():
                        "pmid", "length_aa", "cysteines", "cys_pairs", "sequons",
                        "signal_peptide", "tm_segments", "product_class_used",
                        "caps_active", "caps_engineered", "modules_predicted",
-                       "codon_best", "codon_worst", "seq_source"])
+                       "codon_best", "codon_worst"]
+                      + (["interventions"] if V2 else [])
+                      + ["seq_source"])
     ans = rows(ANS, ["accession", "pmid", "pair_id", "actions", "outcome", "quote"])
     mapping, unmapped = load_mapping()
 
@@ -166,8 +189,27 @@ def main():
         unm = [x for x in acts if x in unmapped]
         unknown = [x for x in acts
                    if x not in mapping and x not in unmapped and x != "none reported"]
-        got = [m for m in p["modules_predicted"].split(";") if m != "-"]
+        if V2:
+            verd = {}
+            for part in p.get("interventions", "").split(";"):
+                if "=" in part:
+                    k, vv = part.split("=", 1)
+                    verd[k.strip()] = vv.strip()
+            # Glycan and large-CDS interventions still come from the v1 module
+            # list; only the five secretion interventions were split.
+            for m in p["modules_predicted"].split(";"):
+                if m and m != "-" and m not in verd:
+                    verd[m] = "may_help"
+            got = sorted(k for k, vv in verd.items() if vv in PROPOSED)
+            rejected = sorted(k for k, vv in verd.items() if vv in REJECTED)
+            abstained = sorted(k for k, vv in verd.items() if vv in ABSTAINED)
+        else:
+            got = [m for m in p["modules_predicted"].split(";") if m != "-"]
+            rejected, abstained = [], []
+
         hit = sorted(set(need) & set(got))
+        rej = sorted(set(need) & set(rejected))
+        abst = sorted(set(need) & set(abstained))
         missed = sorted(set(need) - set(got))
 
         if a["outcome"] == "none_reported":
@@ -178,13 +220,26 @@ def main():
             verdict = "false positive"
         elif a["outcome"] == "helped" and hit:
             verdict = "hit"
+        # Two new verdicts, both only reachable in v2, because v1 had no way to
+        # express a rejection. A rejection matching a published failure is the
+        # first true negative this project has ever scored. A rejection matching
+        # a published success is WORSE than a miss: silence wastes nobody's
+        # time, but a confident no would have talked someone out of something
+        # that worked.
+        elif a["outcome"] in ("not_helped", "hurt") and rej:
+            verdict = "correct rejection"
+        elif a["outcome"] == "helped" and rej:
+            verdict = "WRONG REJECTION"
+        elif abst and not hit:
+            verdict = "abstained"
         elif a["outcome"] == "helped" and need and not hit:
             verdict = "miss"
         else:
             verdict = "no answer"
         scored.append({**a, "pred": p, "need": need, "got": got, "hit": hit,
                        "missed": missed, "unmapped": unm, "unknown": unknown,
-                       "verdict": verdict})
+                       "rejected": rejected, "abstained": abstained,
+                       "rej": rej, "abst": abst, "verdict": verdict})
 
     line("=")
     print("ROW BY ROW")
@@ -205,6 +260,9 @@ def main():
     ms = [s for s in scored if s["verdict"] == "miss"]
     un = [s for s in scored if s["verdict"] == "unreachable"]
     na = [s for s in scored if s["verdict"] == "no answer"]
+    tn = [s for s in scored if s["verdict"] == "correct rejection"]
+    wr = [s for s in scored if s["verdict"] == "WRONG REJECTION"]
+    ab = [s for s in scored if s["verdict"] == "abstained"]
 
     line("=")
     print("RECALL  —  of the actions the chassis CAN express, did it name them?")
@@ -222,6 +280,26 @@ def main():
         print("      %-9s %-26s %s" % (s["accession"], s["pred"]["protein"][:26],
                                        "; ".join(s["unmapped"])))
     print("  rows with no reported modification               : %d" % len(na))
+    if V2:
+        print()
+        print("  NEW IN V2 - answers v1 could not express:")
+        print("  correct rejections (said no, and it did fail)    : %d" % len(tn))
+        for s in tn:
+            print("      %-9s %-26s %s" % (s["accession"],
+                  s["pred"]["protein"][:26], ",".join(s["rej"])))
+        print("  WRONG rejections (said no, but it helped)        : %d" % len(wr))
+        for s in wr:
+            print("      %-9s %-26s %s" % (s["accession"],
+                  s["pred"]["protein"][:26], ",".join(s["rej"])))
+        if wr:
+            print("      A wrong rejection is worse than a miss. Silence wastes")
+            print("      nobody's time; a confident no costs someone a result.")
+        print("  abstentions (no data to decide)                  : %d" % len(ab))
+        for s in ab:
+            print("      %-9s %-26s %s" % (s["accession"],
+                  s["pred"]["protein"][:26], ",".join(s["abst"])))
+        print("      Abstentions are not free. A tool that abstained on every")
+        print("      row would show no misses and be worth nothing.")
     print()
 
     line("=")
@@ -260,8 +338,22 @@ def main():
         varied = sorted({m for s in members for m in s["need"]})
         calls = {}
         for s in members:
-            calls[s["pred"]["protein"][:24]] = (
-                s["outcome"], [v for v in varied if v in s["got"]])
+            if V2:
+                # Compare the ANSWER for the varied intervention, not merely
+                # whether it was listed. "proposed" and "rejected" are both
+                # answers, and telling them apart is the whole point of P1.
+                vals = []
+                for v in varied:
+                    if v in s["got"]:
+                        vals.append(v.replace("MOD-", "") + ":proposed")
+                    elif v in s.get("rejected", []):
+                        vals.append(v.replace("MOD-", "") + ":REJECTED")
+                    elif v in s.get("abstained", []):
+                        vals.append(v.replace("MOD-", "") + ":abstain")
+                calls[s["pred"]["protein"][:24]] = (s["outcome"], vals)
+            else:
+                calls[s["pred"]["protein"][:24]] = (
+                    s["outcome"], [v for v in varied if v in s["got"]])
         distinct = {tuple(v[1]) for v in calls.values()}
         ok = len(distinct) > 1
         disc_pass += 1 if ok else 0
@@ -277,13 +369,16 @@ def main():
     print()
 
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("accession\tprotein\tpmid\toutcome\tverdict\tneeded\tpredicted\tunmapped\n")
+        fh.write("accession\tprotein\tpmid\toutcome\tverdict\tneeded\tpredicted"
+                 "\trejected\tabstained\tunmapped\n")
         for s in scored:
             fh.write("\t".join([s["accession"], s["pred"]["protein"], s["pmid"],
                                 s["outcome"], s["verdict"], ";".join(s["need"]) or "-",
                                 ";".join(s["got"]) or "-",
+                                ";".join(s.get("rejected", [])) or "-",
+                                ";".join(s.get("abstained", [])) or "-",
                                 ";".join(s["unmapped"]) or "-"]) + "\n")
-    print("  per-row table written to reports/05-retrospective-score.tsv")
+    print("  per-row table written to %s" % os.path.relpath(OUT, ROOT))
     print()
 
     line("=")

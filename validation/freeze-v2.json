@@ -1,0 +1,16 @@
+{
+ "frozen_at_utc": "2026-12-05T12:40:24Z",
+ "predictions_file": "validation/predictions-v2.tsv",
+ "predictions_sha256": "1efd165a98458d0a2abda3593a6cc4f7b01773b5d37ad57ae4c26ebc396f3dc5",
+ "targets_file": "validation/targets-v1.tsv",
+ "mapping_file": "validation/mapping-v2.tsv",
+ "git_commit_at_freeze": "1f7e72b3ae08a9077423b9ad5a47b37b3d406115",
+ "git_tree_dirty_at_freeze": false,
+ "git_dirty_paths_at_freeze": [],
+ "chassis_id": "UCP-1",
+ "chassis_schema_version": "1.1",
+ "rows_predicted": 18,
+ "rows_failed": [],
+ "answers_read": false,
+ "void_if": "scripts/chassis_resolve.py, scripts/elongation.py, chassis/chassis-v1.json, chassis/interventions-v1.json, scripts/interventions.py, scripts/annotations.py or validation/mapping-v2.tsv changes between this freeze and scoring. Re-freeze instead."
+}

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "registry_id": "UCP-1-PARAMS",
   "created": "2026-11-03",
   "what_this_is": "Every number the chassis tool uses to make a decision, with where it came from. A layer of the theory stack counts as established only when all of its parameters are registered here. The registry exists because the project's own theory-stack document concluded that the equations are published and the parameters are the actual work; an unregistered number is a number nobody can check.",
@@ -521,6 +521,29 @@
         "scripts/secrify_features.py"
       ],
       "notes": "Stands for the residue-size direction SECRiFY reports (secretable fragments biased toward smaller residues). Grade C because the scale is a published constant derived from non-yeast structures and transferred here unchecked. NOT USED by scripts/chassis_resolve.py: nothing in these four parameters is wired into any chassis prediction."
+    },
+    {
+      "id": "PRM-uniprot-curated-features",
+      "name": "Curated disulfide bonds, glycosylation sites, review status and structure count, per protein",
+      "symbol": "n_SS",
+      "value": "see data/uniprot-features/<ACC>.txt, read by scripts/annotations.py",
+      "unit": "count of annotated DISULFID features; count of CARBOHYD features; count of PDB cross-references; boolean Reviewed flag",
+      "organism_measured_in": "the protein's own source organism, per entry",
+      "organism_used_for": "S. cerevisiae heterologous expression",
+      "transfer_assumption": false,
+      "source_type": "named public database",
+      "source_recorded_in": "data/P0-SOURCES.md",
+      "source_quote": null,
+      "primary_citation": "UniProt Consortium. UniProt: the Universal Protein Knowledgebase. Nucleic Acids Research.",
+      "citation_status": "Entries retrieved as flat files from rest.uniprot.org. Each individual DISULFID annotation carries its own evidence code in the entry, which this project reads but does not trace to the publication behind it.",
+      "uncertainty": "Not a spread but a THREE-STATE evidence label. An absent DISULFID annotation is read as 'forms none' only when the entry is Reviewed AND has at least one experimental 3D structure; otherwise it is read as UNKNOWN. On the 17 validation proteins: 13 annotated as forming disulfides, 2 known to form none, 2 unknown.",
+      "grade": "B",
+      "used_by": [
+        "scripts/annotations.py",
+        "scripts/interventions.py",
+        "chassis/interventions-v1.json"
+      ],
+      "notes": "REPLACES a heuristic, and the replacement changed answers. scripts/chassis_resolve.py computes disulfide pairs as cysteine_count//2, which disagrees with curation for 7 of 17 validation proteins (41%), including interleukin-1 beta, where the heuristic says 2 pairs and the curators say 0. That protein is the one PDI overexpression failed on. The heuristic is still present in chassis_resolve.py's feature block and has NOT been removed; only the MOD-pdi trigger uses the curated value."
     }
   ],
   "what_this_registry_does_not_contain": [
@@ -531,5 +554,6 @@
   ],
   "last_updated": "2026-12-05",
   "what_changed_in_1_1": "P0 of the master plan added five parameters, including the registry's first grade-A entry (the absolute yeast proteome, which carries a measured spread). Every new parameter has an empty used_by: they are registered and nothing reads them yet, which is the honest state and is deliberately visible.",
-  "what_changed_in_1_2": "Four AAindex amino-acid property scales registered, all grade C. They are used only by scripts/secrify_features.py, a test, and by no chassis prediction. Registered because that script computes numbers from them and the registry's rule is that a number used by code is a number that must be traceable."
+  "what_changed_in_1_2": "Four AAindex amino-acid property scales registered, all grade C. They are used only by scripts/secrify_features.py, a test, and by no chassis prediction. Registered because that script computes numbers from them and the registry's rule is that a number used by code is a number that must be traceable.",
+  "what_changed_in_1_3": "PRM-uniprot-curated-features registered, grade B. It is the first parameter in this registry that can make a chassis answer turn NEGATIVE: MOD-pdi returns do_not_recommend when a protein is known to form no disulfide bonds. Its uncertainty field is a three-state evidence label rather than a spread, because the useful question about an absent annotation is whether anybody looked."
 }
