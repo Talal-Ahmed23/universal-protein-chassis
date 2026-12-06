@@ -175,8 +175,11 @@ def line(ch="-", n=76):
 
 def main():
     offline = "--offline" in sys.argv
-    v2 = "--v2" in sys.argv
-    ver = "v2" if v2 else "v1"
+    # Any --vN selects that version's files. v1 and v2 remain readable
+    # exactly as frozen; a new version never overwrites an old one.
+    ver = next((a[2:] for a in sys.argv
+                if a.startswith("--v") and a[3:].isdigit()), "v1")
+    v2 = ver != "v1"      # "has an interventions column"
     out_path = os.path.join(ROOT, "validation", "predictions-%s.tsv" % ver)
     man_path = os.path.join(ROOT, "validation", "freeze-%s.json" % ver)
     map_name = "validation/mapping-%s.tsv" % ver
@@ -184,7 +187,10 @@ def main():
     with open(CHASSIS, encoding="utf-8") as fh:
         chassis = json.load(fh)
     w, _ = elongation.relative_adaptiveness()
-    rows = read_targets(TARGETS)
+    targets_path = os.path.join(ROOT, "validation", "targets-%s.tsv" % ver)
+    if not os.path.exists(targets_path):
+        targets_path = TARGETS
+    rows = read_targets(targets_path)
 
     line("=")
     print("FREEZING PREDICTIONS  —  no answer has been read")
@@ -236,7 +242,7 @@ def main():
         "frozen_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "predictions_file": "validation/predictions-%s.tsv" % ver,
         "predictions_sha256": digest,
-        "targets_file": "validation/targets-v1.tsv",
+        "targets_file": os.path.relpath(targets_path, ROOT).replace(chr(92), "/"),
         "mapping_file": map_name,
         "git_commit_at_freeze": git("rev-parse", "HEAD"),
         "git_tree_dirty_at_freeze": bool(dirty_paths),

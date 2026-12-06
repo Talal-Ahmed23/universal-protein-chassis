@@ -65,20 +65,38 @@ def evaluate(accession, secreted, spec=None):
         iid = iv["id"]
 
         if iid == "MOD-pdi":
-            if ann is None:
-                out.append((iid, CANNOT_SAY,
-                            "no curated annotation available for this protein, so "
-                            "whether it forms disulfide bonds is unknown"))
-            elif ann["disulfide_state"] == annotations.HAS:
-                out.append((iid, MAY_HELP,
-                            "forms disulfide bonds, so a disulfide isomerase has a "
-                            "substrate: " + annotations.evidence_sentence(ann)))
-            elif ann["disulfide_state"] == annotations.KNOWN_ABSENT:
+            # 2026-12-06: the do_not_recommend branch that stood here was
+            # REMOVED, not weakened. It rejected PDI for any protein known to
+            # form no disulfide bonds, on the stated grounds that "a disulfide
+            # isomerase cannot act on a protein that forms no disulfides."
+            #
+            # That premise is false. Pdi1p also has a peptide-binding chaperone
+            # activity independent of its isomerase activity, demonstrated on
+            # rhodanese - which has no disulfide bonds - by Song & Wang, Eur J
+            # Biochem 1995;231(2):312-6, doi:10.1111/j.1432-1033.1995.tb20702.x,
+            # and treated as settled by Luz & Lennarz, EXS 1996;77:97-117.
+            #
+            # It produced a WRONG REJECTION on real data: C. thermocellum CelA
+            # (A3DC29) has no annotated disulfides and PDI overexpression
+            # improved its secretion. See reports/08.
+            #
+            # A weakened version of a false premise is still false, so the
+            # negative branch is gone entirely. The disulfide annotation is
+            # still read and still reported - it is a real measured property -
+            # but it no longer gates anything.
+            if not secreted:
                 out.append((iid, DO_NOT,
-                            "forms no disulfide bonds, so PDI has no substrate in "
-                            "this protein: " + annotations.evidence_sentence(ann)))
+                            "product is not secreted, so it does not traverse the "
+                            "ER lumen where Pdi1p acts"))
             else:
-                out.append((iid, CANNOT_SAY, annotations.evidence_sentence(ann)))
+                ctx = (annotations.evidence_sentence(ann) if ann else
+                       "no curated annotation on disk for this accession")
+                out.append((iid, MAY_HELP,
+                            "product is secreted. PDI acts both as a disulfide "
+                            "isomerase and as a disulfide-independent chaperone, so "
+                            "no necessary condition narrower than secretion is known "
+                            "[WEAK TRIGGER]. Disulfide context, reported but NOT "
+                            "used as a gate: " + ctx))
 
         elif iid in ("MOD-bip", "MOD-leader"):
             if secreted:

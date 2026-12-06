@@ -1,0 +1,50 @@
+# Retrospective validation set, version 2 — TARGETS
+#
+# v1's 18 rows unchanged, plus 13 new rows from four papers traced in
+# validation/candidates-v2.md. Every new construct identity was read from a
+# METHODS SECTION, not inferred from an abstract. Two of the papers were
+# supplied by the project owner on 2026-12-06; that is recorded because it is
+# the reason these rows exist.
+#
+# WHAT CHANGED FROM THE FILE A DISCARDED SESSION LEFT ON DISK
+# That file was not adopted. It omitted pair pdi-5 entirely - the three Tang
+# 2015 PDI rows, one of which is the wrong rejection that falsified the
+# MOD-pdi rule in reports/08 - and it labelled the glycan action as
+# "Golgi mannosyltransferase deletion (OCH1, MNN9, MNN1)". OCH1 and MNN9
+# deletion helped all three proteins; only MNN1 deletion discriminated. Lumping
+# them is the same defect reports/05 found in MOD-secretion, so the action here
+# is MNN1 specifically and the OCH1/MNN9 rows are separate.
+#
+# CASE TYPES as in v1.
+# accession	protein	origin	host	case_type	pair_id	pmid	doi
+P01127	Human PDGF-B	Homo sapiens	S. cerevisiae	success	pdi-1	7764684	10.1038/nbt0494-381
+P08091	Acid phosphatase	S. pombe	S. cerevisiae	success	pdi-1	7764684	10.1038/nbt0494-381
+P02768	Human serum albumin	Homo sapiens	K. lactis	differential_helped	pdi-2	11470515	10.1016/s0378-1119(01)00564-9
+P01584	Human interleukin-1 beta	Homo sapiens	K. lactis	differential_not_helped	pdi-2	11470515	10.1016/s0378-1119(01)00564-9
+P00794	Bovine prochymosin	Bos taurus	S. cerevisiae	differential_helped	bip-1	8987725	10.1007/BF00166231
+P02883	Thaumatin I	T. daniellii	S. cerevisiae	differential_not_helped	bip-1	8987725	10.1007/BF00166231
+Q51723	Beta-glucosidase CelB	P. furiosus	S. cerevisiae	differential_helped	pdi-3	14748090	10.1002/bit.10853
+P09919	Human G-CSF	Homo sapiens	S. cerevisiae	negative	bip-2	8626555	10.1074/jbc.271.17.10017
+P00974	Bovine pancreatic trypsin inhibitor	Bos taurus	S. cerevisiae	negative	bip-2	8626555	10.1074/jbc.271.17.10017
+P08091	Acid phosphatase	S. pombe	S. cerevisiae	negative	bip-2	8626555	10.1074/jbc.271.17.10017
+P00590	Cutinase 1 wild type	F. vanettenii	S. cerevisiae	differential_helped	cut-1	9435084	10.1128/AEM.64.1.316-324.1998
+P13006	Glucose oxidase	A. niger	H. polymorpha	negative	bip-3	11954796	10.1007/s00253-001-0907-2
+P08362	Measles hemagglutinin	Measles virus	S. cerevisiae	success	mea-1	25907596	10.1016/j.nbt.2015.04.001
+P11021	Human GRP78 / BiP	Homo sapiens	S. cerevisiae	success	mea-1	25907596	10.1016/j.nbt.2015.04.001
+P01308	Human preproinsulin	Homo sapiens	S. cerevisiae	success	ins-1	9126604	10.1006/prep.1996.0695
+O76744	Ancylostoma secreted protein 1	N. americanus	P. pastoris	success	asp-1	16255058	10.1002/bit.20762
+P05019	Human IGF-1	Homo sapiens	S. cerevisiae	success	igf-1	1756863	10.1016/0014-5793(91)81432-8
+P04837	Bovine follitropin subunit beta	Bos taurus	P. pastoris	success	fsh-1	17498970	10.1016/j.pep.2007.03.016
+P00692	B. amyloliquefaciens alpha-amylase	B. amyloliquefaciens	S. cerevisiae	differential_helped	upr-1	12676684	10.1128/AEM.69.4.2065-2072.2003
+P07981	T. reesei endoglucanase EGI	T. reesei	S. cerevisiae	differential_not_helped	upr-1	12676684	10.1128/AEM.69.4.2065-2072.2003
+P22506	S. fibuligera beta-glucosidase Bgl1p	S. fibuligera	S. cerevisiae	differential_helped	ssa1-1	25850421	10.1002/bit.25596
+A3DC29	C. thermocellum endoglucanase CelA	C. thermocellum	S. cerevisiae	differential_not_helped	ssa1-1	25850421	10.1002/bit.25596
+P0C1B3	A. oryzae alpha-amylase	A. oryzae	S. cerevisiae	differential_not_helped	ssa1-1	25850421	10.1002/bit.25596
+P22506	S. fibuligera beta-glucosidase Bgl1p	S. fibuligera	S. cerevisiae	success	pdi-5	25850421	10.1002/bit.25596
+A3DC29	C. thermocellum endoglucanase CelA	C. thermocellum	S. cerevisiae	success	pdi-5	25850421	10.1002/bit.25596
+P0C1B3	A. oryzae alpha-amylase	A. oryzae	S. cerevisiae	success	pdi-5	25850421	10.1002/bit.25596
+P22506	S. fibuligera beta-glucosidase Bgl1p	S. fibuligera	S. cerevisiae	differential_helped	glyc-1	27156860	10.1038/srep25654
+A3DC29	C. thermocellum endoglucanase CelA	C. thermocellum	S. cerevisiae	differential_not_helped	glyc-1	27156860	10.1038/srep25654
+P62694	T. reesei cellobiohydrolase Cel7A	T. reesei	S. cerevisiae	differential_not_helped	glyc-1	27156860	10.1038/srep25654
+P55330	A. niger endo-1,4-xylanase B	A. niger	O. thermomethanolica	differential_helped	pdi-4	26519344	10.1007/s12010-015-1904-8
+P34752	Aspergillus phytase A	Aspergillus sp.	O. thermomethanolica	differential_not_helped	pdi-4	26519344	10.1007/s12010-015-1904-8

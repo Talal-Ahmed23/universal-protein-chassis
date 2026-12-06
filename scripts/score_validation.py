@@ -48,6 +48,9 @@ ROOT = os.path.dirname(HERE)
 V = os.path.join(ROOT, "validation")
 PRED = os.path.join(V, "predictions-v1.tsv")
 ANS = os.path.join(V, "answers-v1.tsv")
+# An answers file for this version is used when present; otherwise v1's
+# answers stand, so a new prediction version can be scored against the
+# original answers without silently inventing rows.
 MAP = os.path.join(V, "mapping-v1.tsv")
 MANIFEST = os.path.join(V, "freeze-v1.json")
 OUT = os.path.join(ROOT, "reports", "05-retrospective-score.tsv")
@@ -57,16 +60,21 @@ FROZEN_FILES = ["scripts/chassis_resolve.py", "scripts/elongation.py",
 
 # v2 scores one verdict per intervention instead of a module list. The v1 files
 # are left untouched so the original result stays readable and comparable.
-V2 = "--v2" in sys.argv
+VER = next((a[2:] for a in sys.argv
+            if a.startswith("--v") and a[3:].isdigit()), "v1")
+V2 = VER != "v1"
 if V2:
-    PRED = os.path.join(V, "predictions-v2.tsv")
-    MAP = os.path.join(V, "mapping-v2.tsv")
-    MANIFEST = os.path.join(V, "freeze-v2.json")
-    OUT = os.path.join(ROOT, "reports", "07-retrospective-score-v2.tsv")
+    _a = os.path.join(V, "answers-%s.tsv" % VER)
+    if os.path.exists(_a):
+        ANS = _a
+    PRED = os.path.join(V, "predictions-%s.tsv" % VER)
+    MAP = os.path.join(V, "mapping-%s.tsv" % VER)
+    MANIFEST = os.path.join(V, "freeze-%s.json" % VER)
+    OUT = os.path.join(ROOT, "reports", "score-%s.tsv" % VER)
     FROZEN_FILES = ["scripts/chassis_resolve.py", "scripts/elongation.py",
                     "scripts/interventions.py", "scripts/annotations.py",
                     "chassis/chassis-v1.json", "chassis/interventions-v1.json",
-                    "validation/mapping-v2.tsv"]
+                    "validation/mapping-%s.tsv" % VER]
 
 # The four answers an intervention can carry in v2. PROPOSED and REJECTED are
 # both predictions and both scoreable. ABSTAINED is neither, and is counted
@@ -355,17 +363,33 @@ def main():
                 calls[s["pred"]["protein"][:24]] = (
                     s["outcome"], [v for v in varied if v in s["got"]])
         distinct = {tuple(v[1]) for v in calls.values()}
-        ok = len(distinct) > 1
+        # D-006, fixed 2026-12-06: an abstention is not a prediction and must
+        # not earn credit for telling two proteins apart. Previously
+        # cannot_say vs may_help counted as DISCRIMINATES, which would have
+        # scored pdi-4 as a success when the tool had simply declined to answer
+        # one half of it.
+        abstaining = [n for n, v in calls.items()
+                      if any(x.endswith(":abstain") for x in v[1]) or not v[1]]
+        ok = len(distinct) > 1 and not abstaining
         disc_pass += 1 if ok else 0
         print("  pair %-7s varied: %s" % (pid, ", ".join(varied) or "-"))
         for name, (out, got) in calls.items():
             print("      %-26s %-11s predicted %s" %
                   (name, out, ",".join(x.replace("MOD-", "") for x in got) or "-"))
-        print("      -> %s" % ("DISCRIMINATES" if ok else
-                               "IDENTICAL CALL FOR BOTH — no discrimination"))
+        if abstaining:
+            print("      -> NOT COUNTED: tool abstained on %s, so there is no"
+                  % ", ".join(abstaining))
+            print("         prediction to compare. An abstention is not a prediction.")
+        else:
+            print("      -> %s" % ("DISCRIMINATES" if ok else
+                                   "IDENTICAL CALL FOR BOTH — no discrimination"))
         print()
     if disc_total:
         print("  DISCRIMINATION  : %d of %d differential pairs" % (disc_pass, disc_total))
+        print("  Pairs where the tool abstained on at least one half are listed")
+        print("  above as NOT COUNTED. They are neither successes nor failures,")
+        print("  and a tool that abstained everywhere would score 0 of 0 - which")
+        print("  is why the abstention count is reported beside this number.")
     print()
 
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:

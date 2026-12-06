@@ -1,0 +1,70 @@
+# Retrospective validation set, version 3 — ACTION TO INTERVENTION MAPPING
+#
+# THIS FILE IS THE REASON THE TEST CAN MEAN ANYTHING.
+#
+# v1 mapped six different campaign actions onto the single module MOD-secretion.
+# reports/05-retrospective-score.md found the consequence: MOD-secretion was
+# predicted for 18 of 18 targets, so it could not be wrong and could not be
+# useful.
+#
+# v2 maps each action to ONE of the five interventions in
+# chassis/interventions-v1.json. The unit of prediction is now a (protein,
+# intervention) pair, because reports/06-secrify-feature-test.md found a
+# counterexample that rules out anything coarser: acid phosphatase P08091 is in
+# the answers twice with opposite outcomes, PDI helped and BiP did not, from one
+# sequence and one set of features.
+#
+# HOW SCORING READS AN ANSWER
+#   A prediction is now one of four values per intervention, not a presence or
+#   absence. For scoring:
+#     recommend, may_help   -> the tool PROPOSED this intervention
+#     do_not_recommend      -> the tool REJECTED it. A rejection that matches a
+#                              published failure is a hit; one that matches a
+#                              published success is a MISS, and a worse kind of
+#                              miss than silence, because it would have talked
+#                              someone out of something that worked.
+#     cannot_say            -> the tool ABSTAINED. Counted separately. Never
+#                              counted as either a hit or a miss.
+#
+# ABSTENTIONS ARE NOT FREE AND ARE NOT HIDDEN. A tool that abstains on
+# everything scores no misses and is worthless. The abstention count is reported
+# next to the other numbers, not in a footnote.
+#
+# COLUMNS
+#   action        the category of thing a campaign did
+#   maps_to       the intervention or capability that would count as naming it
+#   basis         why that mapping is defensible
+#
+# CHANGED IN V3: one action added, 'MNN1 mannosyltransferase deletion'.
+# Nothing was removed and no existing line was altered.
+#
+# action	maps_to	basis
+PDI overexpression	MOD-pdi	MOD-pdi IS this intervention. One-to-one, no interpretation.
+BiP / Kar2 overexpression	MOD-bip	MOD-bip IS this intervention. One-to-one, no interpretation.
+Other ER chaperone (Ssa1, Ydj1, Sec63)	MOD-bip	Nearest available. NOT one-to-one: Ssa1 is cytosolic Hsp70, Sec63 is translocon-associated. Declared a loose mapping before scoring, not after.
+UPR regulator HAC1	MOD-upr	MOD-upr IS this intervention. No row in answers-v1.tsv tests it, so this line is never exercised.
+Signal peptide or leader engineering	MOD-leader	MOD-leader IS this intervention.
+Gene dosage or copy-number tuning	MOD-dosage	MOD-dosage IS this intervention. It returns cannot_say for every protein, so every row mapping here is an abstention, declared now.
+MNN1 mannosyltransferase deletion	MOD-glycan	Golgi mannosyltransferase deletion, same class of intervention as the OCH1 knockout MOD-glycan already names. ADDED IN V3 and declared before scoring. Deliberately NOT lumped with OCH1 and MNN9 deletion: in Tang 2016 those helped all three proteins while MNN1 deletion helped only one, and lumping interventions whose outcomes differ is the exact defect reports/05 found in MOD-secretion.
+OCH1 or ALG3 knockout	MOD-glycan	parts_required names "OCH1 knockout". Unchanged from v1.
+Glycosyltransferase addition	MOD-glycan	parts_required names the GlcNAc and galactosyl transferases. Unchanged from v1.
+Mannosidase addition	MOD-glycan	parts_required names "alpha-1,2-mannosidase". Unchanged from v1.
+Sugar-nucleotide pathway or transporter	MOD-sugarnt	parts_required names the UDP-GlcNAc enzymes and Golgi transporters. Unchanged from v1.
+Assembly or integration strategy for a long CDS	MOD-largecds	parts_required names assembly strategy and integration locus. Unchanged from v1.
+#
+# UNMAPPED — DECLARED MISSES BEFORE THE ANSWERS ARE READ
+#
+# One line moved out of this section since v1, and one moved in.
+#
+# MOVED IN: "Inducible or switchable module expression" mapped to MOD-burden in
+# v1. P1.3 removed MOD-burden from per-protein answers because it carried
+# always_required and therefore appeared in every one. It can no longer be
+# emitted as a prediction about a protein, so it becomes a declared miss.
+Inducible or switchable module expression	UNMAPPED	MOD-burden was removed from the per-protein answer by P1.3. A capability required by every product is a property of the chassis, not a prediction about a protein.
+PMR1 disruption	UNMAPPED	No capability covers Golgi calcium handling or the protease consequences of its loss.
+Protease deletion other than PMR1	UNMAPPED	B7 "protease balance" is marked native and always-required, so it is never emitted as something to engineer.
+Temperature, heat shock or cultivation condition	UNMAPPED	G4 "culture conditions" is native and always-required. The chassis treats process conditions as given, not designed.
+Vesicle trafficking or SNARE engineering	UNMAPPED	No intervention covers post-Golgi trafficking. The five in interventions-v1.json stop at the ER.
+Point mutation of the product itself	UNMAPPED	The chassis takes the sequence as fixed input.
+Promoter or terminator choice	UNMAPPED	A2 "promoter function in host" is native and always-required.
+Host species change	UNMAPPED	The chassis is defined on S. cerevisiae.
