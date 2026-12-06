@@ -5,8 +5,8 @@ readable without the conversation it came from.
 
 ## Checkpoints
 
-1. **2026-12-06 — The two papers you sent broke yesterday's result**
 1. **2026-12-06 — The exam was re-sat on three times the evidence, and the tool scored zero**
+1. **2026-12-06 — The two papers you sent broke yesterday's result**
 1. **2026-12-05 — The tool says no for the first time, and half the test passes**
 1. **2026-12-05 — One protein, two answers: the measurement we cannot take**
 1. **2026-12-05 — What I am proposing, in plain language**
@@ -36,6 +36,192 @@ readable without the conversation it came from.
 1. **2026-10-17 — The big database does not have what we needed**
 
 ---
+
+# 2026-12-06 — The exam was re-sat on three times the evidence, and the tool scored zero
+
+## 1. Where we are
+
+The tool was tested on six protein pairs instead of two, with the broken rule
+removed, and it told **none** of them apart.
+
+## 2. What this project is for
+
+Bring us your protein, we tell you what a cell must be given to make it. The
+only measure that matters is whether the answers differ for different proteins.
+
+## 3. Why this step
+
+Two things had to happen before anything else could: the rule proved false this
+morning had to come out, and the new evidence your papers unlocked had to go in.
+Both are done, and the exam was re-sat.
+
+**The pass mark was written down six weeks ago: tell at least one pair apart,
+and don't get worse elsewhere.**
+
+## 4. What we actually did
+
+| | before | now |
+|---|---|---|
+| Proteins tested | 18 | **31** |
+| Protein pairs | 2 | **6** |
+| Pairs told apart | 0 (and briefly 1, now withdrawn) | **0 of 6** |
+
+**P1 has failed its acceptance criterion outright.** Not partly, as yesterday.
+Zero of six.
+
+**Yesterday's "1 of 2" is formally withdrawn.** It rested entirely on the rule
+that turned out to be false. The honest reading of all three attempts is that
+**this tool has never told two proteins apart**, and the one time it looked like
+it had, the reason was wrong.
+
+I want to be clear this was **predicted and recorded before the test ran.** When
+I removed the broken rule this morning I wrote into the project's own files that
+discrimination would fall back toward zero. It did. That is the machinery working
+— but it is still a zero.
+
+## 5. How it works — why the answer is always the same
+
+**The shoe-fitter now has six fittings to recommend and only one question to ask.**
+
+Of the six things the tool can suggest:
+
+- **Three of them** are triggered by the same single fact: *is the protein meant
+  to leave the cell?* Every protein we test is. So those three fire every time,
+  for everything.
+- **Two of them** honestly answer "I don't know" for every protein, because we
+  have no basis to judge them. One of those two is the UPR, and **your HAC1
+  paper gave us the first pair that could ever have tested it** — and the tool
+  had to decline.
+- **One of them** stayed completely silent, for a reason that is my mistake.
+
+So the tool is a shop assistant who asks "are you buying shoes?", says yes to
+everything when you are, and shrugs otherwise. **Every single one of its nine
+wrong recommendations comes from two fittings sharing that one always-true
+question.**
+
+## 6. The diagram
+
+```mermaid
+flowchart TD
+    P[Your protein] --> Q{Is it meant to<br/>leave the cell?}
+    Q -->|yes, always| A[Suggest PDI]
+    Q -->|yes, always| B[Suggest BiP]
+    Q -->|yes, always| C[Suggest new leader]
+    P --> D[Gene dosage:<br/>I don't know]
+    P --> E[UPR:<br/>I don't know]
+    P --> F[Glycan: silent<br/>my mapping error]
+    A --> X[6 pairs tested]
+    B --> X
+    C --> X
+    D --> X
+    E --> X
+    F --> X
+    X --> Z[0 of 6 told apart]
+    style Q fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style Z fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style X fill:#2563eb,stroke:#1e40af,color:#ffffff
+```
+
+**The red question at the top is the whole problem** — it is the only thing the
+tool actually asks, and the answer is always yes. The blue box is the one thing
+that genuinely improved today: the exam is now three times larger.
+
+## 7. What you have now
+
+**Working today:**
+
+- The exam itself, now **31 proteins and 6 pairs**, sealed and fingerprinted:
+  [`validation/targets-v3.tsv`](../validation/targets-v3.tsv) and its answers.
+  Every new protein identity was read from a paper's Methods section, not guessed
+  from an abstract.
+- [`reports/09-score-v3.md`](../reports/09-score-v3.md) — the result with every
+  denominator and every error of mine named.
+- [`protocol/known-defects-v1.md`](../protocol/known-defects-v1.md) — seven open
+  defects.
+
+**Two things I rebuilt rather than inherited.** A previous session had left a
+draft of the expanded exam on disk. I did not use it: it **left out the three
+rows containing this morning's decisive failure**, and it labelled three
+different genetic changes as one action when only one of them had actually
+discriminated — which is the precise mistake that made the original tool useless.
+Rebuilt from scratch so I can vouch for every row.
+
+## 8. A mistake of mine inside today's result
+
+I mapped your glycan paper's evidence to the wrong part of the tool.
+
+Our glycan module exists to make yeast sugar-coating look human, so that a
+**medicine** doesn't trigger an immune reaction. The paper you have is about
+trimming sugar-coating to get **more enzyme out of the cell** — same genetic
+change, completely different purpose. I connected them, and I did it *before*
+scoring, which makes it a pre-registered mistake rather than no mistake.
+
+**Which way it pushed matters: it made the tool look worse.** Scored correctly,
+recall would read 100% instead of 93%. **That is luck, not care**, and it could
+as easily have gone the other way.
+
+I have not corrected it, because fixing a mapping after seeing the score it
+produced is exactly the behaviour the sealed mapping exists to prevent. It is
+queued for the next round.
+
+**It also undercuts something I told you weeks ago.** I said the glycan modules
+were the only two that discriminate. They discriminate on a *medicine-or-enzyme
+label we assign ourselves from where the protein came from* — not on anything
+about the protein. That claim was weaker than it sounded.
+
+## 9. Decisions made, and why
+
+| Decision | What we gave up | Why |
+|---|---|---|
+| Removed the broken rule rather than softening it | The tool's only ability to say no | A weakened false premise is still false |
+| Stated the expected zero before running the test | A chance of a pleasant surprise | A prediction made afterwards is not a prediction |
+| Rebuilt the exam instead of using the draft found on disk | A day's reuse | The draft omitted the decisive rows and repeated the project's signature error. An exam I cannot vouch for is worse than no exam |
+| Named the new set v3, not v2 | Tidy numbering | The v2 score ran on 18 rows. Calling this v2 would imply it had been tested on 31 |
+| Left my own mapping error in place | A cleaner number | Correcting it after seeing its effect is tuning, not science |
+| Made the marker stricter after seeing the output, and declared it | Looking impartial | It had been calling a plain miss an "abstention", which flattered the tool. The headline was zero before and after |
+
+## 10. Jargon decoder
+
+| Term | Plain meaning |
+|---|---|
+| **differential pair** | two proteins, same treatment, opposite results. The only real test. **Now 6, was 2** |
+| **recall** | when there was a right answer, did the tool say it. 13 of 14 — and nearly meaningless, because it says everything |
+| **precision** | when it recommends something, was it needed. 13 of 22. Rose while the tool got weaker, because the denominator doubled |
+| **discrimination** | can it tell two proteins apart. **0 of 6** |
+| **abstention** | the tool saying it doesn't know. Not scored as right or wrong, but counted in the open |
+| **UPR** | the cell's own emergency response to badly folded protein. Your HAC1 paper is the first evidence we have about it; the tool had to decline to answer |
+| **sealed / fingerprinted** | predictions hashed before answers are read; the marker refuses to run if the tool changed in between |
+| **mapping** | the rulebook saying which published action counts as which of our suggestions. Fixed in advance so near-misses can't be argued into hits |
+
+## 11. What is next, and what could go wrong
+
+**The plan's own rule now applies.** It was written six weeks ago: if nothing
+beats "recommend it to everyone", that is a real result, and the tool pivots from
+*predicting* what a protein needs to *ranking* options with honest uncertainty —
+a triage aid, not an oracle. **We are at that point for every trigger we have.**
+
+**The one concrete lead left, and it is a real one.** Seven of the nine wrong
+recommendations are BiP. BiP grabs **sticky patches on the surface of a
+half-folded protein** — a property of the protein's three-dimensional shape.
+Nothing this project computes measures shape. Predicted 3D structures exist and
+are free for most of these proteins. **That is the next piece of work**, and it
+is a new capability rather than an adjustment.
+
+**What could go wrong, honestly:**
+
+- **Shape may not be the answer either.** It is the best remaining hypothesis,
+  not a plan with a known outcome. This morning should make us both wary of
+  confident mechanisms.
+- **We have exactly 6 pairs.** The project's own threshold for settling this
+  question was 6. We are at the minimum, not comfortably past it.
+- **Nothing in this project has been audited for the kind of error that broke
+  this morning** — a mechanism asserted from memory. The register catches
+  unsourced numbers and has no slot for unsourced claims. That hole is still
+  open.
+- **The circularity trap remains unguarded** after five weeks of being named.
+
+---
+
 
 # 2026-12-06 — The two papers you sent broke yesterday's result
 
@@ -225,190 +411,6 @@ protein, which needs predicted 3D structures we have never used.
 
 ---
 
-# 2026-12-06 — The exam was re-sat on three times the evidence, and the tool scored zero
-
-## 1. Where we are
-
-The tool was tested on six protein pairs instead of two, with the broken rule
-removed, and it told **none** of them apart.
-
-## 2. What this project is for
-
-Bring us your protein, we tell you what a cell must be given to make it. The
-only measure that matters is whether the answers differ for different proteins.
-
-## 3. Why this step
-
-Two things had to happen before anything else could: the rule proved false this
-morning had to come out, and the new evidence your papers unlocked had to go in.
-Both are done, and the exam was re-sat.
-
-**The pass mark was written down six weeks ago: tell at least one pair apart,
-and don't get worse elsewhere.**
-
-## 4. What we actually did
-
-| | before | now |
-|---|---|---|
-| Proteins tested | 18 | **31** |
-| Protein pairs | 2 | **6** |
-| Pairs told apart | 0 (and briefly 1, now withdrawn) | **0 of 6** |
-
-**P1 has failed its acceptance criterion outright.** Not partly, as yesterday.
-Zero of six.
-
-**Yesterday's "1 of 2" is formally withdrawn.** It rested entirely on the rule
-that turned out to be false. The honest reading of all three attempts is that
-**this tool has never told two proteins apart**, and the one time it looked like
-it had, the reason was wrong.
-
-I want to be clear this was **predicted and recorded before the test ran.** When
-I removed the broken rule this morning I wrote into the project's own files that
-discrimination would fall back toward zero. It did. That is the machinery working
-— but it is still a zero.
-
-## 5. How it works — why the answer is always the same
-
-**The shoe-fitter now has six fittings to recommend and only one question to ask.**
-
-Of the six things the tool can suggest:
-
-- **Three of them** are triggered by the same single fact: *is the protein meant
-  to leave the cell?* Every protein we test is. So those three fire every time,
-  for everything.
-- **Two of them** honestly answer "I don't know" for every protein, because we
-  have no basis to judge them. One of those two is the UPR, and **your HAC1
-  paper gave us the first pair that could ever have tested it** — and the tool
-  had to decline.
-- **One of them** stayed completely silent, for a reason that is my mistake.
-
-So the tool is a shop assistant who asks "are you buying shoes?", says yes to
-everything when you are, and shrugs otherwise. **Every single one of its nine
-wrong recommendations comes from two fittings sharing that one always-true
-question.**
-
-## 6. The diagram
-
-```mermaid
-flowchart TD
-    P[Your protein] --> Q{Is it meant to<br/>leave the cell?}
-    Q -->|yes, always| A[Suggest PDI]
-    Q -->|yes, always| B[Suggest BiP]
-    Q -->|yes, always| C[Suggest new leader]
-    P --> D[Gene dosage:<br/>I don't know]
-    P --> E[UPR:<br/>I don't know]
-    P --> F[Glycan: silent<br/>my mapping error]
-    A --> X[6 pairs tested]
-    B --> X
-    C --> X
-    D --> X
-    E --> X
-    F --> X
-    X --> Z[0 of 6 told apart]
-    style Q fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
-    style Z fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
-    style X fill:#2563eb,stroke:#1e40af,color:#ffffff
-```
-
-**The red question at the top is the whole problem** — it is the only thing the
-tool actually asks, and the answer is always yes. The blue box is the one thing
-that genuinely improved today: the exam is now three times larger.
-
-## 7. What you have now
-
-**Working today:**
-
-- The exam itself, now **31 proteins and 6 pairs**, sealed and fingerprinted:
-  [`validation/targets-v3.tsv`](../validation/targets-v3.tsv) and its answers.
-  Every new protein identity was read from a paper's Methods section, not guessed
-  from an abstract.
-- [`reports/09-score-v3.md`](../reports/09-score-v3.md) — the result with every
-  denominator and every error of mine named.
-- [`protocol/known-defects-v1.md`](../protocol/known-defects-v1.md) — seven open
-  defects.
-
-**Two things I rebuilt rather than inherited.** A previous session had left a
-draft of the expanded exam on disk. I did not use it: it **left out the three
-rows containing this morning's decisive failure**, and it labelled three
-different genetic changes as one action when only one of them had actually
-discriminated — which is the precise mistake that made the original tool useless.
-Rebuilt from scratch so I can vouch for every row.
-
-## 8. A mistake of mine inside today's result
-
-I mapped your glycan paper's evidence to the wrong part of the tool.
-
-Our glycan module exists to make yeast sugar-coating look human, so that a
-**medicine** doesn't trigger an immune reaction. The paper you have is about
-trimming sugar-coating to get **more enzyme out of the cell** — same genetic
-change, completely different purpose. I connected them, and I did it *before*
-scoring, which makes it a pre-registered mistake rather than no mistake.
-
-**Which way it pushed matters: it made the tool look worse.** Scored correctly,
-recall would read 100% instead of 93%. **That is luck, not care**, and it could
-as easily have gone the other way.
-
-I have not corrected it, because fixing a mapping after seeing the score it
-produced is exactly the behaviour the sealed mapping exists to prevent. It is
-queued for the next round.
-
-**It also undercuts something I told you weeks ago.** I said the glycan modules
-were the only two that discriminate. They discriminate on a *medicine-or-enzyme
-label we assign ourselves from where the protein came from* — not on anything
-about the protein. That claim was weaker than it sounded.
-
-## 9. Decisions made, and why
-
-| Decision | What we gave up | Why |
-|---|---|---|
-| Removed the broken rule rather than softening it | The tool's only ability to say no | A weakened false premise is still false |
-| Stated the expected zero before running the test | A chance of a pleasant surprise | A prediction made afterwards is not a prediction |
-| Rebuilt the exam instead of using the draft found on disk | A day's reuse | The draft omitted the decisive rows and repeated the project's signature error. An exam I cannot vouch for is worse than no exam |
-| Named the new set v3, not v2 | Tidy numbering | The v2 score ran on 18 rows. Calling this v2 would imply it had been tested on 31 |
-| Left my own mapping error in place | A cleaner number | Correcting it after seeing its effect is tuning, not science |
-| Made the marker stricter after seeing the output, and declared it | Looking impartial | It had been calling a plain miss an "abstention", which flattered the tool. The headline was zero before and after |
-
-## 10. Jargon decoder
-
-| Term | Plain meaning |
-|---|---|
-| **differential pair** | two proteins, same treatment, opposite results. The only real test. **Now 6, was 2** |
-| **recall** | when there was a right answer, did the tool say it. 13 of 14 — and nearly meaningless, because it says everything |
-| **precision** | when it recommends something, was it needed. 13 of 22. Rose while the tool got weaker, because the denominator doubled |
-| **discrimination** | can it tell two proteins apart. **0 of 6** |
-| **abstention** | the tool saying it doesn't know. Not scored as right or wrong, but counted in the open |
-| **UPR** | the cell's own emergency response to badly folded protein. Your HAC1 paper is the first evidence we have about it; the tool had to decline to answer |
-| **sealed / fingerprinted** | predictions hashed before answers are read; the marker refuses to run if the tool changed in between |
-| **mapping** | the rulebook saying which published action counts as which of our suggestions. Fixed in advance so near-misses can't be argued into hits |
-
-## 11. What is next, and what could go wrong
-
-**The plan's own rule now applies.** It was written six weeks ago: if nothing
-beats "recommend it to everyone", that is a real result, and the tool pivots from
-*predicting* what a protein needs to *ranking* options with honest uncertainty —
-a triage aid, not an oracle. **We are at that point for every trigger we have.**
-
-**The one concrete lead left, and it is a real one.** Seven of the nine wrong
-recommendations are BiP. BiP grabs **sticky patches on the surface of a
-half-folded protein** — a property of the protein's three-dimensional shape.
-Nothing this project computes measures shape. Predicted 3D structures exist and
-are free for most of these proteins. **That is the next piece of work**, and it
-is a new capability rather than an adjustment.
-
-**What could go wrong, honestly:**
-
-- **Shape may not be the answer either.** It is the best remaining hypothesis,
-  not a plan with a known outcome. This morning should make us both wary of
-  confident mechanisms.
-- **We have exactly 6 pairs.** The project's own threshold for settling this
-  question was 6. We are at the minimum, not comfortably past it.
-- **Nothing in this project has been audited for the kind of error that broke
-  this morning** — a mechanism asserted from memory. The register catches
-  unsourced numbers and has no slot for unsourced claims. That hole is still
-  open.
-- **The circularity trap remains unguarded** after five weeks of being named.
-
----
 
 # 2026-12-05 — The tool says no for the first time, and half the test passes
 
@@ -621,6 +623,7 @@ weeks of reading papers, not an afternoon of code.
 
 ---
 
+
 # 2026-12-05 — One protein, two answers: the measurement we cannot take
 
 ## 1. Where we are
@@ -810,6 +813,7 @@ input instead of reading one verdict off the protein.
   the same pattern.
 
 ---
+
 
 # 2026-12-05 — What I am proposing, in plain language
 
@@ -1046,6 +1050,7 @@ anything else.**
 
 ---
 
+
 # 2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined
 
 Deliverable: [`protocol/achievability-and-goal-v2.md`](../protocol/achievability-and-goal-v2.md).
@@ -1196,6 +1201,7 @@ belongs in the paper, not in a reviewer's report.
   The check must come before any fitting and **is not designed.**
 
 ---
+
 
 # 2026-11-11 — P0 of the plan: six inputs bound, two absent, and two of our own layers caught out
 
@@ -1405,6 +1411,7 @@ invented by taking a logarithm.
 
 ---
 
+
 # 2026-11-06 — The goal restated by the owner, and one distinction preserved
 
 Not a build. A direction-setting entry, recorded because in six weeks the
@@ -1529,6 +1536,7 @@ discrimination.
   produces one.
 
 ---
+
 
 # 2026-11-06 — The chassis's judgement is scored, and it fails the test it was given
 
@@ -1698,6 +1706,7 @@ chassis.**
   architecturally similar scFv pair that diverged under identical engineering.
 
 ---
+
 
 # 2026-11-06 — The validation set is frozen, and the freeze found the problem
 
@@ -1870,6 +1879,7 @@ scoring table counting that as success measures nothing.
 
 ---
 
+
 # 2026-11-05 — The chassis consumes the layer, and a known error is finally out
 
 Records: `chassis/chassis-v1.json` schema 1.1,
@@ -2013,6 +2023,7 @@ both MATLAB"* is gone, because it has been false for a week.
   perception, and it is the largest piece of unstarted work in the project.
 
 ---
+
 
 # 2026-11-04 — The elongation layer is tested against real cells, and it half fails
 
@@ -2163,6 +2174,7 @@ data on our own inference is not something this project does.
   script prints its own retrieval commands rather than shipping the data.
 
 ---
+
 
 # 2026-11-03 — The layers get a method, and the method indicts our own code
 
@@ -2366,6 +2378,7 @@ this project could look data-rich and be superficial.
 
 ---
 
+
 # 2026-11-03 — Everything so far, in plain language
 
 Not new work. An account of the whole project for rereading cold, replacing the
@@ -2559,6 +2572,7 @@ predictions before reading the answers**, or the test proves nothing.
 
 ---
 
+
 # 2026-10-28 — The goal is set, and the test that would falsify it is feasible
 
 Records: [`protocol/goal-definition-v1.md`](../protocol/goal-definition-v1.md),
@@ -2670,6 +2684,7 @@ over-prescribes.** Any score must say which it is.
 
 ---
 
+
 # 2026-10-24 — MATLAB was never the obstacle
 
 Record: [`scripts/pcsec.py`](../scripts/pcsec.py), and the correction appended to
@@ -2759,6 +2774,7 @@ checked.**
 
 ---
 
+
 # 2026-10-24 — Physics added, and it overturned one of our own conclusions
 
 Records: [`protocol/theory-stack-v1.md`](../protocol/theory-stack-v1.md),
@@ -2844,6 +2860,7 @@ MATLAB access has gone from an inconvenience to **the central obstacle**.
   problem that is not a physics problem.
 
 ---
+
 
 # 2026-10-24 — The whole project in plain language
 
@@ -3025,6 +3042,7 @@ test now exists to check that, which it did not a day ago.
 
 ---
 
+
 # 2026-10-24 — The chassis becomes an object, and the first code runs
 
 Records: [`protocol/computational-chassis-v1.md`](../protocol/computational-chassis-v1.md),
@@ -3140,6 +3158,7 @@ need SignalP and DeepTMHMM.
 
 ---
 
+
 # 2026-10-23 — It is a tool, and the data layer it needs already exists
 
 Record: [`protocol/tool-spec-v1.md`](../protocol/tool-spec-v1.md).
@@ -3240,6 +3259,7 @@ stronger practical one** — and it needs no laboratory, which is the whole poin
 - Quotes are from README files and abstracts, not full papers.
 
 ---
+
 
 # 2026-10-23 — The idea sharpened: proteins, and a design layer that reads data
 
@@ -3365,6 +3385,7 @@ committing.
 
 ---
 
+
 # 2026-10-21 — A candidate named: the rules choose yeast
 
 Record: [`protocol/candidate-assessment-v1.md`](../protocol/candidate-assessment-v1.md).
@@ -3413,6 +3434,7 @@ does not exist** - the point of naming a candidate is to say what it still lacks
 
 ---
 
+
 # 2026-10-20 — Control solved, and a number keeps appearing
 
 Record: [`protocol/regulatory-capacity-v1.md`](../protocol/regulatory-capacity-v1.md).
@@ -3460,6 +3482,7 @@ leak across 37 silent capabilities is unquantified and could be the real ceiling
 
 ---
 
+
 # 2026-10-20 — The budget question, answered: switchable or nothing
 
 Record: [`protocol/proteome-budget-v1.md`](../protocol/proteome-budget-v1.md),
@@ -3501,6 +3524,7 @@ argument, not a measurement. The 5–12 figure is reasoned from the capability s
 not from data. Costs are treated as additive, which they may not be.
 
 ---
+
 
 # 2026-10-20 — Conflicts found: the minimal-cell route is wrong
 
@@ -3551,6 +3575,7 @@ have not been checked against full papers.
 
 ---
 
+
 # 2026-10-20 — The checklist exists: 37 capabilities
 
 Short entry. The record itself is the file, not this summary.
@@ -3584,6 +3609,7 @@ full papers.
 plausibility. This keeps the list defensible and stops it growing without limit.
 
 ---
+
 
 # 2026-10-20 — The target is a universal chassis
 
@@ -3718,6 +3744,7 @@ list of what you would have to add.
   if the course is still wanted.
 
 ---
+
 
 # 2026-10-20 — How we got here, and what HostMatch is
 
@@ -3856,6 +3883,7 @@ means the dataset and model are the whole point, and a separate, simpler project
 is needed for the course in January.
 
 ---
+
 
 # 2026-10-17 — The big database does not have what we needed
 
