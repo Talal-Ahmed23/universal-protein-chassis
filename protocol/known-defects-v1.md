@@ -1,0 +1,107 @@
+# Known defects, open and dated
+
+Defects found and **not yet fixed**, each with the reason it is still open. A
+defect recorded here is not an excuse; it is a commitment that the next person to
+read this file will find out about it from us rather than from the code.
+
+**Why defects wait.** `scripts/chassis_resolve.py`, `scripts/interventions.py`,
+`scripts/annotations.py`, `chassis/chassis-v1.json`,
+`chassis/interventions-v1.json` and `validation/mapping-v2.tsv` are named in
+`validation/freeze-v2.json`. Editing any of them voids the v2 freeze and
+`scripts/score_validation.py` will refuse to score — which is what already
+happened to v1. **Editing the tool and re-scoring until the number improves is
+exactly the failure the freeze exists to prevent.** So fixes to frozen files are
+batched and land with the next deliberate re-freeze, not one at a time.
+
+---
+
+## D-001 — the cysteine heuristic is still displayed, and still fires one trigger
+
+**Found:** 2026-12-05, while building `MOD-pdi`.
+**Files:** `scripts/chassis_resolve.py` lines 88, 108-109, 208-209.
+**Status:** OPEN. Fix is batched for the v3 re-freeze.
+
+`features()` computes `"cysteine_pairs": cys // 2`. Against UniProt's curated
+DISULFID annotations that is wrong for **7 of 17** validation proteins (41%):
+
+| protein | cys | heuristic says | curators say |
+|---|---:|---:|---:|
+| P00974 bovine trypsin inhibitor | 8 | 4 | 3 |
+| P01584 interleukin-1 beta | 5 | 2 | **0** |
+| P04837 follitropin beta | 17 | 8 | 6 |
+| P05019 IGF-1 | 11 | 5 | 3 |
+| P08091 acid phosphatase | 9 | 4 | 0 (uncurated) |
+| P08362 measles hemagglutinin | 13 | 6 | 7 |
+| P11021 human BiP | 2 | 1 | **0** |
+
+**Two separate problems, and the second is not cosmetic.**
+
+1. The printed feature table shows the heuristic's number, so the tool displays a
+   wrong disulfide count for 7 of 17 proteins. `scripts/annotations.py` has the
+   curated value and is not consulted here.
+2. **Capability `B2` fires on `cysteine_pairs >= 1`**, so it activates for
+   interleukin-1 beta and human BiP, which form none. B2 is a *native* capability,
+   so this does not change which engineered modules are emitted and did not
+   affect the v2 score — but it is a capability asserted on a false premise.
+
+**Fix when unfrozen:** take the curated count where
+`disulfide_state == has`, keep the heuristic only where the state is `unknown`,
+and label it as the heuristic in that case. Never print a single number that
+could be either.
+
+---
+
+## D-002 — `MOD-bip` has no trigger, and causes every surviving false positive
+
+**Found:** 2026-12-05, in the v2 score.
+**Files:** `chassis/interventions-v1.json`, `scripts/interventions.py`.
+**Status:** OPEN, and **not fixable by effort alone.**
+
+All 5 false positives in `reports/07-retrospective-score-v2.md` are `MOD-bip`.
+Its trigger is "the product is secreted", which is true of every row.
+
+Kar2p/BiP binds **exposed hydrophobic surface on a partly folded chain**. That is
+a property of three-dimensional structure. **Nothing this project computes
+measures it.** The mean-hydropathy windows in `chassis_resolve.py` measure
+composition, not exposure, and a buried hydrophobic core and an exposed patch look
+identical to them.
+
+**This is the single clearest argument in the project for bringing in predicted
+structure** (AlphaFold DB has entries for most of these proteins). That is a new
+capability rather than a tweak, and **any trigger built from it on the current 17
+rows would be contaminated the same way `MOD-pdi` is** — see
+`protocol/contamination-note-v1.md`. It therefore waits on P1.5.
+
+---
+
+## D-003 — v1 and v2 scores cannot both be re-run
+
+**Found:** 2026-12-05.
+**Status:** NOT A BUG. Recorded so nobody treats it as one.
+
+`validation/freeze-v1.json` names `scripts/chassis_resolve.py`, which P1.3
+changed, so `scripts/score_validation.py` correctly refuses to re-score v1. The
+v1 numbers survive only in `reports/05-retrospective-score.md`.
+
+The same will become true of v2 the moment any frozen file changes. **That is the
+freeze working.** The cost is that historical scores live in reports rather than
+in reproducible runs, and that cost is accepted deliberately.
+
+---
+
+## D-004 — the circularity check on pcSecYeast's annotations is still not designed
+
+**Found:** named in `protocol/masterplan-v1.md` P2.3, restated in every checkpoint
+since 2026-11-11.
+**Status:** OPEN. **No design exists.**
+
+pcSecYeast supplies 1,137 native yeast proteins each with a curator-assigned
+secretory route — 378 through Kar2p, 151 through Pdi1p. Those labels are the
+project's only large training set.
+
+**If the curators assigned routes using the same reasoning our tool uses, we
+would be training the tool on its own assumptions and the score would improve for
+no reason at all.** This remains the most likely route by which this project
+produces something that looks good and is worth nothing.
+
+It must be designed **before** any fitting, not after.

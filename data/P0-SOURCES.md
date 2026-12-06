@@ -76,3 +76,17 @@ cross-reference count. The PDB count and review flag are what let the layer
 distinguish "known to form no disulfides" from "nobody has looked" — see
 `chassis/interventions-v1.json`. Not versioned by the provider; a later fetch
 may differ as curation advances.
+
+## New-candidate sequences for P1.5 (added 2026-12-06)
+
+```
+mkdir -p data/uniprot-v2
+for A in P22506 P22507 A3DC29 P62694 P07982 P00692 P07981; do
+  curl -s "https://rest.uniprot.org/uniprotkb/$A.fasta" -o "data/uniprot-v2/$A.fasta"
+done
+```
+
+Candidate proteins for the expanded validation set. Which of them become rows,
+and which are held out and why, is recorded in `validation/candidates-v2.md`.
+`P22507` is downloaded only to document that it was considered and rejected as
+the identity of the Cel3A construct.
