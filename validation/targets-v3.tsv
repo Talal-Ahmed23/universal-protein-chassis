@@ -1,5 +1,8 @@
-# Retrospective validation set, version 2 — TARGETS
+# Retrospective validation set, version 3 — TARGETS
 #
+# NAMED v3, NOT v2. The v2 score used v1's 18 target rows - at that point the
+# freeze script had no version-aware targets path - so no "v2 set" ever existed.
+# Calling this file v2 would imply the v2 score was run against 31 rows. It was not.
 # v1's 18 rows unchanged, plus 13 new rows from four papers traced in
 # validation/candidates-v2.md. Every new construct identity was read from a
 # METHODS SECTION, not inferred from an abstract. Two of the papers were
