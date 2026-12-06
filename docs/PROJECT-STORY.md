@@ -5,6 +5,7 @@ readable without the conversation it came from.
 
 ## Checkpoints
 
+1. **2026-12-06 — Why it cannot tell proteins apart: we have been measuring the wrong shape of thing**
 1. **2026-12-06 — The exam was re-sat on three times the evidence, and the tool scored zero**
 1. **2026-12-06 — The two papers you sent broke yesterday's result**
 1. **2026-12-05 — The tool says no for the first time, and half the test passes**
@@ -34,6 +35,153 @@ readable without the conversation it came from.
 1. **2026-10-20 — The target is a universal chassis**
 1. **2026-10-20 — How we got here, and what HostMatch is**
 1. **2026-10-17 — The big database does not have what we needed**
+
+---
+
+# 2026-12-06 — Why it cannot tell proteins apart: we have been measuring the wrong shape of thing
+
+## 1. Where we are
+
+I now know why the tool fails, it is not a bug, and there are three ways
+forward — one cheap, one deep, one honest.
+
+## 2. What this project is for
+
+Bring us a protein, we say what a cell must be given to make it. The only
+measure that counts is whether the answer differs for different proteins. Right
+now it does not: 0 of 6 pairs.
+
+## 3. Why this step
+
+This morning's zero told us the tool fails. It did not tell us **why**, and
+without that the only options are guessing at new features or giving up. You
+asked the right question. Skipping it would mean spending weeks on whichever
+idea came to hand next.
+
+## 4. What we actually did
+
+Two things. I wrote the diagnosis down as a document with its sources checked,
+and I rewrote the project's front page so that anyone arriving at it learns the
+tool does not work from the first paragraph rather than from the fine print.
+
+**The old front page was wrong in three ways I had let stand.** It still
+described "a yeast chassis for producing any protein" — a goal we abandoned a
+week ago. It said there was no validation against published outcomes, when
+there are now three scored attempts. And it listed MATLAB access as the open
+blocker, which was **refuted six weeks ago** and never corrected.
+
+## 5. How it works — the diagnosis
+
+**We have been describing people by their average height and then wondering why
+we cannot tell who can reach the top shelf.**
+
+Every number this tool computes about a protein is an **average or a total over
+the whole thing**: average oiliness, total cysteine count, total number of sugar
+attachment sites. Those are summary statistics of hundreds of building blocks.
+
+But the cell's helper proteins do not read summaries. The main one we have been
+betting on, BiP, grabs a stretch of about **seven** building blocks at a time,
+and it is picky about their **order** — it wants oily ones in alternating
+positions, like every other seat in a row. That is not my inference; it is the
+sentence in the 1993 paper that first measured it.
+
+**Two proteins can have identical averages while one contains a perfect
+seven-long grabbing site and the other contains none.** Our numbers cannot see
+the difference. They were never capable of it.
+
+Three results we already had all say this, and I had not joined them up:
+
+| What we found | What it was telling us |
+|---|---|
+| Cysteine count fails (thaumatin has 8 and was not helped; prochymosin has 3 and was) | a total does not predict |
+| The 100,000-fragment screen's composition features matched our pairs 3 times out of 7, against a coin-flip expectation of 3.5 | averages carry no signal here |
+| Two antibodies at 63% identical and almost superimposable in shape needed **different** help | even whole-shape similarity does not predict |
+
+**And there is a deeper problem underneath that one.** The published results say
+*did the yield go up*. That depends on which step was the **traffic jam** for
+that particular protein. A protein stuck at the door does not benefit from more
+folding help even if the folding helper would grab it happily. So "can this
+helper act on this protein?" and "is that step the jam?" are two different
+questions, and we have been answering the first while being scored on the
+second.
+
+## 6. The diagram
+
+```mermaid
+flowchart TD
+    P[Your protein<br/>400 building blocks] --> AVG[What we measure:<br/>averages and totals]
+    P --> LOC[What the cell reads:<br/>7-long stretches,<br/>order matters]
+    AVG --> BLIND[Two different proteins<br/>look identical]
+    LOC --> SEE[Two different proteins<br/>look different]
+    BLIND --> ZERO[0 of 6 told apart]
+    SEE --> R1[Route 1: measure<br/>stretches, not averages]
+    ZERO --> R2[Route 2: find the<br/>traffic jam, not the helper]
+    ZERO --> R3[Route 3: rank with<br/>honest uncertainty]
+    style AVG fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style ZERO fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style R1 fill:#2563eb,stroke:#1e40af,color:#ffffff
+```
+
+**The two red boxes are the failure**: we measure the thing on the left, the
+cell reads the thing on the right. The blue box is what I propose next.
+
+## 7. What you have now
+
+**Working today:** nothing new runs. This turn produced understanding and two
+documents, not code. I want that stated plainly rather than buried.
+
+- [`protocol/why-it-does-not-discriminate-v1.md`](../protocol/why-it-does-not-discriminate-v1.md)
+  — the diagnosis and the three routes, each with its cost, its risk and what
+  would prove it wrong. Open it to see the quoted 1993 sentence the whole
+  argument rests on.
+- [`README.md`](../README.md) — the front page, rewritten. The first thing it
+  now says is that the tool does not work, followed by the three numbers and a
+  table of every claim this project has had to retract.
+- **Pushed to GitHub.** 16 commits that had been sitting on this machine are now
+  public, so the record is where you can see it rather than only here.
+
+## 8. Decisions made, and why
+
+| Decision | What we gave up | Why |
+|---|---|---|
+| Diagnose before building anything | A day of visible progress | Three features were tried and all failed the same way. A fourth guess was not worth the week |
+| Route 1 first: measure short stretches, using a published scoring scheme | Starting with the deeper pathway work | It is days not weeks, it attacks 7 of the 9 wrong answers, and it fails visibly on a named test case |
+| **Obtain the published scoring numbers rather than reconstruct them** | Speed — I could write something plausible today | This morning I asserted a mechanism from memory and it was wrong, on real data. I have the papers' citations. I do **not** have their numbers, and I have written that into the plan as a blocker |
+| Route 2 stays blocked until the circularity guard is designed | The scientifically deepest route, for now | Its training labels were written by human curators. If they reasoned the way our tool does, the score improves for no reason. Named five times, never designed |
+| Rewrote the front page rather than adding a note | A tidy history | A front page that describes an abandoned goal is worse than no front page |
+
+## 9. Jargon decoder
+
+| Term | Plain meaning |
+|---|---|
+| **BiP** | the cell's main grabber for half-folded protein. Our biggest source of wrong answers: 7 of 9 |
+| **BiP Score** | a published scheme, from 1993 and refined in 1999, that scans a sequence for stretches BiP would grab. **About half the stretches it predicted were real** — that is its own authors' number, not a complaint |
+| **local vs global feature** | a number about a short stretch, versus a number about the whole protein. We have only ever computed the second kind |
+| **rate-limiting step** | the traffic jam. Which step is slowest decides whether any given help makes a difference |
+| **publication bias** | 20 of our 31 rows are successes, because failures rarely get published. Saying yes to everything scores 93% on this set |
+| **circularity** | training a tool on labels that were made using the tool's own assumptions. Looks like success, means nothing |
+
+## 10. What is next, and what could go wrong
+
+**Next:** get the actual BiP Score numbers out of the two papers, register them
+with their grade (they were measured on **mammalian** BiP, so using them for
+yeast is an assumption and will be labelled one), compute stretch-level scores,
+and re-test on the same 6 pairs without touching the rule afterwards.
+
+**What could go wrong, honestly:**
+
+- **Route 1 may simply fail**, and the place to watch is thaumatin against
+  prochymosin. If their scores do not differ, this route is dead and we will
+  know in days.
+- **Even a perfect BiP predictor may not help**, because of the traffic-jam
+  problem in section 5. I rate this the most likely way route 1 disappoints.
+- **I may not be able to get the matrix.** Both papers are from before free
+  access was normal. If I cannot, route 1 does not start — I will not substitute
+  my own numbers.
+- **We have exactly 6 pairs**, which was the project's own minimum, not a
+  comfortable margin.
+- **The unsourced-mechanism hole is still open.** Nothing in this project has
+  been audited for the class of error that broke this morning.
 
 ---
 
