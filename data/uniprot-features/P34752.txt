@@ -1,0 +1,386 @@
+ID   PHYA_ASPNG              Reviewed;         467 AA.
+AC   P34752;
+DT   01-FEB-1994, integrated into UniProtKB/Swiss-Prot.
+DT   01-FEB-1994, sequence version 1.
+DT   04-NOV-2026, entry version 127.
+DE   RecName: Full=Phytase A {ECO:0000303|PubMed:8387447};
+DE            EC=3.1.3.- {ECO:0000269|PubMed:8387447, ECO:0000269|PubMed:9925555};
+DE            EC=3.1.3.8 {ECO:0000269|PubMed:9925555};
+DE   AltName: Full=Histidine acid phosphatase phyA {ECO:0000303|PubMed:8387447};
+DE            Short=HAP {ECO:0000303|PubMed:8387447};
+DE   AltName: Full=Myo-inositol hexakisphosphate phosphohydrolase A {ECO:0000303|PubMed:9925555};
+DE   AltName: Full=Myo-inositol-hexaphosphate 3-phosphohydrolase A {ECO:0000303|PubMed:9925555};
+DE   Flags: Precursor;
+GN   Name=phyA {ECO:0000303|PubMed:8387447};
+OS   Aspergillus niger.
+OC   Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina; Eurotiomycetes;
+OC   Eurotiomycetidae; Eurotiales; Aspergillaceae; Aspergillus;
+OC   Aspergillus subgen. Circumdati.
+OX   NCBI_TaxID=5061;
+RN   [1]
+RP   NUCLEOTIDE SEQUENCE [GENOMIC DNA], PARTIAL PROTEIN SEQUENCE, INDUCTION,
+RP   FUNCTION, AND CATALYTIC ACTIVITY.
+RC   STRAIN=NRRL 3135 / Van Tieghem / Ficuum;
+RX   PubMed=8387447; DOI=10.1016/0378-1119(93)90620-i;
+RA   van Hartingsveldt W., van Zeijl C.M.J., Harteveld G.M., Gouka R.J.,
+RA   Suykerbuyk M.E.G., Luiten R.G.M., van Paridon P.A., Selten G.C.M.,
+RA   Veenstra A.E., van Gorcom R.F.M., van den Hondel C.A.M.J.J.;
+RT   "Cloning, characterization and overexpression of the phytase-encoding gene
+RT   (phyA) of Aspergillus niger.";
+RL   Gene 127:87-94(1993).
+RN   [2]
+RP   NUCLEOTIDE SEQUENCE [GENOMIC DNA].
+RA   Mullaney E.J.;
+RT   "Sequence of the Aspergillus niger (ficuum) phytase gene.";
+RL   Submitted (JUN-1992) to the EMBL/GenBank/DDBJ databases.
+RN   [3]
+RP   PROTEIN SEQUENCE OF 24-464.
+RC   STRAIN=NRRL 3135 / Van Tieghem / Ficuum;
+RX   PubMed=8387289; DOI=10.1006/bbrc.1993.1477;
+RA   Ullah A.H.J., Dischinger H.C. Jr.;
+RT   "Aspergillus ficuum phytase: complete primary structure elucidation by
+RT   chemical sequencing.";
+RL   Biochem. Biophys. Res. Commun. 192:747-753(1993).
+RN   [4]
+RP   PROTEIN SEQUENCE OF 71-93.
+RC   STRAIN=NRRL 3135 / Van Tieghem / Ficuum;
+RX   PubMed=1648914; DOI=10.1016/0006-291x(91)91777-a;
+RA   Ullah A.H.J., Cummins B.J., Dischinger H.C. Jr.;
+RT   "Cyclohexanedione modification of arginine at the active site of
+RT   Aspergillus ficuum phytase.";
+RL   Biochem. Biophys. Res. Commun. 178:45-53(1991).
+RN   [5]
+RP   CHARACTERIZATION, AND PARTIAL PROTEIN SEQUENCE.
+RC   STRAIN=NRRL 3135 / Van Tieghem / Ficuum;
+RX   PubMed=2852807; DOI=10.1080/00327488808062544;
+RA   Ullah A.H.J.;
+RT   "Aspergillus ficuum phytase: partial primary structure, substrate
+RT   selectivity, and kinetic characterization.";
+RL   Prep. Biochem. 18:459-471(1988).
+RN   [6]
+RP   FUNCTION, CATALYTIC ACTIVITY, AND BIOPHYSICOCHEMICAL PROPERTIES.
+RX   PubMed=9925555; DOI=10.1128/aem.65.2.367-373.1999;
+RA   Wyss M., Brugger R., Kronenberger A., Remy R., Fimbel R., Oesterhelt G.,
+RA   Lehmann M., van Loon A.P.G.M.;
+RT   "Biochemical characterization of fungal phytases (myo-inositol
+RT   hexakisphosphate phosphohydrolases): catalytic properties.";
+RL   Appl. Environ. Microbiol. 65:367-373(1999).
+RN   [7]
+RP   FUNCTION, CATALYTIC ACTIVITY, AND BIOPHYSICOCHEMICAL PROPERTIES.
+RX   PubMed=10223979; DOI=10.1128/aem.65.5.1915-1918.1999;
+RA   Han Y., Wilson D.B., Lei X.G.;
+RT   "Expression of an Aspergillus niger phytase gene (phyA) in Saccharomyces
+RT   cerevisiae.";
+RL   Appl. Environ. Microbiol. 65:1915-1918(1999).
+RN   [8] {ECO:0007744|PDB:1IHP}
+RP   X-RAY CRYSTALLOGRAPHY, DISULFIDE BOND, AND ACTIVE SITE.
+RX   PubMed=9164457; DOI=10.1038/nsb0397-185;
+RA   Kostrewa D., Gruninger-Leitch F., D'Arcy A., Broger C., Mitchell D.,
+RA   van Loon A.P.G.M.;
+RT   "Crystal structure of phytase from Aspergillus ficuum at 2.5-A
+RT   resolution.";
+RL   Nat. Struct. Biol. 4:185-190(1997).
+RN   [9] {ECO:0007744|PDB:3K4P, ECO:0007744|PDB:3K4Q}
+RP   X-RAY CRYSTALLOGRAPHY IN COMPLEX WITH D-MYO-INOSITOL-HEXASULPHATE, AND
+RP   GLYCOSYLATION AT ASN-105; ASN-207; ASN-339 AND ASN-376.
+RX   PubMed=20541524; DOI=10.1016/j.bbrc.2010.06.024;
+RA   Oakley A.J.;
+RT   "The structure of Aspergillus niger phytase PhyA in complex with a phytate
+RT   mimetic.";
+RL   Biochem. Biophys. Res. Commun. 397:745-749(2010).
+CC   -!- FUNCTION: Catalyzes the phosphate monoester hydrolysis of phytic acid
+CC       (myo-inositol hexakisphosphate), which results in the stepwise
+CC       formation of myo-inositol pentakis-, tetrakis-, tris-, bis-, and
+CC       monophosphates, as well as the liberation of inorganic phosphate
+CC       (PubMed:8387447, PubMed:9925555). Myo-inositol 2-monophosphate is the
+CC       end product (PubMed:9925555). Has a broad substrate specificity and is
+CC       also able to dephosphorylate other classic acid phosphatase substrates
+CC       such as p-nitrophenyl phosphate, phenyl phosphate, and fructose 1,6-
+CC       bisphosphate (PubMed:9925555). {ECO:0000269|PubMed:8387447,
+CC       ECO:0000269|PubMed:9925555}.
+CC   -!- CATALYTIC ACTIVITY:
+CC       Reaction=1D-myo-inositol hexakisphosphate + H2O = 1D-myo-inositol
+CC         1,2,4,5,6-pentakisphosphate + phosphate; Xref=Rhea:RHEA:16989,
+CC         ChEBI:CHEBI:15377, ChEBI:CHEBI:43474, ChEBI:CHEBI:57798,
+CC         ChEBI:CHEBI:58130; EC=3.1.3.8; Evidence={ECO:0000269|PubMed:8387447,
+CC         ECO:0000269|PubMed:9925555};
+CC       PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:16990;
+CC         Evidence={ECO:0000269|PubMed:8387447, ECO:0000269|PubMed:9925555};
+CC   -!- CATALYTIC ACTIVITY:
+CC       Reaction=1D-myo-inositol 1,2,4,5,6-pentakisphosphate + H2O = 1D-myo-
+CC         inositol 1,2,5,6-tetrakisphosphate + phosphate; Xref=Rhea:RHEA:77115,
+CC         ChEBI:CHEBI:15377, ChEBI:CHEBI:43474, ChEBI:CHEBI:57798,
+CC         ChEBI:CHEBI:195535; Evidence={ECO:0000269|PubMed:9925555};
+CC       PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:77116;
+CC         Evidence={ECO:0000269|PubMed:9925555};
+CC   -!- CATALYTIC ACTIVITY:
+CC       Reaction=1D-myo-inositol 1,2,5,6-tetrakisphosphate + H2O = 1D-myo-
+CC         inositol 1,2,6-trisphosphate + phosphate; Xref=Rhea:RHEA:77119,
+CC         ChEBI:CHEBI:15377, ChEBI:CHEBI:43474, ChEBI:CHEBI:195535,
+CC         ChEBI:CHEBI:195537; Evidence={ECO:0000269|PubMed:9925555};
+CC       PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:77120;
+CC         Evidence={ECO:0000269|PubMed:9925555};
+CC   -!- CATALYTIC ACTIVITY:
+CC       Reaction=1D-myo-inositol 1,2,6-trisphosphate + H2O = 1D-myo-inositol
+CC         1,2-bisphosphate + phosphate; Xref=Rhea:RHEA:77131,
+CC         ChEBI:CHEBI:15377, ChEBI:CHEBI:43474, ChEBI:CHEBI:195537,
+CC         ChEBI:CHEBI:195539; Evidence={ECO:0000269|PubMed:9925555};
+CC       PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:77132;
+CC         Evidence={ECO:0000269|PubMed:9925555};
+CC   -!- CATALYTIC ACTIVITY:
+CC       Reaction=1D-myo-inositol 1,2-bisphosphate + H2O = 1D-myo-inositol 2-
+CC         phosphate + phosphate; Xref=Rhea:RHEA:77135, ChEBI:CHEBI:15377,
+CC         ChEBI:CHEBI:43474, ChEBI:CHEBI:84142, ChEBI:CHEBI:195539;
+CC         Evidence={ECO:0000269|PubMed:9925555};
+CC       PhysiologicalDirection=left-to-right; Xref=Rhea:RHEA:77136;
+CC         Evidence={ECO:0000269|PubMed:9925555};
+CC   -!- BIOPHYSICOCHEMICAL PROPERTIES:
+CC       pH dependence:
+CC         Optimum pH is 2.0 to 2.5 and 5.0 to 5.5.
+CC         {ECO:0000269|PubMed:10223979};
+CC       Temperature dependence:
+CC         Optimum temperature is 55 to 60 degrees Celsius.
+CC         {ECO:0000269|PubMed:10223979};
+CC   -!- SUBUNIT: Monomer. {ECO:0000250|UniProtKB:O00085}.
+CC   -!- SUBCELLULAR LOCATION: Secreted {ECO:0000305}.
+CC   -!- INDUCTION: Expression is induced at low extracellular phosphate levels
+CC       and the presence of phytate is not required to induce phyA expression.
+CC       {ECO:0000269|PubMed:8387447}.
+CC   -!- BIOTECHNOLOGY: Phytic acid is the major storage form of phosphorus in
+CC       plant seeds and, thus, in seed-based animal feed. Phytases are
+CC       therefore of considerable economic interest.
+CC       {ECO:0000269|PubMed:9925555}.
+CC   -!- SIMILARITY: Belongs to the histidine acid phosphatase family.
+CC       {ECO:0000305}.
+CC   ---------------------------------------------------------------------------
+CC   Copyrighted by the UniProt Consortium, see https://www.uniprot.org/terms
+CC   Distributed under the Creative Commons Attribution (CC BY 4.0) License
+CC   ---------------------------------------------------------------------------
+DR   EMBL; Z16414; CAA78904.1; -; Genomic_DNA.
+DR   EMBL; M94550; AAA32705.1; -; Genomic_DNA.
+DR   PIR; JN0482; JN0482.
+DR   PIR; JN0656; JN0656.
+DR   PDB; 1IHP; X-ray; 2.50 A; A=30-467.
+DR   PDB; 3K4P; X-ray; 2.40 A; A/B=24-467.
+DR   PDB; 3K4Q; X-ray; 2.20 A; A/B=24-467.
+DR   AlphaFoldDB; P34752; -.
+DR   MDposit; P34752; -.
+DR   MDRepo; P34752; -.
+DR   SMR; P34752; -.
+DR   GlyCosmos; P34752; 4 sites, No reported glycans.
+DR   VEuPathDB; FungiDB:An04g03460; -.
+DR   VEuPathDB; FungiDB:ASPNIDRAFT2_1126241; -.
+DR   VEuPathDB; FungiDB:ATCC64974_79310; -.
+DR   VEuPathDB; FungiDB:M747DRAFT_260190; -.
+DR   eggNOG; KOG1382; Eukaryota.
+DR   OMA; AAISPFC; -.
+DR   BRENDA; 3.1.3.26; 518.
+DR   BRENDA; 3.1.3.8; 518.
+DR   EvolutionaryTrace; P34752; -.
+DR   GO; GO:0005576; C:extracellular region; IEA:UniProtKB-SubCell.
+DR   GO; GO:0003993; F:acid phosphatase activity; IEA:TreeGrafter.
+DR   GO; GO:0016158; F:inositol hexakisphosphate 3-phosphatase activity; EXP:UniProtKB.
+DR   CDD; cd07061; HP_HAP_like; 1.
+DR   FunFam; 3.40.50.1240:FF:000027; 3-phytase A; 1.
+DR   Gene3D; 3.40.50.1240; Phosphoglycerate mutase-like; 1.
+DR   InterPro; IPR033379; Acid_Pase_AS.
+DR   InterPro; IPR000560; His_Pase_clade-2.
+DR   InterPro; IPR029033; His_PPase_superfam.
+DR   InterPro; IPR016274; Histidine_acid_Pase_euk.
+DR   PANTHER; PTHR20963:SF24; 3-PHYTASE B; 1.
+DR   PANTHER; PTHR20963; MULTIPLE INOSITOL POLYPHOSPHATE PHOSPHATASE-RELATED; 1.
+DR   Pfam; PF00328; His_Phos_2; 1.
+DR   PIRSF; PIRSF000894; Acid_phosphatase; 1.
+DR   SUPFAM; SSF53254; Phosphoglycerate mutase-like; 1.
+DR   PROSITE; PS00616; HIS_ACID_PHOSPHAT_1; 1.
+DR   PROSITE; PS00778; HIS_ACID_PHOSPHAT_2; 1.
+PE   1: Evidence at protein level;
+KW   3D-structure; Direct protein sequencing; Disulfide bond; Glycoprotein;
+KW   Hydrolase; Secreted; Signal.
+FT   SIGNAL          1..23
+FT                   /evidence="ECO:0000269|PubMed:8387289"
+FT   CHAIN           24..467
+FT                   /note="Phytase A"
+FT                   /id="PRO_0000023970"
+FT   ACT_SITE        82
+FT                   /note="Nucleophile"
+FT                   /evidence="ECO:0000269|PubMed:9164457,
+FT                   ECO:0007744|PDB:1IHP"
+FT   BINDING         50
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         51
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         81
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         82
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         85
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         88
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         165
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         211
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         301
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         361
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   BINDING         362
+FT                   /ligand="1D-myo-inositol hexakisphosphate"
+FT                   /ligand_id="ChEBI:CHEBI:58130"
+FT                   /evidence="ECO:0000305|PubMed:20541524,
+FT                   ECO:0007744|PDB:3K4Q"
+FT   CARBOHYD        105
+FT                   /note="N-linked (GlcNAc...) asparagine"
+FT                   /evidence="ECO:0007744|PDB:3K4P, ECO:0007744|PDB:3K4Q"
+FT   CARBOHYD        207
+FT                   /note="N-linked (GlcNAc...) asparagine"
+FT                   /evidence="ECO:0007744|PDB:3K4Q"
+FT   CARBOHYD        339
+FT                   /note="N-linked (GlcNAc...) asparagine"
+FT                   /evidence="ECO:0007744|PDB:3K4P, ECO:0007744|PDB:3K4Q"
+FT   CARBOHYD        376
+FT                   /note="N-linked (GlcNAc...) asparagine"
+FT                   /evidence="ECO:0007744|PDB:3K4P, ECO:0007744|PDB:3K4Q"
+FT   DISULFID        31..40
+FT                   /evidence="ECO:0000269|PubMed:9164457,
+FT                   ECO:0007744|PDB:1IHP"
+FT   DISULFID        71..414
+FT                   /evidence="ECO:0000269|PubMed:9164457,
+FT                   ECO:0007744|PDB:1IHP"
+FT   DISULFID        215..465
+FT                   /evidence="ECO:0000269|PubMed:9164457,
+FT                   ECO:0007744|PDB:1IHP"
+FT   DISULFID        264..282
+FT                   /evidence="ECO:0000269|PubMed:9164457,
+FT                   ECO:0007744|PDB:1IHP"
+FT   DISULFID        436..444
+FT                   /evidence="ECO:0000269|PubMed:9164457,
+FT                   ECO:0007744|PDB:1IHP"
+FT   TURN            34..36
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           42..45
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           49..51
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           58..60
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          71..81
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           89..105
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           111..117
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          126..128
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           130..146
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           148..151
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          157..163
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           164..182
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           191..194
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          198..201
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           216..220
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           223..232
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   TURN            233..235
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           236..246
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           254..268
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           272..275
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           280..284
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           287..304
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   TURN            310..312
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           313..316
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           317..328
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          335..337
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           340..343
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   TURN            346..348
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          354..360
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           362..371
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   TURN            372..377
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           379..382
+FT                   /evidence="ECO:0007829|PDB:1IHP"
+FT   STRAND          383..385
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   TURN            389..394
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           397..400
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          401..403
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          406..414
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          421..426
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   STRAND          434..436
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           446..452
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           454..457
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   TURN            458..461
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+FT   HELIX           462..465
+FT                   /evidence="ECO:0007829|PDB:3K4Q"
+SQ   SEQUENCE   467 AA;  51086 MW;  88FE8F3584341D6D CRC64;
+     MGVSAVLLPL YLLSGVTSGL AVPASRNQSS CDTVDQGYQC FSETSHLWGQ YAPFFSLANE
+     SVISPEVPAG CRVTFAQVLS RHGARYPTDS KGKKYSALIE EIQQNATTFD GKYAFLKTYN
+     YSLGADDLTP FGEQELVNSG IKFYQRYESL TRNIVPFIRS SGSSRVIASG KKFIEGFQST
+     KLKDPRAQPG QSSPKIDVVI SEASSSNNTL DPGTCTVFED SELADTVEAN FTATFVPSIR
+     QRLENDLSGV TLTDTEVTYL MDMCSFDTIS TSTVDTKLSP FCDLFTHDEW INYDYLQSLK
+     KYYGHGAGNP LGPTQGVGYA NELIARLTHS PVHDDTSSNH TLDSSPATFP LNSTLYADFS
+     HDNGIISILF ALGLYNGTKP LSTTTVENIT QTDGFSSAWT VPFASRLYVE MMQCQAEQEP
+     LVRVLVNDRV VPLHGCPVDA LGRCTRDSFV RGLSFARSGG DWAECFA
+//

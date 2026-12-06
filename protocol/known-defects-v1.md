@@ -105,3 +105,52 @@ no reason at all.** This remains the most likely route by which this project
 produces something that looks good and is worth nothing.
 
 It must be designed **before** any fitting, not after.
+
+---
+
+## D-005 — `MOD-pdi`'s necessary condition is FALSE, and the rule is still live
+
+**Found:** 2026-12-06, by testing the frozen rule on 5 new rows. See
+`reports/08-frozen-rule-tested-and-failed.md`.
+**Files:** `chassis/interventions-v1.json`, `scripts/interventions.py`.
+**Status:** OPEN. **The rule remains in force and is known to be wrong.**
+
+The trigger rests on the claim that "a disulfide isomerase cannot act on a
+protein that forms no disulfides," which I recorded as needing no data. Pdi1p
+also has a peptide-binding chaperone activity that acts on substrates with **no
+disulfide bonds** — Song & Wang, *Eur J Biochem* 1995;231(2):312-6,
+[doi:10.1111/j.1432-1033.1995.tb20702.x](https://doi.org/10.1111/j.1432-1033.1995.tb20702.x),
+demonstrated it on rhodanese, which has none.
+
+**It produced a WRONG REJECTION on real data:** *C. thermocellum* CelA
+(`A3DC29`, reviewed, 0 annotated disulfides, structures solved) was helped by
+PDI overexpression, and the rule says `do_not_recommend`.
+
+**Why it is not fixed today.** Editing it voids `freeze-v2.json` and turns this
+into an edit-until-the-score-improves loop. `validation/candidates-v2.md`
+pre-committed to the opposite discipline: when a new pair contradicts the rule,
+the rule does not change, the result does.
+
+**Fix at the next re-freeze: remove the `do_not_recommend` branch, do not weaken
+it.** Consequence to state at the same time: that leaves **no intervention able
+to return a negative**, so discrimination returns to **0 of 2**. The v2 score of
+1 of 2 rests on this branch.
+
+---
+
+## D-006 — the scorer credits discrimination for an abstention
+
+**Found:** 2026-12-06, while testing `pdi-4`.
+**File:** `scripts/score_validation.py`, the discrimination block.
+**Status:** OPEN. Did not affect the v2 score; would affect the next one.
+
+Discrimination compares answer *values* between a pair's members, so
+`cannot_say` against `may_help` counts as DISCRIMINATES. **An abstention is not
+a prediction and must not earn credit for telling two proteins apart.**
+
+In `pdi-4` the rule abstains on the xylanase and proposes for the phytase, which
+the current code would score as a success. It is not one.
+
+**Fix:** a pair discriminates only if both members carry an actual prediction
+(`may_help`/`recommend`/`do_not_recommend`) and those predictions differ. Pairs
+with an abstaining member are reported in a separate, named count.
