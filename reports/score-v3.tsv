@@ -1,0 +1,32 @@
+accession	protein	pmid	outcome	verdict	needed	predicted	rejected	abstained	unmapped
+P01127	Human PDGF-B	7764684	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-glycan;MOD-leader;MOD-pdi;MOD-secretion;MOD-sugarnt	-	MOD-dosage;MOD-upr	-
+P08091	Acid phosphatase	7764684	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P02768	Human serum albumin	11470515	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P01584	Human interleukin-1 beta	11470515	not_helped	false positive	MOD-pdi	MOD-bip;MOD-burden;MOD-glycan;MOD-leader;MOD-pdi;MOD-secretion;MOD-sugarnt	-	MOD-dosage;MOD-upr	-
+P00794	Bovine prochymosin	8987725	helped	hit	MOD-bip	MOD-bip;MOD-burden;MOD-glycan;MOD-leader;MOD-pdi;MOD-secretion;MOD-sugarnt	-	MOD-dosage;MOD-upr	PMR1 disruption
+P02883	Thaumatin I	8987725	not_helped	false positive	MOD-bip	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	PMR1 disruption
+Q51723	Beta-glucosidase CelB	14748090	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P09919	Human G-CSF	8626555	not_helped	false positive	MOD-bip	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P00974	Bovine pancreatic trypsin inhibitor	8626555	not_helped	false positive	MOD-bip	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P08091	Acid phosphatase	8626555	not_helped	false positive	MOD-bip	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P00590	Cutinase 1 wild type	9435084	none_reported	no answer	-	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P13006	Glucose oxidase	11954796	hurt	false positive	MOD-bip	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P08362	Measles hemagglutinin	25907596	helped	unreachable	-	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	Temperature, heat shock or cultivation condition
+P11021	Human GRP78 / BiP	25907596	helped	unreachable	-	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	Temperature, heat shock or cultivation condition
+P01308	Human preproinsulin	9126604	helped	hit	MOD-leader	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+O76744	Ancylostoma secreted protein 1	16255058	helped	hit	MOD-dosage;MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P05019	Human IGF-1	1756863	helped	unreachable	-	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	Point mutation of the product itself
+P04837	Bovine follitropin subunit beta	17498970	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-glycan;MOD-leader;MOD-pdi;MOD-secretion;MOD-sugarnt	-	MOD-dosage;MOD-upr	-
+P00692	B. amyloliquefaciens alpha-amylase	12676684	helped	abstained	MOD-upr	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P07981	T. reesei endoglucanase EGI	12676684	not_helped	abstained	MOD-upr	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P22506	S. fibuligera beta-glucosidase Bgl1p	25850421	helped	hit	MOD-bip	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+A3DC29	C. thermocellum endoglucanase CelA	25850421	not_helped	false positive	MOD-bip	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P0C1B3	A. oryzae alpha-amylase	25850421	not_helped	false positive	MOD-bip	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P22506	S. fibuligera beta-glucosidase Bgl1p	25850421	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+A3DC29	C. thermocellum endoglucanase CelA	25850421	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P0C1B3	A. oryzae alpha-amylase	25850421	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P22506	S. fibuligera beta-glucosidase Bgl1p	27156860	helped	miss	MOD-glycan	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+A3DC29	C. thermocellum endoglucanase CelA	27156860	not_helped	no answer	MOD-glycan	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P62694	T. reesei cellobiohydrolase Cel7A	27156860	not_helped	no answer	MOD-glycan	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P55330	A. niger endo-1,4-xylanase B	26519344	helped	hit	MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-
+P34752	Aspergillus phytase A	26519344	not_helped	false positive	MOD-pdi	MOD-bip;MOD-burden;MOD-leader;MOD-pdi;MOD-secretion	-	MOD-dosage;MOD-upr	-

@@ -290,7 +290,7 @@ def main():
     print("  rows with no reported modification               : %d" % len(na))
     if V2:
         print()
-        print("  NEW IN V2 - answers v1 could not express:")
+        print("  NEW SINCE V1 - answers v1 could not express:")
         print("  correct rejections (said no, and it did fail)    : %d" % len(tn))
         for s in tn:
             print("      %-9s %-26s %s" % (s["accession"],
@@ -368,18 +368,29 @@ def main():
         # cannot_say vs may_help counted as DISCRIMINATES, which would have
         # scored pdi-4 as a success when the tool had simply declined to answer
         # one half of it.
+        # Two different things must not share a label. cannot_say is the tool
+        # declining to answer; an EMPTY prediction is the tool never raising the
+        # intervention at all, which is a plain failure to discriminate and
+        # belongs in the denominator as one. Conflating them would have let
+        # glyc-1 - where the helped member scores a MISS - be reported as
+        # "not counted" and flatter the tool.
         abstaining = [n for n, v in calls.items()
-                      if any(x.endswith(":abstain") for x in v[1]) or not v[1]]
-        ok = len(distinct) > 1 and not abstaining
+                      if any(x.endswith(":abstain") for x in v[1])]
+        silent = [n for n, v in calls.items() if not v[1]]
+        ok = len(distinct) > 1 and not abstaining and not silent
         disc_pass += 1 if ok else 0
         print("  pair %-7s varied: %s" % (pid, ", ".join(varied) or "-"))
         for name, (out, got) in calls.items():
             print("      %-26s %-11s predicted %s" %
                   (name, out, ",".join(x.replace("MOD-", "") for x in got) or "-"))
         if abstaining:
-            print("      -> NOT COUNTED: tool abstained on %s, so there is no"
-                  % ", ".join(abstaining))
-            print("         prediction to compare. An abstention is not a prediction.")
+            print("      -> NO DISCRIMINATION, and not a near miss: the tool")
+            print("         ABSTAINED on %s." % ", ".join(abstaining))
+            print("         An abstention is not a prediction, so nothing was compared.")
+        elif silent:
+            print("      -> NO DISCRIMINATION: the tool never raised this")
+            print("         intervention for %s at all." % ", ".join(silent))
+            print("         Silence is a failure here, not an abstention.")
         else:
             print("      -> %s" % ("DISCRIMINATES" if ok else
                                    "IDENTICAL CALL FOR BOTH — no discrimination"))

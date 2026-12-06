@@ -154,3 +154,36 @@ the current code would score as a success. It is not one.
 **Fix:** a pair discriminates only if both members carry an actual prediction
 (`may_help`/`recommend`/`do_not_recommend`) and those predictions differ. Pairs
 with an abstaining member are reported in a separate, named count.
+
+---
+
+## D-007 — `glyc-1` is mapped to an intervention with a different purpose
+
+**Found:** 2026-12-06, in the v3 score. See `reports/09-score-v3.md`.
+**Files:** `validation/mapping-v3.tsv`, `chassis/chassis-v1.json` (`MOD-glycan`).
+**Status:** OPEN. **Not fixed here, deliberately** — editing a mapping after
+seeing the score it produced is the behaviour the frozen mapping exists to stop.
+
+`MOD-glycan` exists to *replace high-mannose yeast glycans with human-like
+structures*, and capability `B4` therefore fires only for products classed
+**therapeutic**, because the purpose is human immunogenicity.
+
+The `glyc-1` evidence is glycan **truncation for secretion yield** in three
+**industrial enzymes** (Tang et al. 2016,
+[doi:10.1038/srep25654](https://doi.org/10.1038/srep25654), which states the
+gain was yield and not specific activity, and was UPR-independent).
+
+Same class of genetic change, different objective. Under the chassis as written
+`glyc-1` should be UNMAPPED.
+
+**Direction of the error: it made the tool look WORSE.** Correctly unmapped, the
+helped member scores "unreachable" rather than a miss and recall reads 13 of 13
+= 100% instead of 93%. That is luck, not care.
+
+**Fix at v4:** a separate intervention for glycan truncation aimed at yield,
+distinct from humanisation aimed at immunogenicity. Also worth noting that
+`MOD-glycan` and `MOD-sugarnt` were the two modules `reports/05` called "the
+only two that currently discriminate" — **they discriminate on a
+therapeutic/enzyme label this project assigns from the protein's origin species,
+not on any property of the protein.** That claim needs restating wherever it
+appears.
