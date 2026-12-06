@@ -160,3 +160,55 @@ used without full text. So the thing yesterday's result most needs — an
 uncontaminated test — **is not delivered by this session's search**, and the
 obstacle is access to paywalled methods sections rather than a shortage of
 published differential results.
+
+---
+
+## READ, AND DELIBERATELY NOT ADDED — the scFv divergence paper
+
+Sun Y, et al. "Structural Homology Fails to Predict Secretion Efficiency in
+*Pichia pastoris*: Divergent Responses of Architecturally Similar scFvs to
+Multi-Parametric Genetic Engineering." *Int J Mol Sci* 2025;26(10):4922.
+[doi:10.3390/ijms26104922](https://doi.org/10.3390/ijms26104922). Open access,
+**full text read.**
+
+Two scFvs, **63.16% identical, RMSD 0.47 Å** — near-identical architecture —
+with a 12.35:1 basal secretion ratio and genuinely divergent responses across
+21 engineered genes:
+
+| intervention | PR961 (245 aa) | PR953 (242 aa) |
+|---|---|---|
+| `SEC23` overexpression, ER-to-Golgi | **1.20-fold** | relied on less |
+| `SEC62` overexpression, translocation | relied on less | **1.66-fold** |
+| `ERO1` overexpression, oxidative folding | relied on less | **1.81-fold** |
+| `CNE1`, calnexin | both | both |
+| gene copy number | 1.25-fold at 4 copies | 2.37-fold at 6 copies |
+| VH-linker-VL cassette orientation | 11.18-fold | 5.09-fold |
+
+**Why it is not being added as rows, despite being the best differential
+evidence found anywhere in this search.**
+
+1. **None of its four discriminating interventions exists in our chassis.**
+   `SEC23`, `SEC62`, `ERO1` and `CNE1` are all UNMAPPED under
+   `validation/mapping-v2.tsv`. Added as rows they would score as
+   "unreachable" — declared misses that move no number. Adding them to the
+   mapping is possible but is a v3 mapping, done before scoring, not now.
+2. **`ERO1` is the tempting one and it would not discriminate.** Ero1p
+   re-oxidises Pdi1p, so it is in the disulfide-folding family our one working
+   trigger covers. But both proteins are scFvs and every scFv V domain carries
+   a conserved intradomain disulfide, so `MOD-pdi` returns `may_help` for both.
+   **A pair our rule cannot split is not a test of it.**
+3. **No accession exists.** PR961 and PR953 are proprietary constructs. The
+   amino acid sequences are recoverable from Supplementary Table S5 (as
+   codon-optimised DNA) and one derives from PDB `7DEU`, so this is solvable —
+   unlike the paywalled cases — but it is construct sequence rather than a
+   database entry, and the set's provenance rules would need a new category.
+
+**What it is worth, stated plainly:** this is the **strongest published support
+for the project's central premise** — that architecture does not predict host
+requirements, which is the claim `protocol/achievability-and-goal-v2.md` is
+built on. It was already cited in `chassis/chassis-v1.json` as an unverified
+note; it is now read rather than cited second-hand.
+
+**It is also the clearest argument that our five interventions are too few.**
+Four real, published, separately-acting interventions fall outside them. That
+belongs in the P2 scope discussion, not in a row count.
