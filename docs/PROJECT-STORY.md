@@ -5,6 +5,7 @@ readable without the conversation it came from.
 
 ## Checkpoints
 
+1. **2026-12-06 — The two papers you sent broke yesterday's result**
 1. **2026-12-05 — The tool says no for the first time, and half the test passes**
 1. **2026-12-05 — One protein, two answers: the measurement we cannot take**
 1. **2026-12-05 — What I am proposing, in plain language**
@@ -32,6 +33,194 @@ readable without the conversation it came from.
 1. **2026-10-20 — The target is a universal chassis**
 1. **2026-10-20 — How we got here, and what HostMatch is**
 1. **2026-10-17 — The big database does not have what we needed**
+
+---
+
+# 2026-12-06 — The two papers you sent broke yesterday's result
+
+## 1. Where we are
+
+The rule I built yesterday was tested on data it had never seen, and it failed —
+because the reason I gave for it was wrong, and had been known to be wrong since
+1995.
+
+## 2. What this project is for
+
+Bring us your protein, we tell you what a cell must be given to make it. The
+value is entirely in the answers being right for different proteins. Yesterday
+one answer looked right. Today we know why it was not.
+
+## 3. Why this step
+
+You sent two paywalled papers. They contained the names of five proteins, which
+let me test yesterday's rule against five published experiments it had never
+seen. **The rule was already sealed in the project's history, so I could not
+quietly adjust it to fit.** That is the whole point: it had one chance to be
+right.
+
+## 4. What we actually did
+
+**The rule said: the enzyme called PDI cannot help a protein that has no
+chemical clasps to fasten, so don't bother adding it.**
+
+Five new experiments:
+
+| protein | rule said | what actually happened | verdict |
+|---|---|---|---|
+| a fungal amylase | might help | helped | fine |
+| a fungal xylanase | don't know | helped | abstained |
+| a yeast β-glucosidase | don't know | helped | abstained |
+| a fungal phytase | might help | **did not help** | wrong, wasted effort |
+| a bacterial cellulase | **don't add it** | **it helped** | **worst kind of wrong** |
+
+**That bottom row is the one that matters.** The rule told you confidently not
+to try something, and trying it worked. In our own scoring scheme — written down
+*before* this ever happened — that is defined as worse than saying nothing,
+because silence wastes nobody's time while a confident no costs someone a
+result.
+
+## 5. How it works — why it failed
+
+**The analogy, and where I broke it.**
+
+Yesterday I said: *a tool that makes shoelaces cannot help a customer whose
+shoes have no laces.* Clean, obvious, needs no data.
+
+**The enzyme is not only a lace-fastener.** It turns out PDI does two jobs. One
+is fastening those chemical clasps. The other is simply **holding a half-folded
+protein steady so it doesn't clump** — and that job works perfectly well on
+proteins with no clasps at all.
+
+So the shop assistant I dismissed as "only sells laces" also helps customers
+carry their bags. **My reason for the refusal was wrong, not merely unlucky.**
+
+**And this was settled science before I was wrong about it.** A 1995 paper
+demonstrated PDI rescuing a protein called rhodanese, which has no clasps
+whatsoever, and said so in its own abstract. A 1996 review calls it established.
+**I asserted the opposite in 2026 and told you it required no data to check.**
+
+### The part you should be hardest on me about
+
+This project has a whole apparatus to stop exactly this. There is a register of
+every number we use, and code that **refuses to run** if a number isn't in it.
+There is a five-point checklist that demands a published equation before any
+piece of reasoning gets built.
+
+**I walked straight past all of it by calling my claim a mechanism instead of a
+number.** A mechanism I remembered is the same dangerous object as a number I
+made up — it looks authoritative and has no source — but the register has no
+slot for that kind of thing, so nothing stopped me.
+
+Yesterday I wrote you a note warning that the rule might be contaminated because
+I'd seen the answers first. **That note worried about the wrong danger.** It even
+argued the rule "would have read identically if written blind" — which is true,
+and is no defence at all. It would have been written identically and been wrong
+identically. The real problem was never what I had seen. It was what I had not
+checked.
+
+## 6. The diagram
+
+```mermaid
+flowchart TD
+    R[Yesterday's rule:<br/>no clasps, don't add PDI] --> T[5 new experiments<br/>the rule had never seen]
+    T --> A[1 consistent]
+    T --> B[2 abstained<br/>no data to judge]
+    T --> C[1 wasted effort]
+    T --> D[1 CONFIDENT NO<br/>that was wrong]
+    D --> W[Why: PDI does a<br/>second job we ignored]
+    W --> P[Known since 1995.<br/>I did not look it up]
+    B --> S[The cautious part<br/>I added anyway]
+    S --> K[All 4 abstentions were<br/>proteins it DID help.<br/>Caution saved us 4 times]
+    style D fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style P fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style K fill:#2563eb,stroke:#1e40af,color:#ffffff
+```
+
+**Red is the failure and its cause. Blue is the one thing that worked** — and it
+worked because I added it out of caution, not because I understood something.
+
+## 7. What you have now
+
+**The honest ledger:**
+
+- [`reports/08-frozen-rule-tested-and-failed.md`](../reports/08-frozen-rule-tested-and-failed.md)
+  — the full account, every protein named, every source linked.
+- [`protocol/known-defects-v1.md`](../protocol/known-defects-v1.md) — now six
+  open defects. Two added today, including the big one: **the rule is still
+  running and we know it is wrong.**
+- [`validation/candidates-v2.md`](../validation/candidates-v2.md) — the five
+  protein identities, with how each was traced rather than guessed.
+
+**What the papers bought us, separately from the bad news:** the set now has
+**6 differential pairs**, up from 2. The project's own rule said fewer than 6
+cannot settle the question of whether the tool discriminates. **We just crossed
+that line, and the first thing it settled was a failure.** That is the line
+working as intended.
+
+## 8. The one thing that survived, and it is not flattering
+
+When I built the rule I added a side-condition out of nervousness: *treat "no
+clasps recorded" as meaning "none" only if someone has actually solved the
+protein's structure; otherwise admit we don't know.*
+
+**Four proteins fell into "we don't know". All four were helped.** Without that
+side-condition the rule would have issued **four** confident wrong refusals
+instead of one.
+
+So the part I reasoned out confidently is the part that broke, and the part I
+added because I was uneasy is the part that saved it. **I would not have
+predicted that ratio, and it is worth remembering next time I tell you something
+is obvious.**
+
+## 9. Decisions made, and why
+
+| Decision | What we gave up | Why |
+|---|---|---|
+| **Did not fix the rule today** | A clean-looking repository | I committed in writing, before any of this, that a contradicted rule does not change — the result does. Editing now turns this into tuning until the score looks good |
+| Remove the refusal entirely at the next re-freeze, not soften it | The tool's only ability to say no | The reason for the refusal is false. A weakened version of a false premise is still false |
+| Stated upfront that this returns our score to 0 | Yesterday's headline | Yesterday's "1 of 2" rests entirely on the branch now known to be invalid. You should hear that from me today, not discover it next month |
+| Logged a flaw in my own marking code | Looking competent | The scorer gives credit for "telling two proteins apart" when it merely abstained on one of them. Found it while doing this; it would have inflated the next score |
+| Corrected my own earlier check | Being right twice | I had held a protein out because my count said 14 and the paper said 16. The paper names the gene outright — my arithmetic was the unreliable part, not the identity |
+
+## 10. Jargon decoder
+
+| Term | Plain meaning |
+|---|---|
+| **PDI** | the enzyme at the centre of today's failure. Does two jobs; I only knew about one |
+| **chemical clasps** (disulfide bonds) | links holding parts of a protein together. Some proteins have many, some none |
+| **rhodanese** | the protein in the 1995 paper. Has no clasps, and PDI helped it anyway. One sentence in one abstract would have saved yesterday's rule |
+| **wrong rejection** | the tool confidently saying "don't do that" about something that works. Our scoring calls it worse than silence |
+| **abstention** | the tool saying it doesn't know. Not a prediction, and not scored as one |
+| **frozen / sealed** | the rule was hashed into the project history before this test, so it couldn't be edited to fit |
+| **differential pair** | two proteins, one treatment, opposite results. The only test of whether the tool can tell proteins apart. **Now 6, was 2** |
+| **re-freeze** | the next deliberate point at which the tool may be changed and re-scored. Fixes queue up for it |
+
+## 11. What is next, and what could go wrong
+
+**Next:** add the new rows properly, strip the broken refusal, re-seal and
+re-score. **Expect the headline number to go back to 0 of 2.** That is not a
+setback being spun — it is the correct number once an invalid rule is removed.
+
+**Then the real question, which is now unavoidable:** what *does* decide whether
+a chaperone helps a given protein? Today ruled out the cheap answer. The
+remaining candidate from yesterday's work is the **shape** of the folded
+protein, which needs predicted 3D structures we have never used.
+
+**What could go wrong, honestly:**
+
+- **We now have no working trigger at all.** Six interventions, none able to say
+  no on defensible grounds. The tool is back to where the November scoring found
+  it, but with better bookkeeping about why.
+- **I cannot rule out more claims like this one.** The broken premise sat in a
+  file for a day looking like a strength. **Other reasoning in this project was
+  asserted the same way and has not been audited.** That audit does not exist.
+- **The register has no slot for mechanisms**, which is the hole I fell through.
+  Fixing that means extending the discipline to cover claims, not just numbers —
+  real work, not a note.
+- **The circularity trap is still unguarded** after four weeks of being named.
+  1,137 free training examples whose labels may encode our own assumptions.
+- **Two of the five new rows are not from brewer's yeast**, so they carry an
+  assumption that findings transfer between species.
 
 ---
 
@@ -246,7 +435,6 @@ weeks of reading papers, not an afternoon of code.
 
 ---
 
-
 # 2026-12-05 — One protein, two answers: the measurement we cannot take
 
 ## 1. Where we are
@@ -436,7 +624,6 @@ input instead of reading one verdict off the protein.
   the same pattern.
 
 ---
-
 
 # 2026-12-05 — What I am proposing, in plain language
 
@@ -673,7 +860,6 @@ anything else.**
 
 ---
 
-
 # 2026-12-05 — Asked whether this is achievable at all. Answer: not as stated, yes as redefined
 
 Deliverable: [`protocol/achievability-and-goal-v2.md`](../protocol/achievability-and-goal-v2.md).
@@ -824,7 +1010,6 @@ belongs in the paper, not in a reviewer's report.
   The check must come before any fitting and **is not designed.**
 
 ---
-
 
 # 2026-11-11 — P0 of the plan: six inputs bound, two absent, and two of our own layers caught out
 
@@ -1034,7 +1219,6 @@ invented by taking a logarithm.
 
 ---
 
-
 # 2026-11-06 — The goal restated by the owner, and one distinction preserved
 
 Not a build. A direction-setting entry, recorded because in six weeks the
@@ -1159,7 +1343,6 @@ discrimination.
   produces one.
 
 ---
-
 
 # 2026-11-06 — The chassis's judgement is scored, and it fails the test it was given
 
@@ -1329,7 +1512,6 @@ chassis.**
   architecturally similar scFv pair that diverged under identical engineering.
 
 ---
-
 
 # 2026-11-06 — The validation set is frozen, and the freeze found the problem
 
@@ -1502,7 +1684,6 @@ scoring table counting that as success measures nothing.
 
 ---
 
-
 # 2026-11-05 — The chassis consumes the layer, and a known error is finally out
 
 Records: `chassis/chassis-v1.json` schema 1.1,
@@ -1646,7 +1827,6 @@ both MATLAB"* is gone, because it has been false for a week.
   perception, and it is the largest piece of unstarted work in the project.
 
 ---
-
 
 # 2026-11-04 — The elongation layer is tested against real cells, and it half fails
 
@@ -1797,7 +1977,6 @@ data on our own inference is not something this project does.
   script prints its own retrieval commands rather than shipping the data.
 
 ---
-
 
 # 2026-11-03 — The layers get a method, and the method indicts our own code
 
@@ -2001,7 +2180,6 @@ this project could look data-rich and be superficial.
 
 ---
 
-
 # 2026-11-03 — Everything so far, in plain language
 
 Not new work. An account of the whole project for rereading cold, replacing the
@@ -2195,7 +2373,6 @@ predictions before reading the answers**, or the test proves nothing.
 
 ---
 
-
 # 2026-10-28 — The goal is set, and the test that would falsify it is feasible
 
 Records: [`protocol/goal-definition-v1.md`](../protocol/goal-definition-v1.md),
@@ -2307,7 +2484,6 @@ over-prescribes.** Any score must say which it is.
 
 ---
 
-
 # 2026-10-24 — MATLAB was never the obstacle
 
 Record: [`scripts/pcsec.py`](../scripts/pcsec.py), and the correction appended to
@@ -2397,7 +2573,6 @@ checked.**
 
 ---
 
-
 # 2026-10-24 — Physics added, and it overturned one of our own conclusions
 
 Records: [`protocol/theory-stack-v1.md`](../protocol/theory-stack-v1.md),
@@ -2483,7 +2658,6 @@ MATLAB access has gone from an inconvenience to **the central obstacle**.
   problem that is not a physics problem.
 
 ---
-
 
 # 2026-10-24 — The whole project in plain language
 
@@ -2665,7 +2839,6 @@ test now exists to check that, which it did not a day ago.
 
 ---
 
-
 # 2026-10-24 — The chassis becomes an object, and the first code runs
 
 Records: [`protocol/computational-chassis-v1.md`](../protocol/computational-chassis-v1.md),
@@ -2781,7 +2954,6 @@ need SignalP and DeepTMHMM.
 
 ---
 
-
 # 2026-10-23 — It is a tool, and the data layer it needs already exists
 
 Record: [`protocol/tool-spec-v1.md`](../protocol/tool-spec-v1.md).
@@ -2882,7 +3054,6 @@ stronger practical one** — and it needs no laboratory, which is the whole poin
 - Quotes are from README files and abstracts, not full papers.
 
 ---
-
 
 # 2026-10-23 — The idea sharpened: proteins, and a design layer that reads data
 
@@ -3008,7 +3179,6 @@ committing.
 
 ---
 
-
 # 2026-10-21 — A candidate named: the rules choose yeast
 
 Record: [`protocol/candidate-assessment-v1.md`](../protocol/candidate-assessment-v1.md).
@@ -3057,7 +3227,6 @@ does not exist** - the point of naming a candidate is to say what it still lacks
 
 ---
 
-
 # 2026-10-20 — Control solved, and a number keeps appearing
 
 Record: [`protocol/regulatory-capacity-v1.md`](../protocol/regulatory-capacity-v1.md).
@@ -3105,7 +3274,6 @@ leak across 37 silent capabilities is unquantified and could be the real ceiling
 
 ---
 
-
 # 2026-10-20 — The budget question, answered: switchable or nothing
 
 Record: [`protocol/proteome-budget-v1.md`](../protocol/proteome-budget-v1.md),
@@ -3147,7 +3315,6 @@ argument, not a measurement. The 5–12 figure is reasoned from the capability s
 not from data. Costs are treated as additive, which they may not be.
 
 ---
-
 
 # 2026-10-20 — Conflicts found: the minimal-cell route is wrong
 
@@ -3198,7 +3365,6 @@ have not been checked against full papers.
 
 ---
 
-
 # 2026-10-20 — The checklist exists: 37 capabilities
 
 Short entry. The record itself is the file, not this summary.
@@ -3232,7 +3398,6 @@ full papers.
 plausibility. This keeps the list defensible and stops it growing without limit.
 
 ---
-
 
 # 2026-10-20 — The target is a universal chassis
 
@@ -3367,7 +3532,6 @@ list of what you would have to add.
   if the course is still wanted.
 
 ---
-
 
 # 2026-10-20 — How we got here, and what HostMatch is
 
@@ -3506,7 +3670,6 @@ means the dataset and model are the whole point, and a separate, simpler project
 is needed for the course in January.
 
 ---
-
 
 # 2026-10-17 — The big database does not have what we needed
 
