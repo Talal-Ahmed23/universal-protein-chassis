@@ -212,3 +212,47 @@ note; it is now read rather than cited second-hand.
 **It is also the clearest argument that our five interventions are too few.**
 Four real, published, separately-acting interventions fall outside them. That
 belongs in the P2 scope discussion, not in a row count.
+
+---
+
+# RESOLVED 2026-12-06 — both paywalled papers supplied by the project owner
+
+Every "blocker" above is cleared. The identities, traced rather than assumed:
+
+| construct | identified as | accession | how it was traced |
+|---|---|---|---|
+| Bgl1p / Cel3A | *S. fibuligera* β-glucosidase 1 | `P22506` | **named as "Bgl1p" in the 2015 Methods**, which is a gene-name match, not arithmetic |
+| CelA | *C. thermocellum* endoglucanase A | `A3DC29` | named with source organism in the 2015 Methods |
+| α-amylase (2015) | *A. oryzae* α-amylase, Taka-amylase A | `P0C1B3` | named with source organism in the 2015 Methods |
+| rXylB | *A. niger* endo-1,4-xylanase B | `P55330` | 2016 Methods cite the plasmid to Ruanglek 2007, "endo-1,4-xylanase from *Aspergillus niger*" |
+| rPhyA | *Aspergillus* phytase A | `P34752` | 2016 Methods cite the plasmid to Promdonkoy 2009, which describes *A. japonicus* and *A. niger* phytases, both 468 aa |
+
+**`glyc-1`'s accession doubt is resolved and my check was the misleading one.**
+I held Cel3A out because its sequon count was 14 against a stated 16. The 2015
+paper names the same construct **Bgl1p**, a direct gene-name match to `P22506`.
+**The discrepancy was in my motif count versus NetNGlyc's filtered prediction,
+not in the accession.** A weaker check overrode a stronger one that I did not
+have yet; the lesson is that a numeric near-miss is not evidence of
+misidentification.
+
+**`rPhyA` remains ambiguous between two 468-aa *Aspergillus* phytases** —
+`PhyA86` (*A. japonicus*) and `PhyA170` (*A. niger*). `P34752` is the reviewed
+*A. niger* entry and stands for the family. Both are fungal PhyA histidine acid
+phosphatases with conserved disulfides, so the ambiguity does not change the
+test outcome below, but it is not fully pinned.
+
+## What these rows did to the frozen rule
+
+**They broke it.** Full account in
+[`reports/08-frozen-rule-tested-and-failed.md`](../reports/08-frozen-rule-tested-and-failed.md).
+
+1 consistent, 1 false positive, 1 **wrong rejection**, 2 abstentions, on 5 rows.
+The premise — that PDI cannot help a protein without disulfides — is false and
+has been known false since 1995.
+
+**Pairs now available:** `upr-1`, `glyc-1`, `ssa1-1`, `pdi-4`, plus `pdi-5` as
+three same-direction rows. That is **6 pairs** counting the two already frozen,
+which reaches the lower bound of the 8-12 target band's purpose: the master
+plan's kill criterion was "fewer than 6 differential pairs cannot settle
+discrimination." **We are now at the edge of being able to settle it — and the
+first thing it settled was a failure.**
