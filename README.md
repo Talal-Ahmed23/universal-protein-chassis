@@ -45,12 +45,18 @@ responding to *different* interventions. **Global similarity does not predict
 host requirements.** Full diagnosis in
 [`protocol/why-it-does-not-discriminate-v1.md`](protocol/why-it-does-not-discriminate-v1.md).
 
-**The first proposed fix has been tried and is blocked.** The published BiP Score
-matrix, which would have supplied a local positional feature, exists only in a
-1993 paper whose body is paywalled; the weaker motif quoted in its successors
-does not separate the pairs and marks every protein in the set as containing a
-site. [`reports/10-bip-motif-tested-and-failed.md`](reports/10-bip-motif-tested-and-failed.md).
-Blocked, not refuted: the graded matrix itself remains untested.
+**The first proposed fix has been tried and is closed.** The published BiP Score
+matrix was obtained on 2026-12-08, transcribed from the source paper's Figure 4,
+checked against 20 statements the paper's own prose makes about it, registered as
+`PRM-bip-score-matrix` (grade C) and implemented on mature chains. **It does not
+beat protein length**, which separates both available pairs perfectly and
+contains no biology.
+[`reports/11-bip-score-obtained-and-refuted.md`](reports/11-bip-score-obtained-and-refuted.md),
+and the blocked stage at [`reports/10`](reports/10-bip-motif-tested-and-failed.md).
+
+That is a stronger result than it looks: a real, experimentally-calibrated
+binding-site predictor does not predict the outcome, because **"can BiP bind
+this?" is not the question the published data answers.**
 
 ---
 
@@ -68,7 +74,8 @@ python -I scripts/params.py --audit
 
 # Investigations: do published features separate our differential pairs?
 python -I scripts/secrify_features.py       # composition features - no
-python -I scripts/bip_motif.py              # local BiP motif - no
+python -I scripts/bip_motif.py              # coarse BiP motif - no
+python -I scripts/bip_score.py              # the published BiP Score - no, it is length
 
 # Theory-stack layer 1c: codon adaptiveness from the yeast tRNA gene pool
 python -I scripts/elongation.py
@@ -120,7 +127,7 @@ This project keeps its reversals rather than editing them away. The larger ones:
 
 | Mechanism | What it enforces |
 |---|---|
-| [`params/parameters-v1.json`](params/parameters-v1.json) + `scripts/params.py` | every number registered with organism, source and a grade A–D. The loader **raises** on an unregistered number. Currently 25 parameters: **A 1, B 11, C 7, D 6** |
+| [`params/parameters-v1.json`](params/parameters-v1.json) + `scripts/params.py` | every number registered with organism, source and a grade A–D. The loader **raises** on an unregistered number. Currently 26 parameters: **A 1, B 11, C 8, D 6** |
 | `scripts/freeze_predictions.py` | predictions hashed and bound to a git commit before any answer is read |
 | `scripts/score_validation.py` | **refuses to score** if any file naming the tool changed since the freeze. It has fired twice, correctly, against the author |
 | [`validation/mapping-v3.tsv`](validation/mapping-v3.tsv) | which published action counts as which intervention, frozen before scoring, so near-misses cannot be argued into hits |

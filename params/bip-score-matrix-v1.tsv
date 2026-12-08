@@ -1,0 +1,86 @@
+# BiP Score matrix s(i,p) — Blond-Elguindi et al., Cell 1993;75(4):717-28
+# doi:10.1016/0092-8674(93)90492-9, PMID 7902213
+#
+# PROVENANCE. Transcribed on 2026-12-08 from Figure 4 of the paper, page 721,
+# where the 140 values are printed beneath the histogram columns. The PDF was
+# supplied by the project owner, who has the institutional access this project
+# does not. The page is a SCAN: its OCR text layer renders these numbers as
+# unusable noise, so they were read visually from the embedded figure image at
+# high magnification, not taken from the text layer and not recalled.
+#
+# DEFINITION, quoted from the paper's Experimental Procedures:
+#   "For each seven residue sequence, the program computes a score:
+#    S(n) = sum s(i,p) ... where s(i,p) is a parameter related to the
+#    probability of finding a residue of type p (1 of the 20 amino acids) at
+#    position i in the seven residue sequence beginning at position n in the
+#    polypeptide sequence."
+#   "s(i,p) = F(i,p)/f(i,p) when F(i,p) > f(i,p) but s(i,p) = -f(i,p)/F(i,p)
+#    when F(i,p) < f(i,p)", f = unselected frequency, F = selected frequency.
+#
+# So the score of a 7-residue window is the SUM of seven table entries, and
+# each entry is a signed fold-enrichment. Derived from 114 BiP-binding against
+# 114 unselected phage-displayed peptides.
+#
+# COLUMN NAMING. The paper numbers the heptamer core positions 2..8, inside the
+# displayed octapeptide. They are the 1st..7th residue of the scored window.
+# Columns below are in that order; the header keeps the paper's own labels so a
+# reader can check against Figure 4 directly.
+#
+# VERIFICATION. Every statement the paper's own prose makes about this matrix
+# was checked against the transcription, and all of them agree:
+#   "scores ... range from +12 to -12"                 -> max PRO@7 +12, min ALA@8 -12
+#   "Pro at position 7 ... greatest ... (12-fold)"     -> PRO 7 = +12
+#   "Ala is decreased 4- to 12-fold at positions 2,4,8"-> ALA 2,4,8 = -5,-4,-12
+#   "Asn is decreased 6-fold and 7-fold in 4 and 8"    -> ASN 4,8 = -6,-7
+#   "Ser and Pro are decreased 6-fold in position 6"   -> SER 6 = -6, PRO 6 = -6
+#   "Pro and Arg ... excluded from position 3"         -> PRO 3 = -6, ARG 3 = -6
+#   "Lys and Glu from position 5"                      -> LYS 5 = -6, GLU 5 = -6
+#   "Lys is excluded from positions 5-8"               -> LYS 5..8 = -6,-8,-2,-6
+#   "Gln is enriched at positions 4 and 8"             -> GLN 4,8 = +2,+5
+#   "Met, Gly, and Thr at position 3"                  -> MET,GLY,THR 3 = +3,+2,+2
+#   "Asn, Ser, and Tyr at position 5"                  -> ASN,SER,TYR 5 = +2,+2,+3
+#   "His, Ile, Pro, and Thr at position 7"             -> HIS,ILE,PRO,THR 7 = +3,+2,+12,+2
+# That is 20 independent checks, all passing. It is not a proof of every cell —
+# 140 values were transcribed and the prose constrains about 25 of them.
+#
+# CALIBRATION PUBLISHED WITH IT, for reading a score rather than guessing:
+#   Blond-Elguindi 1993: the 114 BiP-BINDING peptides score -10 to +38, only 8
+#     of 114 below 0. The 114 NON-binding peptides score -22 to +9, the
+#     majority 0 or negative.
+#   Knarr et al. 1999, doi:10.1074/jbc.274.42.29850: peptides scoring +5 to +10
+#     had about a 50% probability of binding, rising to 80% for scores >= +10.
+#   Foresti et al. 2003, doi:10.1105/tpc.013144: reports sites scoring > 6.
+#
+# A WARNING THE PAPER GIVES, WHICH CHANGES HOW THIS MUST BE USED:
+#   "analysis using the BiP Score program of a collection of 85 signal
+#    sequences compiled by von Heijne (1983) indicates that they all contain
+#    potential BiP-binding sequences, the great majority having scores between
+#    10 and 31."
+#   Signal peptides therefore score high by construction. Any scan that
+#   includes a signal peptide will report a strong site that says nothing about
+#   the mature product. SCORE THE MATURE CHAIN.
+#
+# LIMIT OF TRANSFER: derived from bovine/mouse BiP. Using it for yeast Kar2p is
+# a cross-organism assumption and is registered as grade C for that reason.
+#
+aa3	aa1	p2	p3	p4	p5	p6	p7	p8
+TRP	W	5	6	6	4	4	2	4
+PHE	F	7	0	8	-1	2	1	2
+LEU	L	2	-1	1	1	3	2	5
+MET	M	4	3	0	0	-1	-2	0
+ILE	I	0	0	0	0	2	2	-1
+VAL	V	0	1	-2	-2	0	-3	-1
+GLY	G	-2	2	0	-2	-2	-1	-1
+ALA	A	-5	-2	-4	0	-1	0	-12
+SER	S	-3	-2	0	2	-6	-3	-1
+THR	T	-2	2	-1	-2	0	2	1
+PRO	P	-1	-6	0	1	-6	12	-1
+TYR	Y	-7	-1	-4	3	-5	0	1
+ASN	N	0	0	-6	2	0	0	-7
+HIS	H	0	-1	0	-1	-1	3	-1
+ARG	R	0	-6	2	0	1	-2	-2
+LYS	K	0	0	0	-6	-8	-2	-6
+ASP	D	-10	-1	-2	0	0	0	2
+GLU	E	-2	-1	-9	-6	0	0	0
+GLN	Q	-1	1	2	0	0	0	5
+CYS	C	2	0	2	0	0	0	0

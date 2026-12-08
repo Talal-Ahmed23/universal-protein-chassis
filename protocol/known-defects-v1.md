@@ -220,3 +220,27 @@ paper or a different approach entirely.
 
 **Not logged as a new defect**, because no new wrong behaviour was introduced:
 the motif was never wired into any trigger.
+
+
+---
+
+## D-002 second update, 2026-12-08 — the fix was obtained and does not work
+
+The owner supplied the 1993 paper the same day the block was recorded. The
+matrix is now `params/bip-score-matrix-v1.tsv`, registered as
+`PRM-bip-score-matrix`, grade C, and implemented in `scripts/bip_score.py` on
+mature chains.
+
+**It does not separate the pairs beyond what protein length already does.**
+`reports/11-bip-score-obtained-and-refuted.md`.
+
+**D-002 remains OPEN and now has no proposed fix.** `MOD-bip` still has no
+trigger and still causes 7 of 9 false positives. What has changed is that the
+route repeatedly named as its cure has been tried properly and closed, so
+nobody should spend further effort on a sequence-level BiP feature without a
+new reason to.
+
+**One useful by-product.** The paper reports that all 85 signal sequences it
+tested score 10-31, so any scan of a precursor reports a strong site that means
+nothing. `scripts/bip_motif.py` scanned precursors. Any future site-scanning
+work in this project must cut the signal peptide first.

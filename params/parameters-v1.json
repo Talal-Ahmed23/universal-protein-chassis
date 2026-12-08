@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "registry_id": "UCP-1-PARAMS",
   "created": "2026-11-03",
   "what_this_is": "Every number the chassis tool uses to make a decision, with where it came from. A layer of the theory stack counts as established only when all of its parameters are registered here. The registry exists because the project's own theory-stack document concluded that the equations are published and the parameters are the actual work; an unregistered number is a number nobody can check.",
@@ -544,6 +544,26 @@
         "chassis/interventions-v1.json"
       ],
       "notes": "REPLACES a heuristic, and the replacement changed answers. scripts/chassis_resolve.py computes disulfide pairs as cysteine_count//2, which disagrees with curation for 7 of 17 validation proteins (41%), including interleukin-1 beta, where the heuristic says 2 pairs and the curators say 0. That protein is the one PDI overexpression failed on. The heuristic is still present in chassis_resolve.py's feature block and has NOT been removed; only the MOD-pdi trigger uses the curated value."
+    },
+    {
+      "id": "PRM-bip-score-matrix",
+      "name": "BiP Score matrix s(i,p): signed fold-enrichment of each of 20 amino acids at each of 7 positions in a BiP-binding heptapeptide",
+      "symbol": "s(i,p)",
+      "value": "see params/bip-score-matrix-v1.tsv, 140 values, read by scripts/bip_score.py",
+      "unit": "dimensionless signed fold-enrichment; window score is the sum of 7 entries",
+      "organism_measured_in": "bovine and recombinant mouse BiP, against phage-displayed random peptides",
+      "organism_used_for": "S. cerevisiae Kar2p",
+      "transfer_assumption": true,
+      "source_type": "publication, primary",
+      "source_recorded_in": "params/bip-score-matrix-v1.tsv header",
+      "source_quote": "For each seven residue sequence, the program computes a score: S(n) = sum s(i,p) ... where s(i,p) is a parameter related to the probability of finding a residue of type p (1 of the 20 amino acids) at position i in the seven residue sequence beginning at position n in the polypeptide sequence.",
+      "primary_citation": "Blond-Elguindi S, Cwirla SE, Dower WJ, Lipshutz RJ, Sprang SR, Sambrook JF, Gething MJ. Affinity panning of a library of peptides displayed on bacteriophages reveals the binding specificity of BiP. Cell. 1993;75(4):717-28. doi:10.1016/0092-8674(93)90492-9. PMID 7902213.",
+      "uncertainty": "none published per cell. The matrix derives from 114 selected against 114 unselected peptides, so each cell rests on small counts and no interval is given. Calibration that IS published: BiP-binding peptides scored -10..+38 (8 of 114 below 0); non-binders -22..+9.",
+      "grade": "C",
+      "grade_reason": "Measured, primary, and quoted - but in mammalian BiP, used here for yeast Kar2p. A cross-organism transfer is grade C by this registry's own rule regardless of how good the source is.",
+      "how_obtained": "Transcribed by eye on 2026-12-08 from Figure 4 of the PDF, supplied by the project owner, who has institutional access this project does not. The page is a scan whose OCR text layer renders these numbers as noise, so the text layer was NOT used. Verified against 20 separate statements the paper's prose makes about the matrix, all agreeing, plus a programmatic range check that the values span exactly -12..+12 as the paper states.",
+      "known_limits": "Signal peptides score 10-31 by construction (paper's own finding on 85 von Heijne signal sequences), so only mature chains may be scored. 140 values transcribed by eye; the prose pins about 25 of them, so a single mistyped cell elsewhere would not be caught by the range check.",
+      "used_by": "scripts/bip_score.py (investigation only). NOT used by any intervention trigger: see reports/11."
     }
   ],
   "what_this_registry_does_not_contain": [
@@ -552,8 +572,9 @@
     "Uncertainty ranges for most entries. Most sources state a single number, and this registry does not invent a spread for them.",
     "Primary publication identifiers for the four numeric constants inherited from earlier protocol documents: the yeast and E. coli proteome ceilings, the single-protein ceiling, and the regulator count. The quotes were recorded; the papers were not. The audit counts five sourced parameters without an identified paper, the fifth being the glycosylation sequon motif, which is an established consensus rather than one measurement. Until this is fixed a reader cannot independently verify the project's load-bearing constants."
   ],
-  "last_updated": "2026-12-05",
+  "last_updated": "2026-12-08",
   "what_changed_in_1_1": "P0 of the master plan added five parameters, including the registry's first grade-A entry (the absolute yeast proteome, which carries a measured spread). Every new parameter has an empty used_by: they are registered and nothing reads them yet, which is the honest state and is deliberately visible.",
   "what_changed_in_1_2": "Four AAindex amino-acid property scales registered, all grade C. They are used only by scripts/secrify_features.py, a test, and by no chassis prediction. Registered because that script computes numbers from them and the registry's rule is that a number used by code is a number that must be traceable.",
-  "what_changed_in_1_3": "PRM-uniprot-curated-features registered, grade B. It is the first parameter in this registry that can make a chassis answer turn NEGATIVE: MOD-pdi returns do_not_recommend when a protein is known to form no disulfide bonds. Its uncertainty field is a three-state evidence label rather than a spread, because the useful question about an absent annotation is whether anybody looked."
+  "what_changed_in_1_3": "PRM-uniprot-curated-features registered, grade B. It is the first parameter in this registry that can make a chassis answer turn NEGATIVE: MOD-pdi returns do_not_recommend when a protein is known to form no disulfide bonds. Its uncertainty field is a three-state evidence label rather than a spread, because the useful question about an absent annotation is whether anybody looked.",
+  "what_changed_in_1_4": "Added PRM-bip-score-matrix, the published BiP Score matrix, obtained on 2026-12-08 when the owner supplied the paywalled 1993 paper. Grade C: the source is primary and quoted, but it is mammalian BiP used for yeast Kar2p. Registered even though reports/11 found it does not beat a length baseline on our pairs - a parameter that was properly sourced and then found unhelpful is still a parameter this project obtained, and recording it stops anyone re-deriving it."
 }
