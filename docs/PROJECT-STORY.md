@@ -5,6 +5,7 @@ readable without the conversation it came from.
 
 ## Checkpoints
 
+1. **2026-12-08 — The cheap fix was tried, failed, and told us something better than if it had worked**
 1. **2026-12-06 — Why it cannot tell proteins apart: we have been measuring the wrong shape of thing**
 1. **2026-12-06 — The exam was re-sat on three times the evidence, and the tool scored zero**
 1. **2026-12-06 — The two papers you sent broke yesterday's result**
@@ -35,6 +36,167 @@ readable without the conversation it came from.
 1. **2026-10-20 — The target is a universal chassis**
 1. **2026-10-20 — How we got here, and what HostMatch is**
 1. **2026-10-17 — The big database does not have what we needed**
+
+---
+
+# 2026-12-08 — The cheap fix was tried, failed, and told us something better than if it had worked
+
+## 1. Where we are
+
+The first of the three routes is tested and closed. It failed — and the way it
+failed is more informative than a success would have been.
+
+## 2. What this project is for
+
+Bring us a protein, we say what a cell must be given to make it. The only
+measure that counts is whether the answer differs for different proteins.
+
+## 3. Why this step
+
+Saturday's diagnosis said we measure averages while the cell reads short
+stretches, and named one cheap fix: a published 1993 scoring scheme for the
+grabber protein BiP. **It also named the test that would kill it in days rather
+than weeks** — two specific proteins, prochymosin against thaumatin. Running
+that first was the whole point of ranking it cheapest.
+
+## 4. What we actually did
+
+Two things, and the first one matters more than the result.
+
+**I went to get the published numbers and did not find them.** The scoring
+table exists in exactly one place: a 1993 paper in *Cell*. The journal gives
+away the summary and the bibliography; the body is behind a paywall. The two
+later papers that *use* the table both cite 1993 and do not reprint it, and the
+1999 one says of its own improved version, in its own words: "The details of
+this analysis will be presented elsewhere."
+
+**I did not write my own version of the table.** Saturday's document set that as
+a condition, after the mistake the day before where I asserted a mechanism from
+memory and was wrong. The condition held.
+
+**What I could get was the pattern itself**, quoted in the 1999 paper: a
+seven-long stretch where the 1st, 3rd, 5th and 7th positions should be oily, and
+at least two of those four must be. That is a real published rule and it is
+local and positional — the right *shape* of thing, just without the fine grading
+the table would have supplied. So I tested that.
+
+## 5. How it works — why it failed, and why that is useful
+
+**The pattern turned out to be a net with holes so wide that everything swims
+through.**
+
+Asked to find grabbing sites, it marks **between a quarter and two thirds of
+every position in every protein**. And in every protein in our set it finds at
+least one *perfect* site — all four positions oily.
+
+So the question "does this protein contain a site BiP can grab?" comes back
+**yes, for everything**. Which is structurally the same thing as the defect we
+were trying to cure: the tool's one real question is "is this protein meant to
+leave the cell?", and the answer is always yes.
+
+The straight scorecard is a coin flip. Across the two pairs available, three
+ways of measuring, and three defensible readings of the word "oily": **7
+verdicts went the way I predicted, 7 went the opposite way, 4 showed no
+difference.** And on prochymosin-versus-thaumatin the direction **flips
+depending on which residues I decide count as oily** — a choice the paper never
+makes for us. A measurement whose sign depends on my own judgement call is not a
+measurement.
+
+**But I want to be precise about what is dead.** The *table* has graded weights
+per residue per position, and published accuracy — about half of its predicted
+sites were real, rising to about 80% with the improved version. **None of that
+was tested here.** The selectivity we needed lived in the grading, which is
+exactly the part I could not obtain. The pattern is that table with its
+discriminating power stripped out.
+
+**Route 1 is blocked, not refuted.** It revives the day someone can hand us one
+1993 PDF.
+
+## 6. The diagram
+
+```mermaid
+flowchart TD
+    D[Saturday's diagnosis:<br/>we measure averages,<br/>cell reads stretches] --> R1[Route 1: get the<br/>1993 scoring table]
+    R1 --> M{Could we<br/>obtain it?}
+    M -->|no, paywalled| P[Test the quoted<br/>pattern instead]
+    P --> F[Marks a quarter to two thirds<br/>of every protein.<br/>Every protein scores a perfect site]
+    F --> SAME[Same always-true answer<br/>as 'is it secreted']
+    SAME --> B[Route 1 BLOCKED<br/>not refuted]
+    B --> N[Route 3 now,<br/>Route 2 next]
+    style M fill:#2563eb,stroke:#1e40af,color:#ffffff
+    style SAME fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style N fill:#2563eb,stroke:#1e40af,color:#ffffff
+```
+
+**The red box is the finding**: the new feature collapsed into the same
+always-true shape as the old one. The blue boxes are the decision point and
+where we go next.
+
+## 7. What you have now
+
+**Working today:**
+
+- [`scripts/bip_motif.py`](../scripts/bip_motif.py) — the test, runnable. Its
+  opening comment records what was obtained, what was not, and which definition
+  in it is mine rather than the literature's.
+- [`reports/10-bip-motif-tested-and-failed.md`](../reports/10-bip-motif-tested-and-failed.md)
+  — the result with every denominator, including the three-way table showing the
+  answer flipping with my own choice.
+
+**Changed, so neither document reads as if this were still untried:**
+Saturday's diagnosis now carries the result at the top and a new section on
+where the three routes stand; the defect register records that the fix it
+pointed at is unavailable rather than merely unbuilt; the front page says so too.
+
+**Nothing in the tool changed.** No rule, no trigger, no frozen file. Its
+behaviour is identical before and after today.
+
+## 8. Decisions made, and why
+
+| Decision | What we gave up | Why |
+|---|---|---|
+| Ran the cheapest route first | Weeks on the deeper one | It was designed to fail fast on a named test case. It did, in one session |
+| **Refused to write my own version of the table** | A working feature today | Friday's wrong mechanism came from exactly that. The honest blocker is better than a plausible invention |
+| Tested the weaker pattern rather than stopping at the paywall | A clean "blocked" verdict | It was free, it was quoted, and it was the right shape. Worth one session to find out |
+| Computed three readings of "oily" and printed all three | A single tidy number | The paper does not define the word. One number would have hidden that the answer depends on my choice |
+| Called route 1 **blocked**, not refuted | A decisive-sounding conclusion | The graded table is genuinely untested. Writing it off would be the same overreach in the other direction |
+| Route 3 now, route 2 next | Waiting for a breakthrough | Route 3 was pre-agreed six weeks ago for exactly this situation and costs almost nothing |
+
+## 9. Jargon decoder
+
+| Term | Plain meaning |
+|---|---|
+| **BiP / the grabber** | the cell's main helper for half-folded protein. Source of 7 of our 9 wrong answers |
+| **BiP Score table** | the 1993 graded scoring scheme. **Not obtained.** Only in one paywalled paper |
+| **the motif / the pattern** | the coarse yes/no rule quoted in the 1999 follow-up. What we tested. Much weaker |
+| **blocked vs refuted** | blocked = we could not test it. Refuted = we tested it and it is wrong. Route 1 is blocked |
+| **differential pair** | two proteins, same treatment, opposite published results. Only 2 of our 6 pairs test BiP |
+| **circularity guard** | the check that stops us training the tool on labels built from the tool's own assumptions. Named since 11 November, still not designed. Route 2 cannot start without it |
+
+## 10. What is next, and what could go wrong
+
+**Next, and it is a change of character rather than another attempt at a
+feature:** route 3 — stop the tool claiming to predict, and have it rank options
+with stated uncertainty. That was written into the plan six weeks ago as the
+honest response to exactly this situation. Then route 2, whose first piece of
+work is the circularity guard.
+
+**What could go wrong, honestly:**
+
+- **Route 2 may be blocked too, and for a worse reason.** Its training labels
+  were written by human curators. If they reasoned the way our tool does, any
+  improvement is an illusion. That guard has now been named in seven checkpoints
+  and designed in none. If I keep deferring it, that is the single most likely
+  way this project produces something that looks good and is worth nothing.
+- **Route 3 is honest but it is a smaller product.** A tool that ranks options
+  with uncertainty is useful; it is not the thing we set out to build. You should
+  know that is what accepting it means.
+- **The rate-limiting-step problem is untouched** and applies to every route. If
+  a protein's traffic jam is somewhere other than folding, no folding-helper
+  predictor can be right about it.
+- **If you have institutional journal access**, one 1993 PDF revives route 1
+  immediately. That is the cheapest possible unblock and it is outside my reach,
+  not outside yours.
 
 ---
 
