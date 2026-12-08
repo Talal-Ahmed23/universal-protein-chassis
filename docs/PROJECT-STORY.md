@@ -5,6 +5,7 @@ readable without the conversation it came from.
 
 ## Checkpoints
 
+1. **2026-12-08 — Your PDF unblocked it in an hour, and the answer is no**
 1. **2026-12-08 — The cheap fix was tried, failed, and told us something better than if it had worked**
 1. **2026-12-06 — Why it cannot tell proteins apart: we have been measuring the wrong shape of thing**
 1. **2026-12-06 — The exam was re-sat on three times the evidence, and the tool scored zero**
@@ -36,6 +37,148 @@ readable without the conversation it came from.
 1. **2026-10-20 — The target is a universal chassis**
 1. **2026-10-20 — How we got here, and what HostMatch is**
 1. **2026-10-17 — The big database does not have what we needed**
+
+---
+
+# 2026-12-08 — Your PDF unblocked it in an hour, and the answer is no
+
+## 1. Where we are
+
+You sent the paper, the blocked route ran properly, and it failed against the
+dumbest possible comparison: **protein length.**
+
+## 2. What this project is for
+
+Bring us a protein, we say what a cell must be given to make it. The only
+measure that counts is whether the answer differs for different proteins.
+
+## 3. Why this step
+
+This morning route 1 was *blocked* — we could not test it, which is the worst
+state for a question to be in, because you cannot plan around it. Your PDF
+turned it into a question we could answer. **That is the whole value of what
+you did: not that it worked, but that it stopped being unknown.**
+
+## 4. What we actually did
+
+**Read the table out of the paper by eye, because the file would not give it up.**
+The PDF is a photograph of a printed page. The computer-readable text layer
+renders the 140 numbers as garbage — the first row literally comes out as
+`0 *j -6 i IL 4 *I -4`. So I pulled the figure out as an image, magnified it,
+and read the numbers panel by panel.
+
+**Then I checked my own reading against the paper's prose**, because a
+transcription nobody checks is the same risk as a number recalled from memory.
+The paper makes about twenty separate statements in its text about specific
+entries — "proline at position 7 shows the greatest enhancement, 12-fold",
+"alanine is reduced 4- to 12-fold at positions 2, 4 and 8". **Every one of them
+matches what I read.** The loading code also refuses to start unless the table
+spans exactly the range the paper states.
+
+**And the paper caught a real mistake in Saturday's work.** It reports that all
+85 signal sequences it tested score highly — so scanning the *full* protein,
+including the little address tag at its front, guarantees a strong false hit.
+Saturday's test scanned the full protein. This one cuts the tag off first.
+
+## 5. How it works — why it failed
+
+**The one promising number turned out to be a disguised ruler.**
+
+The score finds sticky patches. Counting how many strong patches a protein has
+looked genuinely promising: the helped protein had more in *both* pairs — 18
+against 8, and 26 against 12.
+
+Then I checked the obvious confound. **A longer protein has more of everything.**
+And in both pairs the helped protein is simply bigger: 365 residues against
+213, and 859 against 445.
+
+So I ran the comparison that matters: **does plain length separate the pairs?**
+
+It does. Perfectly. Both pairs, same direction, and length contains no biology
+whatsoever. When you correct the score for length, the separation disappears.
+
+**A real, published, experimentally-tested predictor of where BiP sticks does no
+better than asking how big the protein is.**
+
+## 6. The diagram
+
+```mermaid
+flowchart TD
+    PDF[Your PDF] --> T[140 numbers read<br/>by eye from the figure]
+    T --> V[Checked against 20 claims<br/>the paper makes. All match]
+    V --> S[Count strong sticky patches]
+    S --> L{Does plain length<br/>do the same job?}
+    L -->|yes, both pairs,<br/>perfectly| DEAD[Route 1 REFUTED<br/>not blocked]
+    DEAD --> W[Which strengthens<br/>the deeper problem]
+    style L fill:#2563eb,stroke:#1e40af,color:#ffffff
+    style DEAD fill:#b91c1c,stroke:#7f1d1d,color:#ffffff
+    style W fill:#2563eb,stroke:#1e40af,color:#ffffff
+```
+
+**The blue diamond is the check that killed it** — the one I could have skipped
+and reported a success instead.
+
+## 7. What you have now
+
+- [`params/bip-score-matrix-v1.tsv`](../params/bip-score-matrix-v1.tsv) — the
+  table, with its source, the twenty checks, and the signal-tag warning written
+  into the file. Registered as the project's 26th tracked number, graded C
+  because it was measured in mammals and we are using it for yeast.
+- [`scripts/bip_score.py`](../scripts/bip_score.py) — the scorer, runnable.
+- [`reports/11-bip-score-obtained-and-refuted.md`](../reports/11-bip-score-obtained-and-refuted.md)
+  — the result, including the length baseline that sank it.
+
+**Nothing in the tool changed.** No rule, no trigger. Its behaviour is identical
+to this morning's.
+
+## 8. Decisions made, and why
+
+| Decision | What we gave up | Why |
+|---|---|---|
+| Read the numbers by eye rather than trust the text layer | an hour | The automatic extraction produced garbage. Using it would have fed noise into the tool and called it a published parameter |
+| Checked my transcription against the paper's own prose | time | A number I transcribed and nobody verified is the same hazard as one I remembered. Twenty independent checks is the closest thing to a second reader I have |
+| **Ran the length baseline** | a reportable success | Without it I would have told you the count of sticky patches separates both pairs — true, and meaningless. **This is the single most important thing I did today** |
+| Called it refuted, not blocked | the option of revisiting | We had the real thing and tested it faithfully. Leaving it "maybe" would be dishonest in the other direction |
+| Registered the number even though it is useless to us | tidiness | It was properly obtained. Recording it stops anyone, including me, re-deriving it in three weeks |
+
+## 9. Jargon decoder
+
+| Term | Plain meaning |
+|---|---|
+| **BiP Score** | the 1993 table scoring how strongly BiP sticks to each 7-residue stretch. Now ours, verified, and not useful here |
+| **baseline** | the stupidest possible comparison a result must beat. Here: protein length. It won |
+| **confound** | something that explains your result for a boring reason. Longer proteins have more of everything |
+| **signal peptide** | the address tag at the front of a secreted protein, cut off by the cell. Scores high by default, so scanning it is meaningless |
+| **grade C** | measured in a different organism and assumed to carry over to yeast. An assumption wearing a number's clothes |
+| **refuted vs blocked** | refuted = tested and wrong. Blocked = could not test. Your PDF moved this from the second to the first |
+
+## 10. What is next, and what could go wrong
+
+**The failure points somewhere specific, and this is the real finding.** We now
+have a genuinely good predictor of *where BiP sticks*, and it does not predict
+*whether adding BiP helps*. Those were always two different questions and I had
+argued so on Saturday — this is the closest thing to a direct test of that
+argument, and it came out the way the argument said it would.
+
+**"Can the helper grab this protein?" is not the question the published results
+answer. "Is that step the traffic jam?" is.** And that needs a model of the
+whole pathway, not a better feature. Which is route 2.
+
+**Next:** the circularity guard. It is route 2's prerequisite, it is mine, and it
+has now been named in eight checkpoints without being designed.
+
+**What could go wrong:**
+
+- **Two pairs, nine proteins.** The weight of today's conclusion rests on the
+  length baseline matching the feature exactly, not on the 3-to-1 split. On
+  numbers this small I would not defend the split alone.
+- **One of the two pairs may not belong.** The `ssa1-1` pair tests a helper that
+  works in a different compartment from the one this table describes. We mapped
+  them together. If that mapping is wrong, today's test effectively had one pair.
+- **I transcribed 140 numbers by eye.** The prose pins about 25 and the range
+  check pins the extremes. A single mistyped entry elsewhere would survive.
+- **Route 2 may be the one that cannot be rescued**, because its training labels
+  were written by people who may have reasoned the way our tool does.
 
 ---
 
