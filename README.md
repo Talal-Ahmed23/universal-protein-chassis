@@ -45,6 +45,13 @@ responding to *different* interventions. **Global similarity does not predict
 host requirements.** Full diagnosis in
 [`protocol/why-it-does-not-discriminate-v1.md`](protocol/why-it-does-not-discriminate-v1.md).
 
+**The first proposed fix has been tried and is blocked.** The published BiP Score
+matrix, which would have supplied a local positional feature, exists only in a
+1993 paper whose body is paywalled; the weaker motif quoted in its successors
+does not separate the pairs and marks every protein in the set as containing a
+site. [`reports/10-bip-motif-tested-and-failed.md`](reports/10-bip-motif-tested-and-failed.md).
+Blocked, not refuted: the graded matrix itself remains untested.
+
 ---
 
 ## What actually runs today
@@ -58,6 +65,10 @@ python -I scripts/annotations.py
 
 # Provenance audit: every number the tool uses, graded A-D by where it came from
 python -I scripts/params.py --audit
+
+# Investigations: do published features separate our differential pairs?
+python -I scripts/secrify_features.py       # composition features - no
+python -I scripts/bip_motif.py              # local BiP motif - no
 
 # Theory-stack layer 1c: codon adaptiveness from the yeast tRNA gene pool
 python -I scripts/elongation.py

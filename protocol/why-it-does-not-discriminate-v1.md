@@ -2,9 +2,19 @@
 
 **Date:** 2026-12-06, after `reports/09-score-v3.md` scored **0 of 6**
 differential pairs.
-**Status of this document:** a diagnosis and a ranked set of options. **Route 1
-is a proposal with a verified published source and no implementation.** Nothing
-here is built.
+**Status of this document:** a diagnosis and a ranked set of options.
+
+**UPDATED 2026-12-08 — Route 1 was attempted and is BLOCKED.** The matrix could
+not be obtained: it exists only in the 1993 Cell paper, whose body is paywalled,
+and neither later paper reprints it. The motif alone was tested instead and does
+not separate the pairs: 7 verdicts for, 7 against, and it marks every protein in
+the set as containing a perfect site. See
+[`reports/10-bip-motif-tested-and-failed.md`](../reports/10-bip-motif-tested-and-failed.md).
+**Route 1 is blocked, not refuted** — the graded matrix is untested. The
+recommendation at the foot of this document is superseded by section 7 below.
+
+The diagnosis in Part 1 is unchanged by that result and the argument in section
+1.3 still stands. Nothing in Part 2 below has been built.
 
 ---
 
@@ -186,6 +196,27 @@ class, and **fails fast and visibly** on a named test case. Route 3 costs almost
 nothing and stops the tool overclaiming while route 1 is tested. Route 2 is the
 scientifically deepest and is gated on a design task that has been deferred five
 times.
+
+## Part 3 — where this leaves the three routes, 2026-12-08
+
+| Route | Status after the test |
+|---|---|
+| 1 — local positional features | **Blocked.** The motif failed; the matrix needs institutional access to Cell 1993. Revivable the day someone can send the PDF. |
+| 2 — predict the bottleneck | Unchanged, and now the leading route by default. Still gated on designing the circularity guard (D-004), which remains undesigned. |
+| 3 — rank with explicit uncertainty | Unchanged, available now, and the honest description of the product while route 2 is built. |
+
+**The revised recommendation is route 3 immediately and route 2 next, with the
+circularity guard as the first piece of work.** Route 1 waits on access to one
+1993 paper.
+
+**One thing the failure of route 1 strengthens rather than weakens.** Section 1.4
+argued that a perfect binding predictor would still fail because the published
+outcome depends on which step is rate-limiting. Route 1 was the cheap way to find
+out whether a good local feature was enough on its own. It could not be run to
+that conclusion, but the structural finding — that a loose site rule marks every
+protein positive — is the same failure mode as "is it secreted", one level down.
+That is evidence that the problem is the QUESTION, not the resolution of the
+features.
 
 ## What this document does not establish
 

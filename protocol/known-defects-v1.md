@@ -187,3 +187,36 @@ only two that currently discriminate" — **they discriminate on a
 therapeutic/enzyme label this project assigns from the protein's origin species,
 not on any property of the protein.** That claim needs restating wherever it
 appears.
+
+---
+
+## D-002 update, 2026-12-08 — the proposed fix for `MOD-bip` is blocked
+
+**Files:** unchanged. **Status:** still OPEN, and the route named as its fix is
+now known to be blocked rather than merely unbuilt.
+
+D-002 said `MOD-bip` has no trigger and that the clearest argument was to bring
+in a measure of local structure. `reports/10-bip-motif-tested-and-failed.md`
+tested the cheapest version of that:
+
+- The published **BiP Score matrix could not be obtained.** It exists only in
+  Blond-Elguindi et al., *Cell* 1993;75(4):717-28, whose body is paywalled;
+  neither JBC paper that uses it reprints it, and the 1999 modified matrix is
+  deferred in its own text.
+- The **motif** quoted in Knarr 1999 was tested in its place. It does not
+  separate the two available pairs (7 verdicts for the prediction, 7 against,
+  4 no separation), and its direction on `bip-1` **flips with this project's own
+  choice of which residues count as "large hydrophobic or aromatic"** — a set
+  the paper never enumerates.
+- **It marks every protein in the set as containing a perfect site**, and fires
+  on 27-71% of all 7-residue windows. That is structurally the same always-true
+  condition as "the product is secreted".
+
+**What this changes:** nothing in the tool, and nothing about D-002 itself.
+`MOD-bip` still has no trigger and still causes 7 of 9 false positives. What has
+changed is that the fix D-002 pointed at **is not available**, so D-002 should
+not be read as a defect awaiting effort. It awaits either access to one 1993
+paper or a different approach entirely.
+
+**Not logged as a new defect**, because no new wrong behaviour was introduced:
+the motif was never wired into any trigger.
